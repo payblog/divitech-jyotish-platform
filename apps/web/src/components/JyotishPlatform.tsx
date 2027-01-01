@@ -88,6 +88,25 @@ export function JyotishPlatform() {
     saveVaultProfiles(next);
   }
 
+  function handleSaveCurrentToVault() {
+    if (!dob) {
+      alert("Please enter a Date of Birth before saving.");
+      return;
+    }
+    const newProfile: VaultProfile = {
+      id: `profile-${Date.now()}`,
+      label: profileLabel.trim() || "Personal",
+      fullName: fullName.trim() || "Anonymous",
+      dob,
+      notes: "Saved from calculator",
+      createdAt: new Date().toISOString(),
+    };
+    const next = [...vaultProfiles, newProfile];
+    handleVaultChange(next);
+    setVaultToast("Profile saved to local vault.");
+    setTimeout(() => setVaultToast(null), 3000);
+  }
+
   function toggleTheme() {
     setThemeMode((prev) => {
       const next = prev === "dark" ? "light" : "dark";
