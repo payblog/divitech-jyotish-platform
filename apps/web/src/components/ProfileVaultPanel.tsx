@@ -1,13 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
 import type { Messages } from "@divitech/data";
-import {
-  exportVaultJson,
-  mergeVaultProfiles,
-  parseImportedVaultJson,
-  type VaultProfile,
-} from "@/lib/vault";
+import type { VaultProfile } from "@/lib/vault";
 
 interface ProfileVaultPanelProps {
   messages: Messages;
@@ -15,7 +9,6 @@ interface ProfileVaultPanelProps {
   onProfilesChange: (next: VaultProfile[]) => void;
   onLoadAsPrimary: (profile: VaultProfile) => void;
   onLoadAsPartner: (profile: VaultProfile) => void;
-  onSaveCurrent: () => void;
 }
 
 function getInitials(label: string, fullName: string): string {
@@ -31,41 +24,7 @@ export function ProfileVaultPanel({
   onProfilesChange,
   onLoadAsPrimary,
   onLoadAsPartner,
-  onSaveCurrent,
 }: ProfileVaultPanelProps) {
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [statusKind, setStatusKind] = useState<"ok" | "error">("ok");
-
-  function handleExport() {
-    const json = exportVaultJson(profiles);
-    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `divitech-jyotish-vault-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  async function handleImport(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const imported = parseImportedVaultJson(text);
-      const merged = mergeVaultProfiles(profiles, imported);
-      onProfilesChange(merged);
-      setStatusKind("ok");
-      setStatusMessage(`${messages.vault.importSuccess} (${imported.length})`);
-    } catch {
-      setStatusKind("error");
-      setStatusMessage(messages.vault.importError);
-    } finally {
-      event.target.value = "";
-    }
-  }
-
   function handleDelete(id: string) {
     onProfilesChange(profiles.filter((item) => item.id !== id));
   }
@@ -83,63 +42,18 @@ export function ProfileVaultPanel({
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-mist-400">
-            Securely access your previously analyzed individual profiles and relationship compatibility records. Click &quot;Load Profile&quot; to inspect detailed numerology or &quot;Load Compatibility&quot; to review scores.
+            Every profile and match you explore is automatically saved here in your history. Review past profiles, their relation to you, and load their numerology or compatibility reports anytime.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onSaveCurrent}
-            className="rounded-full bg-royal-500 px-4 py-2 text-xs font-semibold text-mist-50 transition hover:bg-royal-600"
-          >
-            + Save Current Profile
-          </button>
-          <button
-            type="button"
-            onClick={handleExport}
-            disabled={profiles.length === 0}
-            className="rounded-full border border-ink-700/70 bg-obsidian/70 px-3.5 py-2 text-xs font-medium text-mist-200 transition hover:border-mist-400/50 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {messages.vault.exportJson}
-          </button>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="rounded-full border border-ink-700/70 bg-obsidian/70 px-3.5 py-2 text-xs font-medium text-mist-200 transition hover:border-mist-400/50"
-          >
-            {messages.vault.importJson}
-          </button>
           {profiles.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onProfilesChange([])}
-              className="rounded-full px-3 py-2 text-xs font-medium text-mist-400 transition hover:text-mist-50"
-            >
-              {messages.vault.clearAll}
-            </button>
+            <span className="rounded-full bg-royal-500/10 border border-royal-500/30 px-3 py-1 text-xs font-semibold text-skysoft">
+              {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
+            </span>
           )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            className="hidden"
-            onChange={handleImport}
-          />
         </div>
       </div>
-
-      {statusMessage && (
-        <p
-          className={`mt-4 rounded-2xl border px-4 py-2.5 text-xs text-mist-200 ${
-            statusKind === "ok"
-              ? "border-skysoft/30 bg-royal-500/10"
-              : "border-ink-700 bg-obsidian/80"
-          }`}
-        >
-          {statusMessage}
-        </p>
-      )}
 
       {profiles.length === 0 ? (
         <div className="mt-6 rounded-[22px] border border-dashed border-ink-700/60 bg-obsidian/55 p-10 text-center">
@@ -153,7 +67,7 @@ export function ProfileVaultPanel({
           </span>
           <h3 className="mt-3 text-sm font-semibold text-mist-100">No Saved Profiles Yet</h3>
           <p className="mt-1 text-xs text-mist-400 max-w-sm mx-auto">
-            Calculate your profile under Personal Numerology or Compatibility, then save it here for instant access anytime.
+            Any profile or relationship compatibility you calculate will be automatically logged here so you can revisit their details anytime.
           </p>
         </div>
       ) : (
@@ -168,16 +82,17 @@ export function ProfileVaultPanel({
                   {getInitials(profile.label, profile.fullName)}
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="truncate text-sm font-semibold text-mist-50">
-                      {profile.label}
-                    </h3>
-                    {profile.partnerName && (
-                      <span className="rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[10px] font-bold text-skysoft">
-                        Compatibility: {profile.compatibilityScore ?? "--"}%
-                      </span>
-                    )}
-                  </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold text-mist-200">Relation to You:</span>
+                  <span className="inline-flex items-center rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-skysoft">
+                    {profile.label}
+                  </span>
+                  {profile.partnerName && (
+                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                      Match: {profile.compatibilityScore ?? "--"}%
+                    </span>
+                  )}
+                </div>
                   <p className="truncate text-xs text-mist-400 mt-0.5">
                     <span className="font-medium text-mist-200">{profile.fullName || "—"}</span>
                     <span className="mx-1 text-ink-700">·</span>

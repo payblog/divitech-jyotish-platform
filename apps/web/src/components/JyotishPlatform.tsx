@@ -75,7 +75,6 @@ export function JyotishPlatform() {
 
   // Local Vault state
   const [vaultProfiles, setVaultProfiles] = useState<VaultProfile[]>([]);
-  const [vaultToast, setVaultToast] = useState<string | null>(null);
 
   useEffect(() => {
     setVaultProfiles(loadVaultProfiles());
@@ -116,30 +115,46 @@ export function JyotishPlatform() {
     ? customRelation.trim()
     : profileRelation;
 
-  function handleSaveCurrentToVault() {
-    if (!dob) {
-      alert("Please enter a Date of Birth before saving.");
-      return;
-    }
+  useEffect(() => {
+    if (!dob.trim() || !partnerDob.trim() || !compatibilityOutput.result?.overallScore) return;
+    const nameA = fullName.trim() || "1st Person";
+    const nameB = partnerName.trim() || "Partner";
+
+    // Auto-record or update in profile vault history
+    const existingIndex = vaultProfiles.findIndex(
+      (p) => p.dob === dob && p.partnerDob === partnerDob
+    );
+
     const timestamp = new Date().toISOString();
-    const hasPartner = Boolean(partnerDob.trim());
-    const newProfile: VaultProfile = {
-      id: `profile-${Date.now()}`,
-      label: activeProfileLabel || (hasPartner ? "Relationship / Match" : "Personal"),
-      fullName: fullName.trim() || "Anonymous",
-      dob,
-      partnerName: hasPartner ? partnerName.trim() : undefined,
-      partnerDob: hasPartner ? partnerDob.trim() : undefined,
-      compatibilityScore: hasPartner && compatibilityOutput.result?.overallScore ? compatibilityOutput.result.overallScore : undefined,
-      createdAt: timestamp,
-      updatedAt: timestamp,
-      isPrivate: true,
-    };
-    const next = [...vaultProfiles, newProfile];
-    handleVaultChange(next);
-    setVaultToast("Profile saved to local vault.");
-    setTimeout(() => setVaultToast(null), 3000);
-  }
+    if (existingIndex >= 0) {
+      const existing = vaultProfiles[existingIndex];
+      if (existing.compatibilityScore !== compatibilityOutput.result.overallScore) {
+        const updated = [...vaultProfiles];
+        updated[existingIndex] = {
+          ...existing,
+          fullName: nameA,
+          partnerName: nameB,
+          compatibilityScore: compatibilityOutput.result.overallScore,
+          updatedAt: timestamp,
+        };
+        handleVaultChange(updated);
+      }
+    } else {
+      const newMatch: VaultProfile = {
+        id: `match-${Date.now()}`,
+        label: `${activeProfileLabel || "Partner"} Match`,
+        fullName: nameA,
+        dob,
+        partnerName: nameB,
+        partnerDob,
+        compatibilityScore: compatibilityOutput.result.overallScore,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+        isPrivate: true,
+      };
+      handleVaultChange([...vaultProfiles, newMatch]);
+    }
+  }, [dob, partnerDob, compatibilityOutput.result?.overallScore]);
 
   function toggleTheme() {
     setThemeMode((prev) => {
@@ -170,6 +185,35 @@ export function JyotishPlatform() {
       alert("Account limit reached. Contact Super Admin (dipankar@cashngifts.in) to upgrade your account.");
       return;
     }
+
+    // Auto-record into profile history
+    const trimmedName = fullName.trim() || "Anonymous";
+    const existingIndex = vaultProfiles.findIndex(
+      (p) => p.dob === dob && p.fullName.toLowerCase() === trimmedName.toLowerCase()
+    );
+
+    const timestamp = new Date().toISOString();
+    if (existingIndex >= 0) {
+      const updated = [...vaultProfiles];
+      updated[existingIndex] = {
+        ...updated[existingIndex],
+        label: activeProfileLabel || updated[existingIndex].label,
+        updatedAt: timestamp,
+      };
+      handleVaultChange(updated);
+    } else {
+      const newProfile: VaultProfile = {
+        id: `profile-${Date.now()}`,
+        label: activeProfileLabel || "Personal",
+        fullName: trimmedName,
+        dob,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+        isPrivate: true,
+      };
+      handleVaultChange([...vaultProfiles, newProfile]);
+    }
+
     setActiveTab("numerology");
     setPersonalSubTab("report");
   }
@@ -366,12 +410,6 @@ export function JyotishPlatform() {
               </button>
             </div>
           </div>
-
-          {vaultToast && (
-            <p className="relative z-10 mt-3 text-xs font-medium text-skysoft">
-              {vaultToast}
-            </p>
-          )}
         </section>
         )}
 
@@ -526,7 +564,6 @@ export function JyotishPlatform() {
                 }
                 setActiveTab("compatibility");
               }}
-              onSaveCurrent={handleSaveCurrentToVault}
             />
           )}
 
