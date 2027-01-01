@@ -3,6 +3,10 @@ export interface VaultProfile {
   label: string;
   fullName: string;
   dob: string;
+  partnerName?: string;
+  partnerDob?: string;
+  compatibilityScore?: number;
+  notes?: string;
   createdAt: string;
   updatedAt: string;
   isPrivate: true;
@@ -37,6 +41,10 @@ function sanitizeProfile(raw: unknown): VaultProfile | null {
     label,
     fullName,
     dob,
+    partnerName: typeof obj.partnerName === "string" ? obj.partnerName.trim().slice(0, 160) : undefined,
+    partnerDob: typeof obj.partnerDob === "string" && isValidIsoDate(obj.partnerDob.trim()) ? obj.partnerDob.trim() : undefined,
+    compatibilityScore: typeof obj.compatibilityScore === "number" ? obj.compatibilityScore : undefined,
+    notes: typeof obj.notes === "string" ? obj.notes.trim() : undefined,
     createdAt: typeof obj.createdAt === "string" ? obj.createdAt : now,
     updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : now,
     isPrivate: true,

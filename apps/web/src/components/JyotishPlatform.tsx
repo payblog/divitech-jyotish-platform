@@ -122,11 +122,15 @@ export function JyotishPlatform() {
       return;
     }
     const timestamp = new Date().toISOString();
+    const hasPartner = Boolean(partnerDob.trim());
     const newProfile: VaultProfile = {
       id: `profile-${Date.now()}`,
-      label: activeProfileLabel || "Personal",
+      label: activeProfileLabel || (hasPartner ? "Relationship / Match" : "Personal"),
       fullName: fullName.trim() || "Anonymous",
       dob,
+      partnerName: hasPartner ? partnerName.trim() : undefined,
+      partnerDob: hasPartner ? partnerDob.trim() : undefined,
+      compatibilityScore: hasPartner && compatibilityOutput.result?.overallScore ? compatibilityOutput.result.overallScore : undefined,
       createdAt: timestamp,
       updatedAt: timestamp,
       isPrivate: true,
@@ -496,8 +500,15 @@ export function JyotishPlatform() {
                 setPersonalSubTab("report");
               }}
               onLoadAsPartner={(profile) => {
-                setPartnerName(profile.fullName || profile.label);
-                setPartnerDob(profile.dob);
+                if (profile.partnerName && profile.partnerDob) {
+                  setFullName(profile.fullName);
+                  setDob(profile.dob);
+                  setPartnerName(profile.partnerName);
+                  setPartnerDob(profile.partnerDob);
+                } else {
+                  setPartnerName(profile.fullName || profile.label);
+                  setPartnerDob(profile.dob);
+                }
                 setActiveTab("compatibility");
               }}
               onSaveCurrent={handleSaveCurrentToVault}

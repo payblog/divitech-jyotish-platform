@@ -76,14 +76,14 @@ export function ProfileVaultPanel({
         <div className="max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
-              {messages.vault.title}
+              Profile Vault &amp; History
             </h2>
             <span className="rounded-full bg-royal-500/18 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
-              {messages.vault.privacyBadge}
+              Saved Profiles &amp; Compatibility
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-mist-400">
-            {messages.vault.subtitle}
+            Securely access your previously analyzed individual profiles and relationship compatibility records. Click &quot;Load Profile&quot; to inspect detailed numerology or &quot;Load Compatibility&quot; to review scores.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export function ProfileVaultPanel({
             onClick={onSaveCurrent}
             className="rounded-full bg-royal-500 px-4 py-2 text-xs font-semibold text-mist-50 transition hover:bg-royal-600"
           >
-            {messages.form.saveToVault}
+            + Save Current Profile
           </button>
           <button
             type="button"
@@ -145,11 +145,16 @@ export function ProfileVaultPanel({
         <div className="mt-6 rounded-[22px] border border-dashed border-ink-700/60 bg-obsidian/55 p-10 text-center">
           <span className="brand-orb mx-auto flex h-11 w-11 items-center justify-center rounded-full text-mist-50">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="9" rx="3" />
-              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
           </span>
-          <p className="mt-3 text-xs text-mist-400">{messages.vault.empty}</p>
+          <h3 className="mt-3 text-sm font-semibold text-mist-100">No Saved Profiles Yet</h3>
+          <p className="mt-1 text-xs text-mist-400 max-w-sm mx-auto">
+            Calculate your profile under Personal Numerology or Compatibility, then save it here for instant access anytime.
+          </p>
         </div>
       ) : (
         <div className="mt-6 space-y-3">
@@ -163,15 +168,32 @@ export function ProfileVaultPanel({
                   {getInitials(profile.label, profile.fullName)}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="truncate text-sm font-semibold text-mist-50">
-                    {profile.label}
-                  </h3>
-                  <p className="truncate text-xs text-mist-400">
-                    {profile.fullName || "—"}
-                    <span className="mx-1.5 text-ink-700">•</span>
+                  <div className="flex items-center gap-2">
+                    <h3 className="truncate text-sm font-semibold text-mist-50">
+                      {profile.label}
+                    </h3>
+                    {profile.partnerName && (
+                      <span className="rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[10px] font-bold text-skysoft">
+                        Compatibility: {profile.compatibilityScore ?? "--"}%
+                      </span>
+                    )}
+                  </div>
+                  <p className="truncate text-xs text-mist-400 mt-0.5">
+                    <span className="font-medium text-mist-200">{profile.fullName || "—"}</span>
+                    <span className="mx-1 text-ink-700">·</span>
                     <span className="font-mono tabular-nums text-skysoft">
                       {profile.dob}
                     </span>
+                    {profile.partnerName && (
+                      <>
+                        <span className="mx-1.5 text-royal-400">&amp;</span>
+                        <span className="font-medium text-mist-200">{profile.partnerName}</span>
+                        <span className="mx-1 text-ink-700">·</span>
+                        <span className="font-mono tabular-nums text-skysoft">
+                          {profile.partnerDob}
+                        </span>
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
@@ -182,15 +204,17 @@ export function ProfileVaultPanel({
                   onClick={() => onLoadAsPrimary(profile)}
                   className="rounded-full bg-mist-50 px-3.5 py-1.5 text-xs font-semibold text-obsidian transition hover:bg-mist-200"
                 >
-                  {messages.vault.load}
+                  Load Profile
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onLoadAsPartner(profile)}
-                  className="rounded-full border border-ink-700/70 bg-ink-950 px-3.5 py-1.5 text-xs font-medium text-mist-200 transition hover:border-skysoft/50"
-                >
-                  {messages.vault.setAsPartner}
-                </button>
+                {profile.partnerName && (
+                  <button
+                    type="button"
+                    onClick={() => onLoadAsPartner(profile)}
+                    className="rounded-full border border-royal-500/60 bg-royal-500/10 px-3.5 py-1.5 text-xs font-semibold text-skysoft transition hover:bg-royal-500/20"
+                  >
+                    Load Compatibility
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => handleDelete(profile.id)}
