@@ -14,9 +14,10 @@ import {
 import { loadLocaleMessages, loadNumerologyRulePack } from "@/lib/rule-loader";
 import { useAuth } from "@/lib/auth-context";
 import {
+  clearLegacyLocalStorageVault,
   createProfileId,
-  loadVaultProfiles,
-  saveVaultProfiles,
+  fetchUserVault,
+  saveUserVault,
   type VaultProfile,
 } from "@/lib/vault";
 import { CalculatorPanel } from "./CalculatorPanel";
@@ -73,12 +74,34 @@ export function JyotishPlatform() {
   const [partnerName, setPartnerName] = useState<string>("");
   const [partnerDob, setPartnerDob] = useState<string>("");
 
-  // Local Vault state
+  // Vault state
   const [vaultProfiles, setVaultProfiles] = useState<VaultProfile[]>([]);
 
+  // Clear legacy unauthenticated localStorage on initial load
   useEffect(() => {
-    setVaultProfiles(loadVaultProfiles());
+    clearLegacyLocalStorageVault();
+  }, []);
 
+  // Sync vault with user's Firestore cloud storage
+  useEffect(() => {
+    if (!user?.uid) {
+      setVaultProfiles([]);
+      return;
+    }
+
+    let cancelled = false;
+    fetchUserVault(user.uid).then((profiles) => {
+      if (!cancelled) {
+        setVaultProfiles(profiles);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.uid]);
+
+  useEffect(() => {
     let cancelled = false;
     loadNumerologyRulePack().then((loaded) => {
       if (!cancelled) {
@@ -108,7 +131,9 @@ export function JyotishPlatform() {
 
   function handleVaultChange(next: VaultProfile[]) {
     setVaultProfiles(next);
-    saveVaultProfiles(next);
+    if (user?.uid) {
+      saveUserVault(user.uid, next);
+    }
   }
 
   const activeProfileLabel = profileRelation === "Others" && customRelation.trim()

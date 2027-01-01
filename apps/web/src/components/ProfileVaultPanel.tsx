@@ -26,6 +26,12 @@ export function ProfileVaultPanel({
   onLoadAsPartner,
 }: ProfileVaultPanelProps) {
   function handleDelete(id: string) {
+    const target = profiles.find((item) => item.id === id);
+    const name = target?.fullName || target?.label || "this profile";
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${name}" from your history? (Note: Deleting an entry does not restore your used inquiry quota).`
+    );
+    if (!confirmed) return;
     onProfilesChange(profiles.filter((item) => item.id !== id));
   }
 

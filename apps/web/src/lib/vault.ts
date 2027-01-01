@@ -1,3 +1,14 @@
+import {
+  firestoreInstance,
+  isFirebaseConfigured,
+  type Firestore,
+} from "./firebase";
+import {
+  doc,
+  getDoc,
+  setDoc,
+} from "firebase/firestore";
+
 export interface VaultProfile {
   id: string;
   label: string;
@@ -51,34 +62,58 @@ function sanitizeProfile(raw: unknown): VaultProfile | null {
   };
 }
 
-export function loadVaultProfiles(): VaultProfile[] {
-  if (typeof window === "undefined") return [];
+export async function fetchUserVault(uid: string): Promise<VaultProfile[]> {
+  if (!isFirebaseConfigured || !firestoreInstance) {
+    if (typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem(`${VAULT_STORAGE_KEY}_${uid}`);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw) as unknown;
+      const list = Array.isArray(parsed) ? parsed : (parsed as { profiles?: unknown[] })?.profiles || [];
+      return list.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+    } catch {
+      return [];
+    }
+  }
+
   try {
-    const raw = window.localStorage.getItem(VAULT_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as unknown;
-    const list = Array.isArray(parsed)
-      ? parsed
-      : typeof parsed === "object" && parsed !== null && Array.isArray((parsed as { profiles?: unknown }).profiles)
-        ? (parsed as { profiles: unknown[] }).profiles
-        : [];
-    return list
-      .map(sanitizeProfile)
-      .filter((item): item is VaultProfile => item !== null);
-  } catch {
+    const vaultRef = doc(firestoreInstance, "vaults", uid);
+    const snap = await getDoc(vaultRef);
+    if (!snap.exists()) return [];
+    const data = snap.data();
+    const profiles = Array.isArray(data.profiles) ? data.profiles : [];
+    return profiles.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+  } catch (err) {
+    console.error("Error fetching Firestore vault:", err);
     return [];
   }
 }
 
-export function saveVaultProfiles(profiles: VaultProfile[]): void {
+export async function saveUserVault(uid: string, profiles: VaultProfile[]): Promise<void> {
+  if (!isFirebaseConfigured || !firestoreInstance) {
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(`${VAULT_STORAGE_KEY}_${uid}`, JSON.stringify({ profiles }));
+    }
+    return;
+  }
+
+  try {
+    const vaultRef = doc(firestoreInstance, "vaults", uid);
+    await setDoc(vaultRef, {
+      uid,
+      profiles,
+      updatedAt: new Date().toISOString(),
+    }, { merge: true });
+  } catch (err) {
+    console.error("Error saving Firestore vault:", err);
+  }
+}
+
+export function clearLegacyLocalStorageVault(): void {
   if (typeof window === "undefined") return;
-  const payload: VaultExportPayload = {
-    schemaVersion: 1,
-    app: "divitech-jyotish-platform",
-    exportedAt: new Date().toISOString(),
-    profiles,
-  };
-  window.localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(payload));
+  try {
+    window.localStorage.removeItem(VAULT_STORAGE_KEY);
+  } catch {}
 }
 
 export function createProfileId(): string {
