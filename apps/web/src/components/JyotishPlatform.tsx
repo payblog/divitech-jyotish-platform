@@ -115,29 +115,77 @@ export function JyotishPlatform() {
     ? customRelation.trim()
     : profileRelation;
 
+  const engineOutput = useMemo(() => {
+    try {
+      const indian = calculateIndianNumerology(dob, fullName, rulePack);
+      const chaldean =
+        fullName.replace(/[^A-Za-z]/g, "").length > 0
+          ? calculateChaldean(fullName, rulePack)
+          : null;
+      const pythagorean = calculatePythagorean(
+        dob,
+        fullName,
+        { preserveMaster },
+        rulePack
+      );
+      const cycle = calculatePersonalYearCycle(dob, startYear, rulePack);
+      return { indian, chaldean, pythagorean, cycle, error: null as string | null };
+    } catch (err) {
+      return {
+        indian: null,
+        chaldean: null,
+        pythagorean: null,
+        cycle: [],
+        error: err instanceof Error ? err.message : "Invalid input.",
+      };
+    }
+  }, [dob, fullName, preserveMaster, startYear, rulePack]);
+
+  const compatibilityOutput = useMemo(() => {
+    if (!dob.trim() || !partnerDob.trim()) {
+      return {
+        result: null,
+        error: null as string | null,
+      };
+    }
+    try {
+      return {
+        result: scoreCompatibility(dob, partnerDob, rulePack),
+        error: null as string | null,
+      };
+    } catch (err) {
+      return {
+        result: null,
+        error: err instanceof Error ? err.message : "Invalid date for compatibility.",
+      };
+    }
+  }, [dob, partnerDob, rulePack]);
+
   useEffect(() => {
     if (!dob.trim() || !partnerDob.trim() || !compatibilityOutput.result?.overallScore) return;
     const nameA = fullName.trim() || "1st Person";
     const nameB = partnerName.trim() || "Partner";
 
     // Auto-record or update in profile vault history
-    const existingIndex = vaultProfiles.findIndex(
+    const existing = vaultProfiles.find(
       (p) => p.dob === dob && p.partnerDob === partnerDob
     );
 
     const timestamp = new Date().toISOString();
-    if (existingIndex >= 0) {
-      const existing = vaultProfiles[existingIndex];
+    if (existing) {
       if (existing.compatibilityScore !== compatibilityOutput.result.overallScore) {
-        const updated = [...vaultProfiles];
-        updated[existingIndex] = {
-          ...existing,
-          fullName: nameA,
-          partnerName: nameB,
-          compatibilityScore: compatibilityOutput.result.overallScore,
-          updatedAt: timestamp,
-        };
-        handleVaultChange(updated);
+        const next = vaultProfiles.map((p) =>
+          p.id === existing.id
+            ? {
+                ...p,
+                fullName: nameA,
+                partnerName: nameB,
+                compatibilityScore: compatibilityOutput.result!.overallScore,
+                updatedAt: timestamp,
+              }
+            : p
+        );
+        handleVaultChange(next);
       }
     } else {
       const newMatch: VaultProfile = {
@@ -188,19 +236,22 @@ export function JyotishPlatform() {
 
     // Auto-record into profile history
     const trimmedName = fullName.trim() || "Anonymous";
-    const existingIndex = vaultProfiles.findIndex(
+    const existing = vaultProfiles.find(
       (p) => p.dob === dob && p.fullName.toLowerCase() === trimmedName.toLowerCase()
     );
 
     const timestamp = new Date().toISOString();
-    if (existingIndex >= 0) {
-      const updated = [...vaultProfiles];
-      updated[existingIndex] = {
-        ...updated[existingIndex],
-        label: activeProfileLabel || updated[existingIndex].label,
-        updatedAt: timestamp,
-      };
-      handleVaultChange(updated);
+    if (existing) {
+      const next = vaultProfiles.map((p) =>
+        p.id === existing.id
+          ? {
+              ...p,
+              label: activeProfileLabel || p.label,
+              updatedAt: timestamp,
+            }
+          : p
+      );
+      handleVaultChange(next);
     } else {
       const newProfile: VaultProfile = {
         id: `profile-${Date.now()}`,
@@ -217,37 +268,6 @@ export function JyotishPlatform() {
     setActiveTab("numerology");
     setPersonalSubTab("report");
   }
-
-  const engineOutput = useMemo(() => {
-    try {
-      const indian = calculateIndianNumerology(dob, fullName, rulePack);
-      const chaldean =
-        fullName.replace(/[^A-Za-z]/g, "").length > 0
-          ? calculateChaldean(fullName, rulePack)
-          : null;
-      const pythagorean = calculatePythagorean(
-        dob,
-        fullName,
-        { preserveMaster },
-        rulePack
-      );
-      const cycle = calculatePersonalYearCycle(dob, startYear, rulePack);
-      return { indian, chaldean, pythagorean, cycle, error: null as string | null };
-    } catch (err) {
-      return {
-        indian: null,
-        chaldean: null,
-        pythagorean: null,
-        cycle: [],
-        error: err instanceof Error ? err.message : "Invalid input.",
-      };
-    }
-  }, [dob, fullName, preserveMaster, startYear, rulePack]);
-
-  const compatibilityOutput = useMemo(() => {
-    if (!dob.trim() || !partnerDob.trim()) {
-      return {
-        result: null,
         error: null as string | null,
       };
     }
