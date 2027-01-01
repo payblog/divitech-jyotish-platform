@@ -29,6 +29,28 @@ import { PersonalYearPanel } from "./PersonalYearPanel";
 import { ProfileVaultPanel } from "./ProfileVaultPanel";
 import { SuperAdminPanel } from "./SuperAdminPanel";
 
+const RELATION_OPTIONS = [
+  "Myself",
+  "Spouse",
+  "Mother",
+  "Father",
+  "Brother",
+  "Sister",
+  "Uncle",
+  "Aunt",
+  "Niece",
+  "Nephew",
+  "Grandfather",
+  "Grandmother",
+  "Girlfriend",
+  "Boyfriend",
+  "Friend",
+  "Colleague",
+  "Acquaintance",
+  "Client",
+  "Others",
+];
+
 export function JyotishPlatform() {
   const { user, signInWithGoogle, remainingQuota } = useAuth();
   const [locale, setLocale] = useState<SupportedLocale>("en");
@@ -38,8 +60,9 @@ export function JyotishPlatform() {
   const [activeTab, setActiveTab] = useState<PlatformTab>("calculator");
   const [themeMode, setThemeMode] = useState<"dark" | "light">("dark");
 
-  // Primary inputs (preloaded with deterministic fixture 1994-08-29 → Mulank 2/29, Bhagyank 6/42)
-  const [profileLabel, setProfileLabel] = useState<string>("");
+  // Primary inputs
+  const [profileRelation, setProfileRelation] = useState<string>("Myself");
+  const [customRelation, setCustomRelation] = useState<string>("");
   const [fullName, setFullName] = useState<string>("");
   const [dob, setDob] = useState<string>("");
   const [preserveMaster, setPreserveMaster] = useState<boolean>(true);
@@ -88,6 +111,10 @@ export function JyotishPlatform() {
     saveVaultProfiles(next);
   }
 
+  const activeProfileLabel = profileRelation === "Others" && customRelation.trim()
+    ? customRelation.trim()
+    : profileRelation;
+
   function handleSaveCurrentToVault() {
     if (!dob) {
       alert("Please enter a Date of Birth before saving.");
@@ -96,7 +123,7 @@ export function JyotishPlatform() {
     const timestamp = new Date().toISOString();
     const newProfile: VaultProfile = {
       id: `profile-${Date.now()}`,
-      label: profileLabel.trim() || "Personal",
+      label: activeProfileLabel || "Personal",
       fullName: fullName.trim() || "Anonymous",
       dob,
       createdAt: timestamp,
@@ -252,19 +279,35 @@ export function JyotishPlatform() {
           <div className="relative z-10 mt-7 grid gap-3 border-t border-ink-700/45 pt-6 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-3">
               <label
-                htmlFor="profile-label"
+                htmlFor="profile-relation"
                 className="block pl-1 text-[11px] font-medium text-mist-400"
               >
-                {messages.form.profileLabel}
+                Profile / Relation
               </label>
-              <input
-                id="profile-label"
-                type="text"
-                value={profileLabel}
-                onChange={(e) => setProfileLabel(e.target.value)}
-                placeholder={messages.form.profileLabelPlaceholder}
-                className="ios-input mt-1.5 w-full rounded-full px-4 py-2.5 text-sm"
-              />
+              <div className="mt-1.5 space-y-1.5">
+                <select
+                  id="profile-relation"
+                  value={profileRelation}
+                  onChange={(e) => setProfileRelation(e.target.value)}
+                  className="ios-input w-full rounded-full px-4 py-2.5 text-sm cursor-pointer"
+                >
+                  {RELATION_OPTIONS.map((rel) => (
+                    <option key={rel} value={rel} className="bg-ink-950 text-mist-50">
+                      {rel}
+                    </option>
+                  ))}
+                </select>
+                {profileRelation === "Others" && (
+                  <input
+                    type="text"
+                    value={customRelation}
+                    onChange={(e) => setCustomRelation(e.target.value)}
+                    placeholder="Specify relation (e.g. Mentor, Cousin)"
+                    className="ios-input w-full rounded-full px-4 py-2 text-xs"
+                    autoFocus
+                  />
+                )}
+              </div>
             </div>
 
             <div className="lg:col-span-3">
@@ -363,7 +406,13 @@ export function JyotishPlatform() {
               profiles={vaultProfiles}
               onProfilesChange={handleVaultChange}
               onLoadAsPrimary={(profile) => {
-                setProfileLabel(profile.label);
+                if (RELATION_OPTIONS.includes(profile.label)) {
+                  setProfileRelation(profile.label);
+                  setCustomRelation("");
+                } else {
+                  setProfileRelation("Others");
+                  setCustomRelation(profile.label);
+                }
                 setFullName(profile.fullName);
                 setDob(profile.dob);
                 setActiveTab("calculator");

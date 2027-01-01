@@ -59,6 +59,7 @@ html[lang="en"] body {
 .theme-light {
   background-color: #F8FAFC !important;
   color: #0F172A !important;
+  color-scheme: light !important;
 }
 
 .theme-light .bg-starfield {
@@ -91,19 +92,58 @@ html[lang="en"] body {
 }
 
 .theme-light .border-ink-700,
+.theme-light .border-ink-700\/40,
+.theme-light .border-ink-700\/45,
+.theme-light .border-ink-700\/55,
 .theme-light .border-ink-700\/60,
 .theme-light .border-ink-800 {
   border-color: #E2E8F0 !important;
 }
 
 .theme-light header {
-  background-color: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   border-bottom-color: #E2E8F0 !important;
+}
+
+.theme-light header nav {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.theme-light header nav button:not(.bg-royal-500) {
+  color: #64748B !important;
+}
+
+.theme-light header nav button:not(.bg-royal-500):hover {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
 }
 
 .theme-light .ios-input {
   background-color: #FFFFFF !important;
-  border-color: #CBD5E1 !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+.theme-light .ios-input::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+
+.theme-light .ios-input:focus {
+  background-color: #FFFFFF !important;
+  border-color: #2F55E8 !important;
+  box-shadow: 0 0 0 3px rgba(47, 85, 232, 0.15) !important;
+}
+
+.theme-light input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none !important;
+  opacity: 0.7 !important;
+}
+
+.theme-light select.ios-input option {
+  background-color: #FFFFFF !important;
   color: #0F172A !important;
 }
 
