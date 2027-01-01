@@ -1,22 +1,28 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Messages } from "@divitech/data";
 import type { CompatibilityResult, NumerologyRulePack } from "@divitech/numerology";
+import type { VaultProfile } from "@/lib/vault";
 import { TraceTable } from "./TraceTable";
 import { synthesizeCompatibilityAnalysis } from "@/lib/compatibility-analysis";
 
 interface CompatibilityPanelProps {
   messages: Messages;
   rulePack: NumerologyRulePack;
+  profiles: VaultProfile[];
   primaryName?: string;
   primaryDob?: string;
+  onPrimarySelect: (name: string, dob: string) => void;
   partnerName: string;
   partnerDob: string;
   onPartnerNameChange: (val: string) => void;
   onPartnerDobChange: (val: string) => void;
   result: CompatibilityResult | null;
   error: string | null;
+  remainingQuota?: number;
+  userTier?: "free" | "premium" | "admin";
+  onUpgradePrompt?: () => void;
 }
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
@@ -24,31 +30,50 @@ const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export function CompatibilityPanel({
   messages,
   rulePack,
+  profiles,
   primaryName = "",
   primaryDob = "",
+  onPrimarySelect,
   partnerName,
   partnerDob,
   onPartnerNameChange,
   onPartnerDobChange,
   result,
   error,
+  remainingQuota = 2,
+  userTier = "free",
 }: CompatibilityPanelProps) {
+  const [selectedProfileId, setSelectedProfileId] = useState<string>("custom");
+
+  const isQuotaExceeded = userTier !== "admin" && remainingQuota <= 0;
   const isInputReady = Boolean(primaryDob.trim() && partnerDob.trim());
 
   const deepAnalysis = useMemo(() => {
-    if (!result || !isInputReady) return null;
+    if (!result || !isInputReady || isQuotaExceeded) return null;
     return synthesizeCompatibilityAnalysis(
-      primaryName || "Partner A",
+      primaryName || "1st Person",
       primaryDob,
       result.personA.mulank,
       result.personA.bhagyank,
-      partnerName || "Partner B",
+      partnerName || "2nd Person",
       partnerDob,
       result.personB.mulank,
       result.personB.bhagyank,
       result.overallScore
     );
-  }, [result, isInputReady, primaryName, primaryDob, partnerName, partnerDob]);
+  }, [result, isInputReady, isQuotaExceeded, primaryName, primaryDob, partnerName, partnerDob]);
+
+  function handleSelectPrimaryProfile(profileId: string) {
+    setSelectedProfileId(profileId);
+    if (profileId === "custom") {
+      onPrimarySelect("", "");
+    } else {
+      const found = profiles.find((p) => p.id === profileId);
+      if (found) {
+        onPrimarySelect(found.fullName || found.label, found.dob);
+      }
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -59,7 +84,7 @@ export function CompatibilityPanel({
               {messages.compatibility.title}
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-mist-400">
-              Symmetric 0–100 Vedic &amp; Chaldean synergy analysis combining Driver (Mulank), Destiny (Bhagyank), and cross-planetary harmonies.
+              Select who you want to calculate compatibility for (1st Person) and enter their partner or companion (2nd Person).
             </p>
           </div>
           <span className="rounded-full bg-mist-50/10 px-3 py-1 font-mono text-[11px] text-skysoft">
@@ -67,49 +92,132 @@ export function CompatibilityPanel({
           </span>
         </div>
 
-        {/* Partner B Input Bar */}
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="partner-name"
-              className="block pl-1 text-[11px] font-medium text-mist-400"
-            >
-              {messages.form.partnerName}
-            </label>
-            <input
-              id="partner-name"
-              type="text"
-              value={partnerName}
-              onChange={(e) => onPartnerNameChange(e.target.value)}
-              placeholder="e.g. Partner / Spouse Name"
-              className="ios-input mt-1.5 w-full rounded-2xl px-4 py-2.5 text-sm"
-            />
+        {/* Quota Exceeded Block */}
+        {isQuotaExceeded && (
+          <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-center">
+            <h3 className="text-sm font-bold text-amber-300">Free Inquiries Limit Reached</h3>
+            <p className="mt-1 text-xs text-mist-200 max-w-md mx-auto">
+              You have used your 2 free compatibility inquiries. To unlock 15 detailed reports or unlimited calculations, please upgrade to Premium.
+            </p>
+            <div className="mt-3">
+              <a
+                href="mailto:support@cashngifts.in?subject=Upgrade%20to%20Premium%20-%20Divitech%20Jyotish"
+                className="inline-flex items-center gap-2 rounded-full bg-royal-500 px-5 py-2 text-xs font-semibold text-white shadow-md hover:bg-royal-600 transition"
+              >
+                Purchase Premium · Contact support@cashngifts.in
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* Dual Profile Selectors */}
+        <div className="mt-6 grid gap-6 md:grid-cols-2 border-t border-ink-800/80 pt-6">
+          {/* 1st Profile (Primary / You / Family member from DB) */}
+          <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-skysoft">
+                1st Person (Main Profile)
+              </span>
+              {profiles.length > 0 && (
+                <span className="text-[11px] text-mist-400">
+                  {profiles.length} saved in database
+                </span>
+              )}
+            </div>
+
+            {profiles.length > 0 ? (
+              <div>
+                <label className="block text-[11px] font-medium text-mist-400 mb-1">
+                  Choose from your saved profiles:
+                </label>
+                <select
+                  value={selectedProfileId}
+                  onChange={(e) => handleSelectPrimaryProfile(e.target.value)}
+                  className="ios-input w-full rounded-2xl px-4 py-2.5 text-xs font-medium"
+                >
+                  <option value="custom">-- Enter Custom / New Person --</option>
+                  {profiles.map((p) => (
+                    <option key={p.id} value={p.id} className="bg-[#0E1014] text-white">
+                      {p.label}: {p.fullName || "Unnamed"} ({p.dob})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <p className="text-[11px] text-mist-400 italic">
+                No saved profiles found in database. Enter name and date below:
+              </p>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <div>
+                <label className="block text-[11px] font-medium text-mist-400">Full Name</label>
+                <input
+                  type="text"
+                  value={primaryName}
+                  onChange={(e) => {
+                    setSelectedProfileId("custom");
+                    onPrimarySelect(e.target.value, primaryDob);
+                  }}
+                  placeholder="e.g. Your Name"
+                  className="ios-input mt-1 w-full rounded-2xl px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium text-mist-400">Date of Birth</label>
+                <input
+                  type="date"
+                  value={primaryDob}
+                  onChange={(e) => {
+                    setSelectedProfileId("custom");
+                    onPrimarySelect(primaryName, e.target.value);
+                  }}
+                  className="ios-input mt-1 w-full rounded-2xl px-3 py-2 font-mono text-xs"
+                />
+              </div>
+            </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="partner-dob"
-              className="block pl-1 text-[11px] font-medium text-mist-400"
-            >
-              {messages.form.partnerDob}
-            </label>
-            <input
-              id="partner-dob"
-              type="date"
-              value={partnerDob}
-              onChange={(e) => onPartnerDobChange(e.target.value)}
-              className="ios-input mt-1.5 w-full rounded-2xl px-4 py-2.5 font-mono text-sm"
-            />
+          {/* 2nd Profile (Companion / Partner) */}
+          <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4 space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-mist-50/10 px-2.5 py-0.5 text-[11px] font-bold text-mist-200">
+              2nd Person (Companion / Partner)
+            </span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <div>
+                <label className="block text-[11px] font-medium text-mist-400">Partner Name</label>
+                <input
+                  type="text"
+                  value={partnerName}
+                  onChange={(e) => onPartnerNameChange(e.target.value)}
+                  placeholder="e.g. Partner / Spouse Name"
+                  className="ios-input mt-1 w-full rounded-2xl px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium text-mist-400">Date of Birth</label>
+                <input
+                  type="date"
+                  value={partnerDob}
+                  onChange={(e) => onPartnerDobChange(e.target.value)}
+                  className="ios-input mt-1 w-full rounded-2xl px-3 py-2 font-mono text-xs"
+                />
+              </div>
+            </div>
+            <p className="text-[11px] text-mist-400">
+              Enter companion details to calculate their Vedic compatibility and wedding dates.
+            </p>
           </div>
         </div>
 
         {/* Prompt when primary or partner DOB is empty */}
-        {!isInputReady && (
+        {!isInputReady && !isQuotaExceeded && (
           <div className="mt-5 rounded-2xl border border-dashed border-ink-700/60 bg-obsidian/40 p-6 text-center">
             <p className="text-xs text-mist-300">
               {!primaryDob.trim()
-                ? "Please enter your Date of Birth in the top bar above and Partner Date of Birth here to calculate compatibility."
-                : "Please select Partner Date of Birth above to calculate relationship compatibility."}
+                ? "Please enter or select Date of Birth for the 1st Person to begin compatibility calculation."
+                : "Please select Date of Birth for the 2nd Person to view their compatibility report."}
             </p>
           </div>
         )}
@@ -120,7 +228,7 @@ export function CompatibilityPanel({
           </p>
         )}
 
-        {result && isInputReady && (
+        {result && isInputReady && !isQuotaExceeded && (
           <>
             {/* Core Score Grid */}
             <div className="mt-6 grid gap-4 sm:grid-cols-4">
@@ -173,20 +281,20 @@ export function CompatibilityPanel({
               </div>
             </div>
 
-            {/* Deep Comprehensive Analysis Sections */}
+            {/* Plain-Language Comprehensive Analysis Sections */}
             {deepAnalysis && (
               <div className="mt-8 space-y-6 border-t border-ink-800/80 pt-6">
                 {/* 1. Takeaway & Dynamic */}
-                <div className="rounded-2xl border border-ink-700/60 bg-ink-950/70 p-5 space-y-3">
+                <div className="rounded-2xl border border-ink-700/60 bg-ink-950/70 p-5 space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-royal-500/20 text-xs font-bold text-skysoft">
                       1
                     </span>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-skysoft">
-                      Executive Takeaway &amp; Relationship Dynamic
+                      Summary &amp; Relationship Dynamic
                     </h3>
                   </div>
-                  <p className="text-sm leading-relaxed text-mist-100">
+                  <p className="text-sm leading-relaxed text-mist-100 font-medium">
                     {deepAnalysis.takeaway}
                   </p>
                   <p className="text-xs leading-relaxed text-mist-300">
@@ -194,14 +302,14 @@ export function CompatibilityPanel({
                   </p>
                 </div>
 
-                {/* 2. Charts & Surnames Harmony */}
-                <div className="rounded-2xl border border-ink-700/60 bg-ink-950/70 p-5 space-y-3">
+                {/* 2. Charts & Names Compatibility */}
+                <div className="rounded-2xl border border-ink-700/60 bg-ink-950/70 p-5 space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-royal-500/20 text-xs font-bold text-skysoft">
                       2
                     </span>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-skysoft">
-                      Why Your Charts &amp; Surnames Complement Each Other
+                      Why Your Numbers &amp; Personalities Work Together
                     </h3>
                   </div>
                   <p className="text-xs leading-relaxed text-mist-200">
@@ -210,23 +318,23 @@ export function CompatibilityPanel({
                 </div>
 
                 {/* 3. Combined Lo Shu Grid Overview */}
-                <div className="rounded-2xl border border-ink-700/60 bg-ink-950/70 p-5 space-y-4">
+                <div className="rounded-2xl border border-ink-700/60 bg-ink-950/70 p-5 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-royal-500/20 text-xs font-bold text-skysoft">
                       3
                     </span>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-skysoft">
-                      Combined Lo Shu Grid &amp; Plane Harmony
+                      Combined Strengths (Lo Shu Grid)
                     </h3>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="rounded-xl border border-ink-800 bg-obsidian/60 p-4">
-                      <h4 className="text-xs font-semibold text-mist-100 mb-2">Activated Joint Planes</h4>
-                      <ul className="space-y-1.5 text-xs text-mist-300">
+                      <h4 className="text-xs font-semibold text-mist-100 mb-2">Key Areas Where You Connect</h4>
+                      <ul className="space-y-2 text-xs text-mist-300">
                         {deepAnalysis.combinedLoShuOverview.jointStrengths.map((s, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <span className="text-emerald-400 mt-0.5">✓</span>
+                            <span className="text-emerald-400 font-bold mt-0.5">✓</span>
                             <span>{s}</span>
                           </li>
                         ))}
@@ -234,30 +342,32 @@ export function CompatibilityPanel({
                     </div>
 
                     <div className="rounded-xl border border-ink-800 bg-obsidian/60 p-4">
-                      <h4 className="text-xs font-semibold text-mist-100 mb-2">Planetary Numbers Present</h4>
+                      <h4 className="text-xs font-semibold text-mist-100 mb-2">Numbers in Your Union</h4>
                       <div className="flex items-center gap-2 text-xs text-mist-300">
-                        <span className="font-semibold text-skysoft">{primaryName || "Partner A"}:</span>
+                        <span className="font-semibold text-skysoft">{primaryName || "1st Person"}:</span>
                         <span className="font-mono text-mist-100">[{deepAnalysis.combinedLoShuOverview.personAPresence.join(", ")}]</span>
                       </div>
                       <div className="flex items-center gap-2 text-xs text-mist-300 mt-1">
-                        <span className="font-semibold text-skysoft">{partnerName || "Partner B"}:</span>
+                        <span className="font-semibold text-skysoft">{partnerName || "2nd Person"}:</span>
                         <span className="font-mono text-mist-100">[{deepAnalysis.combinedLoShuOverview.personBPresence.join(", ")}]</span>
                       </div>
                       <p className="text-[11px] text-mist-400 mt-2">
-                        Missing from union: {deepAnalysis.combinedLoShuOverview.missingCombined.length > 0 ? deepAnalysis.combinedLoShuOverview.missingCombined.join(", ") : "None — Full 9-grid coverage achieved."}
+                        {deepAnalysis.combinedLoShuOverview.missingCombined.length > 0
+                          ? `Missing numbers: ${deepAnalysis.combinedLoShuOverview.missingCombined.join(", ")} (easy to balance with simple daily habits)`
+                          : "Full coverage across all 9 grid numbers!"}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* 4. Best Wedding Years, Months & Dates (Bengali Panjika) */}
+                {/* 4. Best Wedding Years, Months & Dates */}
                 <div className="rounded-2xl border border-royal-500/30 bg-royal-500/[0.04] p-5 space-y-4">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-royal-500 text-xs font-bold text-white">
                       4
                     </span>
                     <h3 className="text-sm font-bold uppercase tracking-wider text-skysoft">
-                      Best Wedding Years, Months &amp; Dates (Numerology + Bengali Panjika)
+                      Best Wedding Years, Months &amp; Dates (Bengali Panjika &amp; Numerology)
                     </h3>
                   </div>
 
@@ -277,7 +387,7 @@ export function CompatibilityPanel({
                     </div>
 
                     <div className="rounded-xl border border-ink-800 bg-obsidian/80 p-3.5">
-                      <span className="text-[11px] uppercase tracking-wider text-mist-400 font-semibold">Auspicious Panjika Months</span>
+                      <span className="text-[11px] uppercase tracking-wider text-mist-400 font-semibold">Auspicious Months</span>
                       <p className="text-xs text-mist-200 mt-1">
                         Agrahayan, Magh, Falgun, Boishakh
                       </p>
@@ -285,7 +395,7 @@ export function CompatibilityPanel({
                   </div>
 
                   <div className="rounded-xl border border-ink-800 bg-obsidian/60 p-4">
-                    <h4 className="text-xs font-bold text-mist-100 mb-1">Practical Notes &amp; Panjika Guidelines</h4>
+                    <h4 className="text-xs font-bold text-mist-100 mb-1">Traditional Panjika Advice</h4>
                     <p className="text-xs leading-relaxed text-mist-300">
                       {deepAnalysis.bestWeddingTiming.panjikaNotes}
                     </p>
@@ -297,7 +407,7 @@ export function CompatibilityPanel({
                   {/* Positives */}
                   <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.04] p-5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
-                      Core Strengths &amp; Positives
+                      Main Strengths
                     </h4>
                     <ul className="space-y-2 text-xs text-mist-200">
                       {deepAnalysis.positives.map((p, idx) => (
@@ -312,7 +422,7 @@ export function CompatibilityPanel({
                   {/* Negatives */}
                   <div className="rounded-2xl border border-rose-500/30 bg-rose-500/[0.04] p-5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
-                      Points of Caution &amp; Growth
+                      Things to Be Careful About
                     </h4>
                     <ul className="space-y-2 text-xs text-mist-200">
                       {deepAnalysis.negatives.map((n, idx) => (
@@ -325,11 +435,14 @@ export function CompatibilityPanel({
                   </div>
                 </div>
 
-                {/* Remedies */}
+                {/* Remedies (Simple & Helpful) */}
                 <div className="rounded-2xl border border-amber-500/30 bg-amber-500/[0.04] p-5">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-3">
-                    Remedies &amp; Harmonization Practices
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+                    Simple Remedies for Harmony &amp; Good Luck
                   </h4>
+                  <p className="text-[11px] text-mist-400 mb-3">
+                    Easy, everyday habits to keep positive energy and warmth in your relationship:
+                  </p>
                   <ul className="space-y-2 text-xs text-mist-200">
                     {deepAnalysis.remedies.map((r, idx) => (
                       <li key={idx} className="flex items-start gap-2">

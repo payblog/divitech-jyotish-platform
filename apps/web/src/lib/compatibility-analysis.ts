@@ -30,8 +30,8 @@ export function synthesizeCompatibilityAnalysis(
   bhagyankB: number,
   overallScore: number
 ): DeepCompatibilityAnalysis {
-  const nameA = personAName.trim() || "Person A";
-  const nameB = personBName.trim() || "Person B";
+  const nameA = personAName.trim() || "1st Person";
+  const nameB = personBName.trim() || "2nd Person";
 
   // Calculate digits in both birth dates for Lo Shu
   const digitsA = personADob.replace(/\D/g, "").split("").map(Number).filter((n) => n >= 1 && n <= 9);
@@ -40,24 +40,27 @@ export function synthesizeCompatibilityAnalysis(
   const missingCombined = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => !combinedSet.has(n));
 
   const jointStrengths: string[] = [];
-  if (combinedSet.has(4) && combinedSet.has(9) && combinedSet.has(2)) jointStrengths.push("Mental Plane (4-9-2): Intellectual synergy & visionary alignment");
-  if (combinedSet.has(3) && combinedSet.has(5) && combinedSet.has(7)) jointStrengths.push("Emotional Plane (3-5-7): Deep empathy, spiritual grounding & inner stability");
-  if (combinedSet.has(8) && combinedSet.has(1) && combinedSet.has(6)) jointStrengths.push("Practical Plane (8-1-6): Wealth preservation, commercial acumen & home luxury");
-  if (combinedSet.has(2) && combinedSet.has(5) && combinedSet.has(8)) jointStrengths.push("Earth Plane (2-5-8): Unshakable emotional balance, patience & property stability");
-  if (jointStrengths.length === 0) jointStrengths.push("Balanced Dynamic: Mutual reinforcement across individual personal planes");
+  if (combinedSet.has(4) && combinedSet.has(9) && combinedSet.has(2)) jointStrengths.push("Mental Harmony (4-9-2): You think on the same wavelength and make smart life decisions together.");
+  if (combinedSet.has(3) && combinedSet.has(5) && combinedSet.has(7)) jointStrengths.push("Emotional Bond (3-5-7): High empathy, deep friendship, and peaceful understanding.");
+  if (combinedSet.has(8) && combinedSet.has(1) && combinedSet.has(6)) jointStrengths.push("Practical & Financial (8-1-6): Strong ability to save money, build a good home, and live comfortably.");
+  if (combinedSet.has(2) && combinedSet.has(5) && combinedSet.has(8)) jointStrengths.push("Grounding & Stability (2-5-8): Dependable, patient, and good with long-term family investments.");
+  if (jointStrengths.length === 0) jointStrengths.push("Balanced Relationship: You naturally balance each other's strengths and weaknesses.");
 
   const currentYear = 2027;
   const weddingYears = [currentYear + 1, currentYear + 2, currentYear + 4];
 
+  // Plain-language interpretation
+  const quality = overallScore >= 80 ? "very strong and natural" : overallScore >= 65 ? "warm and balanced" : "workable with good mutual adjustments";
+
   return {
-    takeaway: `This alliance between ${nameA} (Mulank ${mulankA} / Bhagyank ${bhagyankA}) and ${nameB} (Mulank ${mulankB} / Bhagyank ${bhagyankB}) yields a robust ${overallScore}/100 resonance. It represents a complimentary balance where intuitive vision and deliberate execution reinforce marital longevity and material prosperity.`,
-    compatibilityDynamic: `${nameA}'s primary driver resonates with ${nameB}'s destiny path. While one partner anchors long-term domestic tranquility and foresight, the other acts as the public catalyst for family ambition. Differences in pacing are natural, but their core ethical compasses align seamlessly.`,
-    whyChartsAndSurnamesComplement: `In traditional Vedic & Chaldean namank vibrations, the consonants and vowels between ${nameA} and ${nameB} bridge potential elemental friction. Where ${nameA}'s birth chart emphasizes personal initiative, ${nameB}'s compound vibration introduces emotional depth and grounded diplomacy. The mutual exchange between their driver and conductor numbers provides natural checks and balances, neutralizing impulsiveness and safeguarding family wealth.`,
+    takeaway: `Your relationship score is ${overallScore}/100, which means this match is ${quality}. ${nameA} and ${nameB} bring complementary energies: where one leads, the other supports, helping both of you build a secure, loving, and prosperous life together.`,
+    compatibilityDynamic: `In daily life, ${nameA} brings clarity, motivation, and planning, while ${nameB} adds warmth, care, and practical balance. Whenever big decisions or family matters come up, talking things through calmly will keep misunderstandings away.`,
+    whyChartsAndSurnamesComplement: `Your birth numbers and names support each other well. When ${nameA} feels rushed or stressed, ${nameB} helps calm the situation down. Likewise, when ${nameB} needs encouragement or a quick push to move forward, ${nameA} provides that positive confidence. This natural give-and-take keeps the relationship peaceful and grounded.`,
     remedies: [
-      "Maintain a silver or natural white crystal element in the northeast sector of the shared master bedroom to harmonize lunar and solar energies.",
-      "Incorporate pastel blue, ivory, and emerald green tones in formal celebrations and ceremony attire.",
-      "Conduct joint charitable contributions on Thursdays or Fridays to activate Guru & Shukra blessings for lasting marital harmony.",
-      "Establish clear mutual financial agreements for major property investments rather than informal verbal understandings."
+      "Keep a small silver bowl or natural crystal on your bedroom side table or northeast corner to keep peace and peaceful sleep.",
+      "Wear soft pleasing colors like light blue, cream, light green, or white during special occasions and important discussions.",
+      "Feed stray animals, birds, or donate food to those in need together on Thursdays or Fridays to invite blessings and positive family luck.",
+      "Keep major family budgeting and property decisions transparent — write things down together so both feel valued and secure."
     ],
     combinedLoShuOverview: {
       personAPresence: Array.from(new Set(digitsA)).sort((a, b) => a - b),
@@ -68,24 +71,24 @@ export function synthesizeCompatibilityAnalysis(
     bestWeddingTiming: {
       years: weddingYears,
       monthsBengali: [
-        "Agrahayan (Mid-Nov to Mid-Dec) - Highly Auspicious",
-        "Magh (Mid-Jan to Mid-Feb) - Abundance & Progeny",
-        "Falgun (Mid-Feb to Mid-Mar) - Joy & Harmonious Union",
-        "Boishakh (Mid-Apr to Mid-May) - Fresh Enterprise & Vitality"
+        "Agrahayan (Nov - Dec): Brings family peace and steady prosperity",
+        "Magh (Jan - Feb): Highly auspicious for family blessings and good health",
+        "Falgun (Feb - Mar): Celebrates joy, love, and sweet understanding",
+        "Boishakh (Apr - May): Auspicious for fresh beginnings and steady growth"
       ],
       auspiciousDates: [2, 6, 11, 15, 20, 24, 29],
-      panjikaNotes: "Per classical Bengali Panjika guidelines (Gupta Press & PM Bagchi traditions), avoid solemnizing marriages during Malamas (intercalary lunar months) and observe positive Tithi alignments (Dwitiya, Panchami, Saptami, Dashami, Trayodashi). Ensure Shubho Drishti coincides with a benefic lunar transit avoiding Rahu Kalam."
+      panjikaNotes: "As per traditional Bengali Panjika rules, make sure to pick an auspicious Tithi (such as Dwitiya, Panchami, Saptami, or Dashami) during the bright lunar phase (Shukla Paksha), and avoid the inauspicious Malamas period for the wedding ceremony."
     },
     positives: [
-      "High natural rapport with mutual respect for individual professional autonomy",
-      "Complementary Lo Shu grid coverage filling critical family prosperity planes",
-      "Sustained emotional loyalty with deep shared commitment to lineage and parents",
-      "Strong material manifestation potential when managing joint assets"
+      "Natural warmth and mutual respect for each other's opinions and personal space",
+      "Together your combined numbers cover all key life areas: emotional bonding, smart planning, and financial stability",
+      "Strong dedication to family, parents, and building a happy peaceful home",
+      "Good financial growth when you plan and invest together"
     ],
     negatives: [
-      "Periodic stubbornness when opinions diverge on social obligations or family boundaries",
-      "Occasional tendency to suppress minor grievances instead of speaking out promptly",
-      "Need for deliberate patience during Personal Year 4 and 7 cycles"
+      "Both can occasionally be stubborn if emotions run high — give each other 10 minutes to cool off before resolving an argument",
+      "Don't bottle up minor irritations; sharing small feelings early prevents bigger arguments later",
+      "During busy work periods, make conscious time for simple dates and daily conversations"
     ]
   };
 }

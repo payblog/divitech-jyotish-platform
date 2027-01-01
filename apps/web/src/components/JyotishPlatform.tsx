@@ -478,14 +478,21 @@ export function JyotishPlatform() {
             <CompatibilityPanel
               messages={messages}
               rulePack={rulePack}
+              profiles={vaultProfiles}
               primaryName={fullName}
               primaryDob={dob}
+              onPrimarySelect={(selectedName, selectedDob) => {
+                setFullName(selectedName);
+                setDob(selectedDob);
+              }}
               partnerName={partnerName}
               partnerDob={partnerDob}
               onPartnerNameChange={setPartnerName}
               onPartnerDobChange={setPartnerDob}
               result={compatibilityOutput.result}
               error={compatibilityOutput.error}
+              remainingQuota={remainingQuota}
+              userTier={user?.tier ?? "free"}
             />
           )}
 
