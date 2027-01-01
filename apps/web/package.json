@@ -12,6 +12,7 @@
   "dependencies": {
     "@divitech/data": "workspace:*",
     "@divitech/numerology": "workspace:*",
+    "firebase": "^13.5.1",
     "next": "^15.2.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

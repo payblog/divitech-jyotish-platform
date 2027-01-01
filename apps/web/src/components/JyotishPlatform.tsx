@@ -26,6 +26,7 @@ import { GeminiAdvisorPanel } from "./GeminiAdvisorPanel";
 import { Header, type PlatformTab } from "./Header";
 import { PersonalYearPanel } from "./PersonalYearPanel";
 import { ProfileVaultPanel } from "./ProfileVaultPanel";
+import { SuperAdminPanel } from "./SuperAdminPanel";
 
 export function JyotishPlatform() {
   const [locale, setLocale] = useState<SupportedLocale>("en");
@@ -363,6 +364,8 @@ export function JyotishPlatform() {
               summary={advisorSummary}
             />
           )}
+
+          {activeTab === "admin" && <SuperAdminPanel />}
         </div>
       </main>
 

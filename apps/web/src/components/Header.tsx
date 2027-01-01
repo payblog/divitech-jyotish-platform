@@ -1,6 +1,7 @@
 "use client";
 
 import type { Messages, SupportedLocale } from "@divitech/data";
+import { useAuth } from "@/lib/auth-context";
 
 export type PlatformTab =
   | "calculator"
@@ -8,7 +9,8 @@ export type PlatformTab =
   | "compatibility"
   | "cycle"
   | "vault"
-  | "advisor";
+  | "advisor"
+  | "admin";
 
 interface HeaderProps {
   messages: Messages;
@@ -77,6 +79,12 @@ export function NavIcon({
           <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
         </svg>
       );
+    case "admin":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      );
   }
 }
 
@@ -88,6 +96,8 @@ export function Header({
   onTabChange,
   vaultCount,
 }: HeaderProps) {
+  const { user, isSuperAdmin, signInWithGoogle, signInAsMockAdmin, signOut } = useAuth();
+
   const tabs: Array<{ id: PlatformTab; label: string; badge?: number }> = [
     { id: "calculator", label: messages.nav.calculator },
     { id: "report", label: "Executive Report & PDF" },
@@ -99,6 +109,7 @@ export function Header({
       badge: vaultCount > 0 ? vaultCount : undefined,
     },
     { id: "advisor", label: messages.nav.advisor },
+    ...(isSuperAdmin ? [{ id: "admin" as PlatformTab, label: "Admin Console" }] : []),
   ];
 
   return (
@@ -158,30 +169,65 @@ export function Header({
             })}
           </nav>
 
-          {/* iOS Segmented Language Switcher */}
-          <div
-            className="inline-flex shrink-0 items-center rounded-full border border-ink-700/60 bg-ink-950 p-0.5"
-            role="group"
-            aria-label="Language switcher"
-          >
-            {LOCALE_OPTIONS.map((opt) => {
-              const active = locale === opt.code;
-              return (
+          {/* Auth & iOS Segmented Language Switcher */}
+          <div className="flex items-center gap-2 shrink-0">
+            {user ? (
+              <div className="flex items-center gap-2">
+                <span className="hidden sm:inline text-xs font-medium text-mist-200">
+                  {user.displayName} ({user.tier})
+                </span>
                 <button
-                  key={opt.code}
                   type="button"
-                  onClick={() => onLocaleChange(opt.code)}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
-                    active
-                      ? "bg-mist-50 text-obsidian shadow-sm"
-                      : "text-mist-400 hover:text-mist-50"
-                  }`}
-                  aria-pressed={active}
+                  onClick={signOut}
+                  className="rounded-full border border-ink-700 bg-ink-900 px-3 py-1 text-[11px] font-medium text-mist-300 hover:bg-ink-800"
                 >
-                  {opt.label}
+                  Sign Out
                 </button>
-              );
-            })}
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={signInWithGoogle}
+                  className="rounded-full bg-royal-500 px-3 py-1 text-[11px] font-semibold text-mist-50 hover:bg-royal-600"
+                >
+                  Google Sign-In
+                </button>
+                <button
+                  type="button"
+                  onClick={signInAsMockAdmin}
+                  title="Demo Admin mode for dipankar@cashngifts.in"
+                  className="hidden sm:inline rounded-full border border-ink-700 bg-ink-950 px-2.5 py-1 text-[10px] font-mono text-mist-400 hover:text-mist-100"
+                >
+                  Admin SSO
+                </button>
+              </div>
+            )}
+
+            <div
+              className="inline-flex shrink-0 items-center rounded-full border border-ink-700/60 bg-ink-950 p-0.5"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {LOCALE_OPTIONS.map((opt) => {
+                const active = locale === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => onLocaleChange(opt.code)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                      active
+                        ? "bg-mist-50 text-obsidian shadow-sm"
+                        : "text-mist-400 hover:text-mist-50"
+                    }`}
+                    aria-pressed={active}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </header>
