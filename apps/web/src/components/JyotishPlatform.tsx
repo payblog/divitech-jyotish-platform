@@ -57,20 +57,21 @@ export function JyotishPlatform() {
   const [messages, setMessages] = useState<Messages>(BUNDLED_MESSAGES.en);
   const [rulePack, setRulePack] = useState<NumerologyRulePack>(DEFAULT_RULE_PACK);
   const [rulePackSource, setRulePackSource] = useState<"local" | "jsdelivr">("local");
-  const [activeTab, setActiveTab] = useState<PlatformTab>("calculator");
+  const [activeTab, setActiveTab] = useState<PlatformTab>("numerology");
+  const [personalSubTab, setPersonalSubTab] = useState<"report" | "calculator" | "cycle" | "advisor">("report");
   const [themeMode, setThemeMode] = useState<"dark" | "light">("dark");
 
   // Primary inputs
   const [profileRelation, setProfileRelation] = useState<string>("Myself");
   const [customRelation, setCustomRelation] = useState<string>("");
-  const [fullName, setFullName] = useState<string>("");
-  const [dob, setDob] = useState<string>("");
+  const [fullName, setFullName] = useState<string>("Dipankar Sanyal");
+  const [dob, setDob] = useState<string>("1993-06-02");
   const [preserveMaster, setPreserveMaster] = useState<boolean>(true);
   const [startYear, setStartYear] = useState<number>(2027);
 
   // Compatibility Partner B
-  const [partnerName, setPartnerName] = useState<string>("Meera Roy");
-  const [partnerDob, setPartnerDob] = useState<string>("1992-05-14");
+  const [partnerName, setPartnerName] = useState<string>("Nilakshi Ghosh");
+  const [partnerDob, setPartnerDob] = useState<string>("1998-03-30");
 
   // Local Vault state
   const [vaultProfiles, setVaultProfiles] = useState<VaultProfile[]>([]);
@@ -165,7 +166,8 @@ export function JyotishPlatform() {
       alert("Account limit reached. Contact Super Admin (dipankar@cashngifts.in) to upgrade your account.");
       return;
     }
-    setActiveTab("report");
+    setActiveTab("numerology");
+    setPersonalSubTab("report");
   }
 
   const engineOutput = useMemo(() => {
@@ -238,8 +240,8 @@ export function JyotishPlatform() {
       />
 
       <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-        {/* Profile Input / Switcher Hero Card (Only shown on Calculator / Home tab so it does not repeat across views) */}
-        {activeTab === "calculator" && (
+        {/* Profile Input / Switcher Hero Card */}
+        {activeTab === "numerology" && (
           <section className="ios-card relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10">
           {/* Subtle decorative celestial dial on the right */}
           <svg
@@ -365,20 +367,96 @@ export function JyotishPlatform() {
 
         {/* Active View */}
         <div className="mt-6">
-          {activeTab === "calculator" && (
-            <CalculatorPanel
-              messages={messages}
-              rulePack={rulePack}
-              indian={engineOutput.indian}
-              chaldean={engineOutput.chaldean}
-              pythagorean={engineOutput.pythagorean}
-              preserveMaster={preserveMaster}
-              onToggleMaster={setPreserveMaster}
-              error={engineOutput.error}
-            />
-          )}
+          {activeTab === "numerology" && (
+            <div className="space-y-6">
+              {/* Sleek Sub-Tabs Navigation for Personal Numerology */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-700/60 bg-ink-950/80 p-1.5 backdrop-blur-xl">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPersonalSubTab("report")}
+                    className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      personalSubTab === "report"
+                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
+                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                    }`}
+                  >
+                    📄 Executive Report &amp; PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPersonalSubTab("calculator")}
+                    className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      personalSubTab === "calculator"
+                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
+                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                    }`}
+                  >
+                    🔢 Calculator &amp; Traces
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPersonalSubTab("cycle")}
+                    className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      personalSubTab === "cycle"
+                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
+                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                    }`}
+                  >
+                    📅 9-Year Cycle
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPersonalSubTab("advisor")}
+                    className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      personalSubTab === "advisor"
+                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
+                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                    }`}
+                  >
+                    ✨ AI Advisor (Gemini)
+                  </button>
+                </div>
 
-          {activeTab === "report" && <ExecutiveReportView />}
+                <div className="hidden sm:flex items-center gap-2 pr-2 text-xs text-mist-400">
+                  <span>Current: </span>
+                  <strong className="text-mist-100 font-medium">{fullName || "Your Profile"}</strong>
+                </div>
+              </div>
+
+              {personalSubTab === "report" && <ExecutiveReportView />}
+
+              {personalSubTab === "calculator" && (
+                <CalculatorPanel
+                  messages={messages}
+                  rulePack={rulePack}
+                  indian={engineOutput.indian}
+                  chaldean={engineOutput.chaldean}
+                  pythagorean={engineOutput.pythagorean}
+                  preserveMaster={preserveMaster}
+                  onToggleMaster={setPreserveMaster}
+                  error={engineOutput.error}
+                />
+              )}
+
+              {personalSubTab === "cycle" && (
+                <PersonalYearPanel
+                  messages={messages}
+                  startYear={startYear}
+                  onStartYearChange={setStartYear}
+                  cycle={engineOutput.cycle}
+                />
+              )}
+
+              {personalSubTab === "advisor" && (
+                <GeminiAdvisorPanel
+                  messages={messages}
+                  locale={locale}
+                  summary={advisorSummary}
+                />
+              )}
+            </div>
+          )}
 
           {activeTab === "compatibility" && (
             <CompatibilityPanel
@@ -390,15 +468,6 @@ export function JyotishPlatform() {
               onPartnerDobChange={setPartnerDob}
               result={compatibilityOutput.result}
               error={compatibilityOutput.error}
-            />
-          )}
-
-          {activeTab === "cycle" && (
-            <PersonalYearPanel
-              messages={messages}
-              startYear={startYear}
-              onStartYearChange={setStartYear}
-              cycle={engineOutput.cycle}
             />
           )}
 
@@ -417,7 +486,8 @@ export function JyotishPlatform() {
                 }
                 setFullName(profile.fullName);
                 setDob(profile.dob);
-                setActiveTab("calculator");
+                setActiveTab("numerology");
+                setPersonalSubTab("report");
               }}
               onLoadAsPartner={(profile) => {
                 setPartnerName(profile.fullName || profile.label);
@@ -425,14 +495,6 @@ export function JyotishPlatform() {
                 setActiveTab("compatibility");
               }}
               onSaveCurrent={handleSaveCurrentToVault}
-            />
-          )}
-
-          {activeTab === "advisor" && (
-            <GeminiAdvisorPanel
-              messages={messages}
-              locale={locale}
-              summary={advisorSummary}
             />
           )}
 

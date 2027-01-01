@@ -4,12 +4,9 @@ import type { Messages, SupportedLocale } from "@divitech/data";
 import { useAuth } from "@/lib/auth-context";
 
 export type PlatformTab =
-  | "calculator"
-  | "report"
+  | "numerology"
   | "compatibility"
-  | "cycle"
   | "vault"
-  | "advisor"
   | "admin";
 
 interface HeaderProps {
@@ -37,20 +34,10 @@ export function NavIcon({
   className?: string;
 }) {
   switch (id) {
-    case "calculator":
+    case "numerology":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" />
-        </svg>
-      );
-    case "report":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-          <polyline points="10 9 9 9 8 9" />
         </svg>
       );
     case "compatibility":
@@ -60,25 +47,12 @@ export function NavIcon({
           <circle cx="15" cy="12" r="5" />
         </svg>
       );
-    case "cycle":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 1 1-3-6.7" />
-          <path d="M21 3v6h-6" />
-        </svg>
-      );
     case "vault":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <rect x="4" y="4" width="16" height="16" rx="4" />
           <circle cx="12" cy="12" r="3" />
           <path d="M12 9v6" />
-        </svg>
-      );
-    case "advisor":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
         </svg>
       );
     case "admin":
@@ -103,16 +77,13 @@ export function Header({
   const { user, isSuperAdmin, signInWithGoogle, signOut } = useAuth();
 
   const tabs: Array<{ id: PlatformTab; label: string; badge?: number }> = [
-    { id: "calculator", label: messages.nav.calculator },
-    { id: "report", label: "Executive Report & PDF" },
-    { id: "compatibility", label: messages.nav.compatibility },
-    { id: "cycle", label: messages.nav.cycle },
+    { id: "numerology", label: "Personal Numerology" },
+    { id: "compatibility", label: "Relationship Compatibility" },
     {
       id: "vault",
-      label: messages.nav.vault,
+      label: "Profile Vault",
       badge: vaultCount > 0 ? vaultCount : undefined,
     },
-    { id: "advisor", label: messages.nav.advisor },
     ...(isSuperAdmin ? [{ id: "admin" as PlatformTab, label: "Admin Console" }] : []),
   ];
 
@@ -123,7 +94,7 @@ export function Header({
           {/* Brand */}
           <button
             type="button"
-            onClick={() => onTabChange("calculator")}
+            onClick={() => onTabChange("numerology")}
             className="flex shrink-0 items-center gap-2.5 text-left"
           >
             <span className="brand-orb flex h-8 w-8 items-center justify-center rounded-full">
@@ -247,8 +218,8 @@ export function Header({
               aria-current={active ? "page" : undefined}
             >
               <NavIcon id={tab.id} className="h-4 w-4" />
-              <span className="max-w-[48px] truncate text-[9px] font-medium leading-none">
-                {tab.id === "report" ? "Report" : tab.id === "compatibility" ? "Match" : tab.id === "cycle" ? "Cycle" : tab.label}
+              <span className="max-w-[64px] truncate text-[10px] font-medium leading-none">
+                {tab.label}
               </span>
               {tab.badge !== undefined && (
                 <span className="absolute top-1 right-2 h-1.5 w-1.5 rounded-full bg-mist-50" />
