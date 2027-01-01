@@ -61,17 +61,17 @@ export function JyotishPlatform() {
   const [personalSubTab, setPersonalSubTab] = useState<"report" | "calculator" | "cycle" | "advisor">("report");
   const [themeMode, setThemeMode] = useState<"dark" | "light">("dark");
 
-  // Primary inputs
+  // Primary inputs (Default empty for privacy)
   const [profileRelation, setProfileRelation] = useState<string>("Myself");
   const [customRelation, setCustomRelation] = useState<string>("");
-  const [fullName, setFullName] = useState<string>("Dipankar Sanyal");
-  const [dob, setDob] = useState<string>("1993-06-02");
+  const [fullName, setFullName] = useState<string>("");
+  const [dob, setDob] = useState<string>("");
   const [preserveMaster, setPreserveMaster] = useState<boolean>(true);
   const [startYear, setStartYear] = useState<number>(2027);
 
   // Compatibility Partner B
-  const [partnerName, setPartnerName] = useState<string>("Nilakshi Ghosh");
-  const [partnerDob, setPartnerDob] = useState<string>("1998-03-30");
+  const [partnerName, setPartnerName] = useState<string>("");
+  const [partnerDob, setPartnerDob] = useState<string>("");
 
   // Local Vault state
   const [vaultProfiles, setVaultProfiles] = useState<VaultProfile[]>([]);

@@ -26,9 +26,9 @@ interface ExecutiveReportViewProps {
 }
 
 export function ExecutiveReportView({
-  currentFullName = "Dipankar Sanyal",
-  currentDob = "1993-06-02",
-  currentRelation = "Self (Primary)",
+  currentFullName = "",
+  currentDob = "",
+  currentRelation = "Self",
 }: ExecutiveReportViewProps) {
   const { user, remainingQuota, incrementUsage, signInWithGoogle, isSuperAdmin } = useAuth();
 
@@ -38,7 +38,7 @@ export function ExecutiveReportView({
 
   // New member inputs
   const [newFullName, setNewFullName] = useState<string>("");
-  const [newDob, setNewDob] = useState<string>("1993-06-02");
+  const [newDob, setNewDob] = useState<string>("");
   const [newRelation, setNewRelation] = useState<MemberRelation>("self");
   const [newNotes, setNewNotes] = useState<string>("");
 
@@ -47,7 +47,7 @@ export function ExecutiveReportView({
   const [isLoadingGemini, setIsLoadingGemini] = useState<boolean>(false);
   const [quotaBlocked, setQuotaBlocked] = useState<boolean>(false);
 
-  // Load member profiles and clean out any legacy Aarav Kapoor demo profiles from localStorage
+  // Load member profiles and clean out any legacy demo profiles from localStorage
   useEffect(() => {
     let loaded = loadUserMembers(user?.uid);
     if (loaded.some((m) => m.fullName.toLowerCase().includes("aarav") || m.id === "mem_self_default")) {
@@ -72,9 +72,9 @@ export function ExecutiveReportView({
     }
     return {
       id: "current_active",
-      fullName: currentFullName.trim() || "Dipankar Sanyal",
-      dob: currentDob.trim() || "1993-06-02",
-      relationLabel: currentRelation.trim() || "Self (Primary)",
+      fullName: currentFullName.trim(),
+      dob: currentDob.trim(),
+      relationLabel: currentRelation.trim() || "Self",
     };
   }, [selectedMemberId, members, currentFullName, currentDob, currentRelation]);
 
@@ -225,17 +225,19 @@ export function ExecutiveReportView({
           <span className="text-xs font-medium text-mist-400 mr-2">Profiles:</span>
 
           {/* Live Primary Profile Pill */}
-          <div
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
-              activeProfile.id === "current_active"
-                ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
-                : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
-            }`}
-            onClick={() => setSelectedMemberId("current_active")}
-          >
-            <span className="font-semibold">{currentFullName || "Dipankar Sanyal"}</span>
-            <span className="opacity-75 text-[10px] uppercase font-mono">({currentRelation || "Self (Primary)"})</span>
-          </div>
+          {currentFullName ? (
+            <div
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
+                activeProfile.id === "current_active"
+                  ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
+                  : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
+              }`}
+              onClick={() => setSelectedMemberId("current_active")}
+            >
+              <span className="font-semibold">{currentFullName}</span>
+              <span className="opacity-75 text-[10px] uppercase font-mono">({currentRelation || "Self"})</span>
+            </div>
+          ) : null}
 
           {members.map((m) => {
             const isSelected = m.id === activeProfile.id;
