@@ -268,21 +268,6 @@ export function JyotishPlatform() {
     setActiveTab("numerology");
     setPersonalSubTab("report");
   }
-        error: null as string | null,
-      };
-    }
-    try {
-      return {
-        result: scoreCompatibility(dob, partnerDob, rulePack),
-        error: null as string | null,
-      };
-    } catch (err) {
-      return {
-        result: null,
-        error: err instanceof Error ? err.message : "Invalid date for compatibility.",
-      };
-    }
-  }, [dob, partnerDob, rulePack]);
 
   const advisorSummary = useMemo(
     () => ({
