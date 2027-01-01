@@ -79,9 +79,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (snap.exists()) {
         const data = snap.data() as UserAccountProfile;
+        if (data.isBanned && !isSuper) {
+          alert(`Your account has been suspended: ${data.banReason || "Violation of platform policies."}`);
+          await fbSignOut(authInstance!);
+          setUser(null);
+          return;
+        }
+
+        // Check if premium subscription has expired
+        let currentTier = data.tier;
+        if (data.tier === "premium" && data.premiumEndDate) {
+          const nowMs = Date.now();
+          const endMs = new Date(data.premiumEndDate).getTime();
+          if (nowMs > endMs) {
+            currentTier = "free";
+          }
+        }
+
         const updated: UserAccountProfile = {
           ...data,
-          tier: isSuper ? "admin" : data.tier,
+          tier: isSuper ? "admin" : currentTier,
           displayName: fbUser.displayName ?? data.displayName,
           photoURL: fbUser.photoURL ?? data.photoURL,
         };

@@ -34,6 +34,7 @@ export function JyotishPlatform() {
   const [rulePack, setRulePack] = useState<NumerologyRulePack>(DEFAULT_RULE_PACK);
   const [rulePackSource, setRulePackSource] = useState<"local" | "jsdelivr">("local");
   const [activeTab, setActiveTab] = useState<PlatformTab>("calculator");
+  const [themeMode, setThemeMode] = useState<"dark" | "light">("dark");
 
   // Primary inputs (preloaded with deterministic fixture 1994-08-29 → Mulank 2/29, Bhagyank 6/42)
   const [profileLabel, setProfileLabel] = useState<string>("");
@@ -80,9 +81,20 @@ export function JyotishPlatform() {
     };
   }, [locale]);
 
-  function handleVaultChange(next: VaultProfile[]) {
-    setVaultProfiles(next);
-    saveVaultProfiles(next);
+  function toggleTheme() {
+    setThemeMode((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      if (typeof document !== "undefined") {
+        if (next === "light") {
+          document.documentElement.classList.add("theme-light");
+          document.documentElement.classList.remove("dark");
+        } else {
+          document.documentElement.classList.remove("theme-light");
+          document.documentElement.classList.add("dark");
+        }
+      }
+      return next;
+    });
   }
 
   function handleSaveCurrentToVault() {
@@ -168,6 +180,8 @@ export function JyotishPlatform() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         vaultCount={vaultProfiles.length}
+        themeMode={themeMode}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
@@ -373,6 +387,8 @@ export function JyotishPlatform() {
         messages={messages}
         rulePackVersion={rulePack.version}
         rulePackSource={rulePackSource}
+        locale={locale}
+        onLocaleChange={setLocale}
       />
     </div>
   );

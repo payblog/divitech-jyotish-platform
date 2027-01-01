@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FA8FF" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="skin2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="blazer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="78" fill="url(#bg2)" stroke="#2F55E8" stroke-width="3" />
+  <!-- Hair back -->
+  <path d="M46 62 C44 110 52 128 54 136 C64 120 62 82 62 80 Z" fill="#18181B" />
+  <path d="M114 62 C116 110 108 128 106 136 C96 120 98 82 98 80 Z" fill="#18181B" />
+  <!-- Suit / Blazer -->
+  <path d="M32 152 C32 120 54 112 80 112 C106 112 128 120 128 152 Z" fill="url(#blazer)" />
+  <!-- White Silk Collar -->
+  <path d="M72 112 L80 134 L88 112 Z" fill="#FFFFFF" />
+  <path d="M62 114 L80 144 L72 152 L48 152 Z" fill="#334155" />
+  <path d="M98 114 L80 144 L88 152 L112 152 Z" fill="#334155" />
+  <!-- Neck -->
+  <rect x="72" y="92" width="16" height="22" rx="4" fill="#E2A878" />
+  <!-- Head -->
+  <ellipse cx="80" cy="72" rx="22" ry="26" fill="#E2A878" />
+  <!-- Hair top & styled bangs -->
+  <path d="M54 68 C50 44 68 36 80 36 C92 36 110 44 106 68 C104 50 96 46 82 46 C68 46 58 52 54 68 Z" fill="#18181B" />
+  <path d="M54 64 C64 56 74 62 80 58 C84 62 96 56 106 64 C100 52 90 48 80 48 C70 48 60 52 54 64 Z" fill="#27272A" />
+  <!-- Glasses -->
+  <rect x="62" y="66" width="15" height="11" rx="3" fill="none" stroke="#60A5FA" stroke-width="1.8" />
+  <rect x="83" y="66" width="15" height="11" rx="3" fill="none" stroke="#60A5FA" stroke-width="1.8" />
+  <line x1="77" y1="71" x2="83" y2="71" stroke="#60A5FA" stroke-width="1.8" />
+  <!-- Eyes -->
+  <circle cx="69.5" cy="71.5" r="1.8" fill="#0F172A" />
+  <circle cx="90.5" cy="71.5" r="1.8" fill="#0F172A" />
+  <!-- Bindi & Warm Confident Smile -->
+  <circle cx="80" cy="61" r="1.2" fill="#DC2626" />
+  <path d="M74 84 Q80 89 86 84" fill="none" stroke="#991B1B" stroke-width="2" stroke-linecap="round" />
+  <!-- Rating Badge -->
+  <circle cx="120" cy="40" r="14" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5" />
+  <text x="120" y="44" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#78350F" text-anchor="middle">★ 5.0</text>
+</svg>

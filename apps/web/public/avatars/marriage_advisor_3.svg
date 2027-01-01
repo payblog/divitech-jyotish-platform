@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+    <linearGradient id="skin3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="78" fill="url(#bg3)" stroke="#F472B6" stroke-width="3" />
+  <!-- Traditional Saree / Elegant attire -->
+  <path d="M30 152 C30 120 52 110 80 110 C108 110 130 120 130 152 Z" fill="#9D174D" />
+  <!-- Golden Zari Pallu -->
+  <path d="M48 152 L76 112 L92 112 L64 152 Z" fill="#FBBF24" opacity="0.9" />
+  <!-- Neck & Pearl Necklace -->
+  <rect x="72" y="92" width="16" height="22" rx="4" fill="#E8B88A" />
+  <path d="M68 112 Q80 122 92 112" fill="none" stroke="#FDF2F8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 4" />
+  <!-- Head -->
+  <ellipse cx="80" cy="72" rx="23" ry="27" fill="#E8B88A" />
+  <!-- Graceful Hairstyle / Bun with flowers -->
+  <circle cx="58" cy="72" r="14" fill="#18181B" />
+  <circle cx="102" cy="72" r="14" fill="#18181B" />
+  <path d="M54 70 C52 46 66 38 80 38 C94 38 108 46 106 70 C102 48 94 44 80 44 C66 44 58 48 54 70 Z" fill="#18181B" />
+  <!-- Jasmine flower accents -->
+  <circle cx="54" cy="62" r="3" fill="#FEF08A" />
+  <circle cx="106" cy="62" r="3" fill="#FEF08A" />
+  <!-- Eyes & Eyebrows -->
+  <path d="M66 67 Q71 64 76 67" fill="none" stroke="#1F2937" stroke-width="1.8" />
+  <path d="M84 67 Q89 64 94 67" fill="none" stroke="#1F2937" stroke-width="1.8" />
+  <ellipse cx="71" cy="72" rx="2.2" ry="1.8" fill="#1F2937" />
+  <ellipse cx="89" cy="72" rx="2.2" ry="1.8" fill="#1F2937" />
+  <!-- Bindi & Warm smile -->
+  <circle cx="80" cy="62" r="1.8" fill="#BE123C" />
+  <path d="M74 84 Q80 89 86 84" fill="none" stroke="#9F1239" stroke-width="2" stroke-linecap="round" />
+  <!-- Rating Badge -->
+  <circle cx="120" cy="40" r="14" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5" />
+  <text x="120" y="44" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#78350F" text-anchor="middle">★ 4.9</text>
+</svg>

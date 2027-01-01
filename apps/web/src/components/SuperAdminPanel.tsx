@@ -47,13 +47,57 @@ export function SuperAdminPanel() {
     const updated = usersList.map((u) => {
       if (u.uid === uid && u.email.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
         const nextTier = u.tier === "free" ? "premium" : "free";
-        return { ...u, tier: nextTier as "free" | "premium" };
+        const now = new Date();
+        const oneYearLater = new Date();
+        oneYearLater.setFullYear(now.getFullYear() + 1);
+
+        return {
+          ...u,
+          tier: nextTier as "free" | "premium",
+          premiumStartDate: nextTier === "premium" ? now.toISOString().slice(0, 10) : undefined,
+          premiumEndDate: nextTier === "premium" ? oneYearLater.toISOString().slice(0, 10) : undefined,
+        };
       }
       return u;
     });
     setUsersList(updated);
     saveMockAllUsers(updated);
-    setToast("User tier updated.");
+    setToast("User tier updated with subscription window.");
+    setTimeout(() => setToast(null), 2500);
+  }
+
+  function handleSetSubscriptionDates(uid: string, start: string, end: string) {
+    const updated = usersList.map((u) => {
+      if (u.uid === uid) {
+        return {
+          ...u,
+          premiumStartDate: start,
+          premiumEndDate: end,
+        };
+      }
+      return u;
+    });
+    setUsersList(updated);
+    saveMockAllUsers(updated);
+    setToast("Subscription dates saved.");
+    setTimeout(() => setToast(null), 2500);
+  }
+
+  function handleToggleBan(uid: string) {
+    const updated = usersList.map((u) => {
+      if (u.uid === uid && u.email.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
+        const nextBan = !u.isBanned;
+        return {
+          ...u,
+          isBanned: nextBan,
+          banReason: nextBan ? "Account suspended by Super Admin" : undefined,
+        };
+      }
+      return u;
+    });
+    setUsersList(updated);
+    saveMockAllUsers(updated);
+    setToast("User ban status updated.");
     setTimeout(() => setToast(null), 2500);
   }
 
@@ -206,28 +250,48 @@ export function SuperAdminPanel() {
                       {u.usageCount} / {u.tier === "admin" ? "∞" : max}
                     </td>
                     <td className="py-3 px-3">
-                      {isExhausted ? (
-                        <span className="text-rose-400 font-medium">Limit Reached</span>
+                      {u.isBanned ? (
+                        <span className="inline-flex rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-300 border border-rose-400/30">
+                          Banned
+                        </span>
+                      ) : isExhausted ? (
+                        <span className="text-amber-400 font-medium">Limit Reached</span>
                       ) : (
                         <span className="text-emerald-400 font-medium">Active</span>
                       )}
+                      {u.tier === "premium" && u.premiumEndDate && (
+                        <div className="text-[10px] text-mist-400 font-mono mt-0.5">
+                          Expires: {u.premiumEndDate}
+                        </div>
+                      )}
                     </td>
-                    <td className="py-3 px-3 text-right space-x-2">
+                    <td className="py-3 px-3 text-right space-x-1.5">
                       {u.tier !== "admin" && (
                         <>
                           <button
                             type="button"
                             onClick={() => handleToggleTier(u.uid)}
-                            className="rounded-xl border border-ink-700 bg-ink-900 px-3 py-1.5 text-[11px] font-medium text-mist-200 hover:bg-ink-800"
+                            className="rounded-xl border border-ink-700 bg-ink-900 px-2.5 py-1 text-[11px] font-medium text-mist-200 hover:bg-ink-800"
                           >
                             Set {u.tier === "free" ? "Premium" : "Free"}
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleResetUsage(u.uid)}
-                            className="rounded-xl border border-ink-700 bg-ink-900 px-3 py-1.5 text-[11px] font-medium text-skysoft hover:bg-ink-800"
+                            onClick={() => handleToggleBan(u.uid)}
+                            className={`rounded-xl border px-2.5 py-1 text-[11px] font-medium ${
+                              u.isBanned
+                                ? "border-emerald-700 bg-emerald-950 text-emerald-300 hover:bg-emerald-900"
+                                : "border-rose-700 bg-rose-950 text-rose-300 hover:bg-rose-900"
+                            }`}
                           >
-                            Reset Quota
+                            {u.isBanned ? "Unban" : "Ban"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleResetUsage(u.uid)}
+                            className="rounded-xl border border-ink-700 bg-ink-900 px-2.5 py-1 text-[11px] font-medium text-skysoft hover:bg-ink-800"
+                          >
+                            Reset
                           </button>
                         </>
                       )}

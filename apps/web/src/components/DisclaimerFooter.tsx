@@ -1,17 +1,27 @@
 "use client";
 
-import type { Messages } from "@divitech/data";
+import type { Messages, SupportedLocale } from "@divitech/data";
 
 interface DisclaimerFooterProps {
   messages: Messages;
   rulePackVersion: string;
   rulePackSource: "local" | "jsdelivr";
+  locale: SupportedLocale;
+  onLocaleChange: (next: SupportedLocale) => void;
 }
+
+const LOCALE_OPTIONS: Array<{ code: SupportedLocale; label: string }> = [
+  { code: "en", label: "English" },
+  { code: "bn", label: "বাংলা" },
+  { code: "hi", label: "हिन्दी" },
+];
 
 export function DisclaimerFooter({
   messages,
   rulePackVersion,
   rulePackSource,
+  locale,
+  onLocaleChange,
 }: DisclaimerFooterProps) {
   return (
     <footer className="mt-16 border-t border-ink-700/40 pb-24 md:pb-10">
@@ -45,6 +55,35 @@ export function DisclaimerFooter({
               >
                 support@cashngifts.in
               </a>
+            </div>
+
+            {/* Language Switcher moved to Footer */}
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-medium text-mist-400">Language:</span>
+              <div
+                className="inline-flex shrink-0 items-center rounded-full border border-ink-700/60 bg-ink-950 p-0.5"
+                role="group"
+                aria-label="Language switcher"
+              >
+                {LOCALE_OPTIONS.map((opt) => {
+                  const active = locale === opt.code;
+                  return (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      onClick={() => onLocaleChange(opt.code)}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                        active
+                          ? "bg-mist-50 text-obsidian shadow-sm"
+                          : "text-mist-400 hover:text-mist-50"
+                      }`}
+                      aria-pressed={active}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-ink-700/55 bg-obsidian px-3 py-1 font-mono text-[11px] tabular-nums text-mist-400">

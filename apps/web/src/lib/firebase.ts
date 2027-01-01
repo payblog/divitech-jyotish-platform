@@ -38,6 +38,10 @@ export interface UserAccountProfile {
   photoURL?: string;
   tier: "free" | "premium" | "admin";
   usageCount: number;
+  isBanned?: boolean;
+  banReason?: string;
+  premiumStartDate?: string;
+  premiumEndDate?: string;
   createdAt: string;
   updatedAt: string;
 }

@@ -19,6 +19,8 @@ interface HeaderProps {
   activeTab: PlatformTab;
   onTabChange: (tab: PlatformTab) => void;
   vaultCount: number;
+  themeMode: "dark" | "light";
+  onToggleTheme: () => void;
 }
 
 const LOCALE_OPTIONS: Array<{ code: SupportedLocale; label: string }> = [
@@ -95,6 +97,8 @@ export function Header({
   activeTab,
   onTabChange,
   vaultCount,
+  themeMode,
+  onToggleTheme,
 }: HeaderProps) {
   const { user, isSuperAdmin, signInWithGoogle, signOut } = useAuth();
 
@@ -169,8 +173,27 @@ export function Header({
             })}
           </nav>
 
-          {/* Auth & iOS Segmented Language Switcher */}
+          {/* Auth & Theme Toggle */}
           <div className="flex items-center gap-2 shrink-0">
+            {/* Dark / Light Mode Button */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              title={`Switch to ${themeMode === "dark" ? "Light" : "Dark"} mode`}
+              className="rounded-full border border-ink-700/60 bg-ink-950 p-2 text-mist-300 hover:text-mist-50 transition"
+            >
+              {themeMode === "dark" ? (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
+
             {user ? (
               <div className="flex items-center gap-2">
                 <span className="hidden sm:inline-block max-w-[120px] md:max-w-[180px] truncate text-xs font-medium text-mist-200">
@@ -200,31 +223,6 @@ export function Header({
                 </button>
               </div>
             )}
-
-            <div
-              className="inline-flex shrink-0 items-center rounded-full border border-ink-700/60 bg-ink-950 p-0.5"
-              role="group"
-              aria-label="Language switcher"
-            >
-              {LOCALE_OPTIONS.map((opt) => {
-                const active = locale === opt.code;
-                return (
-                  <button
-                    key={opt.code}
-                    type="button"
-                    onClick={() => onLocaleChange(opt.code)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
-                      active
-                        ? "bg-mist-50 text-obsidian shadow-sm"
-                        : "text-mist-400 hover:text-mist-50"
-                    }`}
-                    aria-pressed={active}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </header>
