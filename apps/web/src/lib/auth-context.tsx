@@ -30,8 +30,6 @@ interface AuthContextType {
   systemConfig: SystemDynamicConfig;
   updateSystemConfig: (cfg: Partial<SystemDynamicConfig>) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
-  signInAsMockAdmin: () => void;
-  signInAsMockUser: () => void;
   signOut: () => Promise<void>;
   incrementUsage: () => Promise<boolean>; // returns false if quota exceeded
   remainingQuota: number;
@@ -124,46 +122,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const remainingQuota = user ? Math.max(0, effectiveLimit - user.usageCount) : 0;
 
   async function signInWithGoogle() {
-    if (isFirebaseConfigured && authInstance) {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(authInstance, provider);
-    } else {
-      // Prompt user or sign in as demo user
-      signInAsMockUser();
+    if (!isFirebaseConfigured || !authInstance) {
+      alert(
+        "Firebase is not connected yet! Please provide your Firebase Web App credentials (API Key, Project ID, etc.) in your environment variables."
+      );
+      return;
     }
-  }
-
-  function signInAsMockAdmin() {
-    const adminUser: UserAccountProfile = {
-      uid: "super_admin_dipankar",
-      email: SUPER_ADMIN_EMAIL,
-      displayName: "Dipankar (Super Admin)",
-      tier: "admin",
-      usageCount: 0,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    setUser(adminUser);
-    localStorage.setItem("divitech_mock_user", JSON.stringify(adminUser));
-  }
-
-  function signInAsMockUser() {
-    const demoUser: UserAccountProfile = {
-      uid: "usr_" + Math.random().toString(36).slice(2, 8),
-      email: "guest@divitech.in",
-      displayName: "Demo Member",
-      tier: "free",
-      usageCount: 0,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    setUser(demoUser);
-    localStorage.setItem("divitech_mock_user", JSON.stringify(demoUser));
-
-    // Register in mock table
-    const all = getMockAllUsers();
-    if (!all.some((u) => u.uid === demoUser.uid)) {
-      saveMockAllUsers([...all, demoUser]);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      await signInWithPopup(authInstance, provider);
+    } catch (err: unknown) {
+      console.error("Google Sign-In error:", err);
+      const msg = err instanceof Error ? err.message : String(err);
+      alert(`Google Sign-In failed: ${msg}`);
     }
   }
 
@@ -235,8 +207,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         systemConfig,
         updateSystemConfig,
         signInWithGoogle,
-        signInAsMockAdmin,
-        signInAsMockUser,
         signOut,
         incrementUsage,
         remainingQuota,

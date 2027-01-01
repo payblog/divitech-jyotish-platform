@@ -19,7 +19,7 @@ import {
 } from "@/lib/gemini-dossier";
 
 export function ExecutiveReportView() {
-  const { user, remainingQuota, incrementUsage, signInWithGoogle, signInAsMockAdmin, isSuperAdmin } = useAuth();
+  const { user, remainingQuota, incrementUsage, signInWithGoogle, isSuperAdmin } = useAuth();
 
   const [members, setMembers] = useState<MemberProfile[]>([]);
   const [selectedMemberId, setSelectedMemberId] = useState<string>("");

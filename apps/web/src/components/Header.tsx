@@ -96,7 +96,7 @@ export function Header({
   onTabChange,
   vaultCount,
 }: HeaderProps) {
-  const { user, isSuperAdmin, signInWithGoogle, signInAsMockAdmin, signOut } = useAuth();
+  const { user, isSuperAdmin, signInWithGoogle, signOut } = useAuth();
 
   const tabs: Array<{ id: PlatformTab; label: string; badge?: number }> = [
     { id: "calculator", label: messages.nav.calculator },
@@ -174,7 +174,7 @@ export function Header({
             {user ? (
               <div className="flex items-center gap-2">
                 <span className="hidden sm:inline text-xs font-medium text-mist-200">
-                  {user.displayName} ({user.tier})
+                  {user.displayName} {isSuperAdmin ? "(Super Admin)" : `(${user.tier})`}
                 </span>
                 <button
                   type="button"
@@ -189,17 +189,9 @@ export function Header({
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="rounded-full bg-royal-500 px-3 py-1 text-[11px] font-semibold text-mist-50 hover:bg-royal-600"
+                  className="rounded-full bg-royal-500 px-3.5 py-1 text-[11px] font-semibold text-mist-50 hover:bg-royal-600 transition"
                 >
-                  Google Sign-In
-                </button>
-                <button
-                  type="button"
-                  onClick={signInAsMockAdmin}
-                  title="Demo Admin mode for dipankar@cashngifts.in"
-                  className="hidden sm:inline rounded-full border border-ink-700 bg-ink-950 px-2.5 py-1 text-[10px] font-mono text-mist-400 hover:text-mist-100"
-                >
-                  Admin SSO
+                  Sign in with Google
                 </button>
               </div>
             )}

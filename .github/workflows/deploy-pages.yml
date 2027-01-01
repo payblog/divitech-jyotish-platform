@@ -46,6 +46,13 @@ jobs:
 
       - name: Build static Next.js export
         env:
+          # Firebase Web Configuration for Authentication & Firestore Persistence
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.FIREBASE_STORAGE_BUCKET }}
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.FIREBASE_MESSAGING_SENDER_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
           # Empty string for custom domain (jyotish.divitech.in)
           NEXT_PUBLIC_BASE_PATH: ""
           # Versioned jsDelivr tag URL for JSON rule packs & i18n bundles (override via repo variable if desired)
