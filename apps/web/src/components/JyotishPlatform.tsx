@@ -424,7 +424,13 @@ export function JyotishPlatform() {
                 </div>
               </div>
 
-              {personalSubTab === "report" && <ExecutiveReportView />}
+              {personalSubTab === "report" && (
+                <ExecutiveReportView
+                  currentFullName={fullName}
+                  currentDob={dob}
+                  currentRelation={activeProfileLabel}
+                />
+              )}
 
               {personalSubTab === "calculator" && (
                 <CalculatorPanel

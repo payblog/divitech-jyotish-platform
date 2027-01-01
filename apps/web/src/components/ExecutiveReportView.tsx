@@ -19,16 +19,26 @@ import {
   type DeepGeminiDossier,
 } from "@/lib/gemini-dossier";
 
-export function ExecutiveReportView() {
+interface ExecutiveReportViewProps {
+  currentFullName?: string;
+  currentDob?: string;
+  currentRelation?: string;
+}
+
+export function ExecutiveReportView({
+  currentFullName = "Dipankar Sanyal",
+  currentDob = "1993-06-02",
+  currentRelation = "Self (Primary)",
+}: ExecutiveReportViewProps) {
   const { user, remainingQuota, incrementUsage, signInWithGoogle, isSuperAdmin } = useAuth();
 
   const [members, setMembers] = useState<MemberProfile[]>([]);
-  const [selectedMemberId, setSelectedMemberId] = useState<string>("");
+  const [selectedMemberId, setSelectedMemberId] = useState<string>("current_active");
   const [isAddingMember, setIsAddingMember] = useState<boolean>(false);
 
   // New member inputs
   const [newFullName, setNewFullName] = useState<string>("");
-  const [newDob, setNewDob] = useState<string>("1994-08-29");
+  const [newDob, setNewDob] = useState<string>("1993-06-02");
   const [newRelation, setNewRelation] = useState<MemberRelation>("self");
   const [newNotes, setNewNotes] = useState<string>("");
 
@@ -37,34 +47,54 @@ export function ExecutiveReportView() {
   const [isLoadingGemini, setIsLoadingGemini] = useState<boolean>(false);
   const [quotaBlocked, setQuotaBlocked] = useState<boolean>(false);
 
-  // Load member profiles
+  // Load member profiles and clean out any legacy Aarav Kapoor demo profiles from localStorage
   useEffect(() => {
-    const loaded = loadUserMembers(user?.uid);
-    setMembers(loaded);
-    if (loaded.length > 0 && !selectedMemberId && loaded[0]) {
-      setSelectedMemberId(loaded[0].id);
+    let loaded = loadUserMembers(user?.uid);
+    if (loaded.some((m) => m.fullName.toLowerCase().includes("aarav") || m.id === "mem_self_default")) {
+      loaded = loaded.filter((m) => !m.fullName.toLowerCase().includes("aarav") && m.id !== "mem_self_default");
+      saveUserMembers(loaded, user?.uid);
     }
-  }, [user?.uid, selectedMemberId]);
+    setMembers(loaded);
+  }, [user?.uid]);
 
-  const activeMember = members.find((m) => m.id === selectedMemberId) ?? members[0];
+  // Primary active profile is either selected member from vault or the live profile from the top form
+  const activeProfile = React.useMemo(() => {
+    if (selectedMemberId && selectedMemberId !== "current_active") {
+      const found = members.find((m) => m.id === selectedMemberId);
+      if (found) {
+        return {
+          id: found.id,
+          fullName: found.fullName,
+          dob: found.dob,
+          relationLabel: RELATION_LABELS[found.relation] || found.relation,
+        };
+      }
+    }
+    return {
+      id: "current_active",
+      fullName: currentFullName.trim() || "Dipankar Sanyal",
+      dob: currentDob.trim() || "1993-06-02",
+      relationLabel: currentRelation.trim() || "Self (Primary)",
+    };
+  }, [selectedMemberId, members, currentFullName, currentDob, currentRelation]);
 
   // Generate deterministic numerology profile
   const report: StandaloneReportResult | null = React.useMemo(() => {
-    if (!activeMember) {
+    if (!activeProfile.fullName || !activeProfile.dob) {
       return null;
     }
     return generateStandaloneReport({
-      fullName: activeMember.fullName,
-      dob: activeMember.dob,
+      fullName: activeProfile.fullName,
+      dob: activeProfile.dob,
       referenceYear: 2027,
     });
-  }, [activeMember]);
+  }, [activeProfile]);
 
   // Request Gemini Deep Analysis whenever member changes or explicitly requested
   useEffect(() => {
-    if (activeMember && report) {
+    if (activeProfile && report) {
       setIsLoadingGemini(true);
-      requestDeepGeminiAnalysis(report, RELATION_LABELS[activeMember.relation])
+      requestDeepGeminiAnalysis(report, activeProfile.relationLabel)
         .then((dossier) => {
           setGeminiDossier(dossier);
         })
@@ -74,7 +104,7 @@ export function ExecutiveReportView() {
     } else {
       setGeminiDossier(null);
     }
-  }, [activeMember, report]);
+  }, [activeProfile, report]);
 
   function handleDeleteMember(memberId: string) {
     if (!confirm("Are you sure you want to remove this profile?")) return;
@@ -193,47 +223,55 @@ export function ExecutiveReportView() {
         {/* Member Pills */}
         <div className="mt-6 flex flex-wrap items-center gap-2 pt-4 border-t border-ink-800/80">
           <span className="text-xs font-medium text-mist-400 mr-2">Profiles:</span>
-          {members.length === 0 ? (
-            <span className="text-xs italic text-mist-400">
-              No profiles yet. Click &quot;+ Add Profile&quot; to create your first report.
-            </span>
-          ) : (
-            members.map((m) => {
-              const isSelected = m.id === (activeMember?.id ?? "");
-              return (
-                <div
-                  key={m.id}
-                  className={`inline-flex items-center gap-2 rounded-full pl-4 pr-2 py-1.5 text-xs font-medium transition ${
-                    isSelected
-                      ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
-                      : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
-                  }`}
+
+          {/* Live Primary Profile Pill */}
+          <div
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
+              activeProfile.id === "current_active"
+                ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
+                : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
+            }`}
+            onClick={() => setSelectedMemberId("current_active")}
+          >
+            <span className="font-semibold">{currentFullName || "Dipankar Sanyal"}</span>
+            <span className="opacity-75 text-[10px] uppercase font-mono">({currentRelation || "Self (Primary)"})</span>
+          </div>
+
+          {members.map((m) => {
+            const isSelected = m.id === activeProfile.id;
+            return (
+              <div
+                key={m.id}
+                className={`inline-flex items-center gap-2 rounded-full pl-4 pr-2 py-1.5 text-xs font-medium transition ${
+                  isSelected
+                    ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
+                    : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedMemberId(m.id)}
+                  className="flex items-center gap-1.5"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedMemberId(m.id)}
-                    className="flex items-center gap-1.5"
-                  >
-                    <span className="font-semibold">{m.fullName}</span>
-                    <span className="opacity-75 text-[10px] uppercase font-mono">({RELATION_LABELS[m.relation]})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDeleteMember(m.id);
-                    }}
-                    title="Remove Profile"
-                    className="rounded-full p-1 text-mist-400 hover:bg-white/20 hover:text-mist-50 transition"
-                  >
-                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M4 4l8 8M12 4l-8 8" />
-                    </svg>
-                  </button>
-                </div>
-              );
-            })
-          )}
+                  <span className="font-semibold">{m.fullName}</span>
+                  <span className="opacity-75 text-[10px] uppercase font-mono">({RELATION_LABELS[m.relation]})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeleteMember(m.id);
+                  }}
+                  title="Remove Profile"
+                  className="rounded-full p-1 text-mist-400 hover:bg-white/20 hover:text-mist-50 transition"
+                >
+                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M4 4l8 8M12 4l-8 8" />
+                  </svg>
+                </button>
+              </div>
+            );
+          })}
         </div>
 
         {/* Quota Exceeded Alert */}
@@ -344,7 +382,7 @@ export function ExecutiveReportView() {
                 </h1>
                 <p className="text-xs text-mist-400 print:text-slate-600 mt-0.5">
                   DOB: <span className="font-mono font-semibold text-mist-100 print:text-slate-800">{report.input.dob}</span> ·
-                  Relation: <span className="font-medium text-skysoft print:text-blue-700">{activeMember ? RELATION_LABELS[activeMember.relation] : "Self"}</span> ·
+                  Relation: <span className="font-medium text-skysoft print:text-blue-700">{activeProfile.relationLabel}</span> ·
                   Forecast Window: {report.input.referenceYear}–{report.input.referenceYear + 4}
                 </p>
               </div>

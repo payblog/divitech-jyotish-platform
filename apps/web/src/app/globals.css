@@ -87,8 +87,10 @@ html[lang="en"] body {
 }
 
 .theme-light .bg-obsidian,
-.theme-light .bg-ink-950 {
-  background-color: #F1F5F9 !important;
+.theme-light .bg-ink-950,
+.theme-light .bg-\[\#0E1014\]\/90,
+.theme-light .bg-\[\#0E1014\] {
+  background-color: #FFFFFF !important;
 }
 
 .theme-light .border-ink-700,
@@ -96,19 +98,50 @@ html[lang="en"] body {
 .theme-light .border-ink-700\/45,
 .theme-light .border-ink-700\/55,
 .theme-light .border-ink-700\/60,
-.theme-light .border-ink-800 {
+.theme-light .border-ink-800,
+.theme-light .border-ink-800\/80 {
   border-color: #E2E8F0 !important;
+}
+
+.theme-light .text-mist-50,
+.theme-light .text-mist-100,
+.theme-light .text-mist-200 {
+  color: #0F172A !important;
+}
+
+.theme-light .text-mist-300,
+.theme-light .text-mist-400 {
+  color: #475569 !important;
+}
+
+.theme-light .border-white\/10 {
+  border-color: #E2E8F0 !important;
+}
+
+.theme-light .bg-white\/5 {
+  background-color: #F8FAFC !important;
+}
+
+.theme-light .bg-ink-900 {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+.theme-light .bg-ink-800 {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
 }
 
 .theme-light header {
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
   border-bottom-color: #E2E8F0 !important;
 }
 
-.theme-light header nav {
+.theme-light header nav,
+.theme-light .subtab-bar {
   background-color: #FFFFFF !important;
   border-color: #E2E8F0 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
 }
 
 .theme-light header nav button:not(.bg-royal-500) {
@@ -162,6 +195,23 @@ html[lang="en"] body {
   color: #08090B;
   border: 1px solid #DFE2E7;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+}
+
+.theme-light .ios-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
+}
+
+.theme-light .ios-glass {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+.theme-light section[class*="bg-[#0E1014]"],
+.theme-light div[class*="bg-[#0E1014]"] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
 }
 
 /* Signature brand gradient icon orb */
