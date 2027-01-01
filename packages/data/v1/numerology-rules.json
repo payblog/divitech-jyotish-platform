@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "id": "numerology-rules-v1",
+  "masterNumbers": [11, 22, 33],
+  "vowels": ["A", "E", "I", "O", "U"],
+  "chaldeanUnassigned": [9],
+  "chaldean": {
+    "A": 1, "I": 1, "J": 1, "Q": 1, "Y": 1,
+    "B": 2, "K": 2, "R": 2,
+    "C": 3, "G": 3, "L": 3, "S": 3,
+    "D": 4, "M": 4, "T": 4,
+    "E": 5, "H": 5, "N": 5, "X": 5,
+    "U": 6, "V": 6, "W": 6,
+    "O": 7, "Z": 7,
+    "F": 8, "P": 8
+  },
+  "pythagorean": {
+    "A": 1, "J": 1, "S": 1,
+    "B": 2, "K": 2, "T": 2,
+    "C": 3, "L": 3, "U": 3,
+    "D": 4, "M": 4, "V": 4,
+    "E": 5, "N": 5, "W": 5,
+    "F": 6, "O": 6, "X": 6,
+    "G": 7, "P": 7, "Y": 7,
+    "H": 8, "Q": 8, "Z": 8,
+    "I": 9, "R": 9
+  },
+  "planets": {
+    "1": { "sanskrit": "Surya", "english": "Sun", "motif": "Initiative & clarity" },
+    "2": { "sanskrit": "Chandra", "english": "Moon", "motif": "Empathy & rhythm" },
+    "3": { "sanskrit": "Guru", "english": "Jupiter", "motif": "Learning & expression" },
+    "4": { "sanskrit": "Rahu", "english": "North Node", "motif": "Structure & unconventional craft" },
+    "5": { "sanskrit": "Budha", "english": "Mercury", "motif": "Curiosity & adaptability" },
+    "6": { "sanskrit": "Shukra", "english": "Venus", "motif": "Harmony & stewardship" },
+    "7": { "sanskrit": "Ketu", "english": "South Node", "motif": "Contemplation & depth" },
+    "8": { "sanskrit": "Shani", "english": "Saturn", "motif": "Discipline & endurance" },
+    "9": { "sanskrit": "Mangal", "english": "Mars", "motif": "Courage & completion" }
+  },
+  "compatibilityMatrix": {
+    "1": { "1": 86, "2": 90, "3": 88, "4": 58, "5": 84, "6": 54, "7": 68, "8": 42, "9": 92 },
+    "2": { "1": 90, "2": 82, "3": 84, "4": 62, "5": 78, "6": 76, "7": 82, "8": 46, "9": 80 },
+    "3": { "1": 88, "2": 84, "3": 88, "4": 56, "5": 76, "6": 48, "7": 72, "8": 60, "9": 90 },
+    "4": { "1": 58, "2": 62, "3": 56, "4": 74, "5": 82, "6": 86, "7": 72, "8": 78, "9": 44 },
+    "5": { "1": 84, "2": 78, "3": 76, "4": 82, "5": 90, "6": 88, "7": 74, "8": 72, "9": 78 },
+    "6": { "1": 54, "2": 76, "3": 48, "4": 86, "5": 88, "6": 90, "7": 84, "8": 86, "9": 74 },
+    "7": { "1": 68, "2": 82, "3": 72, "4": 72, "5": 74, "6": 84, "7": 80, "8": 52, "9": 68 },
+    "8": { "1": 42, "2": 46, "3": 60, "4": 78, "5": 72, "6": 86, "7": 52, "8": 76, "9": 48 },
+    "9": { "1": 92, "2": 80, "3": 90, "4": 44, "5": 78, "6": 74, "7": 68, "8": 48, "9": 84 }
+  },
+  "personalYearThemes": {
+    "1": { "title": "New Cycle", "focus": "Starting drafts, setting intentions, and cultivating self-reliance." },
+    "2": { "title": "Cooperation", "focus": "Patience, dialogue, quiet observation, and collaborative pacing." },
+    "3": { "title": "Expression", "focus": "Creative output, conversation, study, and joyful sharing." },
+    "4": { "title": "Foundation", "focus": "Routine, craftsmanship, documentation, and practical organization." },
+    "5": { "title": "Exploration", "focus": "Change of perspective, travel of ideas, and flexible adaptation." },
+    "6": { "title": "Stewardship", "focus": "Home, community care, service, and aesthetic balance." },
+    "7": { "title": "Reflection", "focus": "Solitude, research, reading, and inner inquiry." },
+    "8": { "title": "Accountability", "focus": "Structure, long-horizon effort, and measured execution." },
+    "9": { "title": "Completion", "focus": "Closing chapters, decluttering commitments, and preparing renewal." }
+  },
+  "numberThemes": {
+    "1": "Self-starting energy, directness, and independent ideation.",
+    "2": "Sensitivity to tone, partnership mindset, and patient mediation.",
+    "3": "Storytelling, curiosity, warmth, and structured optimism.",
+    "4": "Methodical effort, systems thinking, and grounded experimentation.",
+    "5": "Mobility, quick synthesis, communication, and versatility.",
+    "6": "Caregiving, visual harmony, duty, and community alignment.",
+    "7": "Introspection, analysis, symbolism, and contemplative inquiry.",
+    "8": "Perseverance, stewardship of time, and calm authority.",
+    "9": "Broad perspective, compassion, closure, and creative idealism.",
+    "11": "Master 11 (traditional symbolism): heightened intuition, quiet inspiration, and reflective sensitivity.",
+    "22": "Master 22 (traditional symbolism): long-range building, disciplined craft, and collaborative architecture.",
+    "33": "Master 33 (traditional symbolism): compassionate teaching, steady care, and creative service."
+  }
+}

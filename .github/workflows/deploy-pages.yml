@@ -1,0 +1,71 @@
+name: Deploy Static Site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Run deterministic numerology tests
+        run: pnpm test
+
+      - name: Typecheck workspaces
+        run: pnpm run typecheck
+
+      - name: Resolve GitHub Pages base path
+        id: pages-config
+        uses: actions/configure-pages@v5
+
+      - name: Build static Next.js export
+        env:
+          # Empty string for custom domain (jyotish.divitech.in)
+          NEXT_PUBLIC_BASE_PATH: ""
+          # Versioned jsDelivr tag URL for JSON rule packs & i18n bundles (override via repo variable if desired)
+          NEXT_PUBLIC_JSDELIVR_BASE: ${{ vars.NEXT_PUBLIC_JSDELIVR_BASE || format('https://cdn.jsdelivr.net/gh/{0}@v1.0.0/packages/data', github.repository) }}
+          # Optional Cloudflare Worker proxy URL for consent-gated Gemini Advisor
+          NEXT_PUBLIC_GEMINI_PROXY_URL: ${{ vars.NEXT_PUBLIC_GEMINI_PROXY_URL || '' }}
+        run: pnpm run build:pages
+
+      - name: Upload static artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./apps/web/out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,115 @@
+{
+  "locale": "en",
+  "languageName": "English",
+  "brand": {
+    "name": "Divitech Jyotish",
+    "org": "Divitech Technologies Private Limited",
+    "tagline": "Transparent numerology engines & reflective Vedic tools"
+  },
+  "nav": {
+    "calculator": "Calculator",
+    "compatibility": "Compatibility",
+    "cycle": "9-Year Cycle",
+    "vault": "Profile Vault",
+    "advisor": "AI Advisor"
+  },
+  "disclaimer": {
+    "badge": "Cultural & Reflective Only",
+    "short": "Numerology and Vedic astrology are traditional symbolic frameworks for cultural and reflective exploration only — never medical, psychological, scientific, or investment advice.",
+    "full": "Divitech Jyotish presents deterministic mathematical reductions rooted in traditional Indian, Chaldean, and Pythagorean numerology systems. Outputs are intended strictly for cultural, educational, and personal reflection. They do not constitute medical diagnosis, psychological counseling, scientific proof, legal guidance, or financial and investment advice."
+  },
+  "hero": {
+    "eyebrow": "Static-First • Privacy-First • Verifiable Math",
+    "title": "Deterministic Numerology & Vedic Reflection",
+    "subtitle": "Explore Indian (Mulank & Bhagyank), Chaldean (9 unassigned to letters), and Pythagorean (Master 11/22/33 toggle) calculations with complete step-by-step traces."
+  },
+  "form": {
+    "fullName": "Full Name (Latin letters)",
+    "fullNamePlaceholder": "e.g. Aarav Sen",
+    "dob": "Date of Birth",
+    "partnerName": "Second Name (optional)",
+    "partnerDob": "Second Date of Birth",
+    "referenceYear": "Starting Year for 9-Year Cycle",
+    "preserveMaster": "Preserve Master Numbers (11, 22, 33) in Pythagorean",
+    "calculate": "Calculate & Trace",
+    "saveToVault": "Save to Local Vault",
+    "profileLabel": "Profile Label",
+    "profileLabelPlaceholder": "e.g. Personal, Family"
+  },
+  "results": {
+    "indianTitle": "Indian (Vedic) Numerology",
+    "mulank": "Mulank (Driver / Psychic)",
+    "bhagyank": "Bhagyank (Conductor / Destiny)",
+    "namank": "Namank (Chaldean Name)",
+    "chaldeanTitle": "Chaldean System",
+    "chaldeanNote": "Classical rule: digits 1–8 are assigned to letters; 9 is intentionally unassigned.",
+    "pythagoreanTitle": "Pythagorean System",
+    "lifePath": "Life Path",
+    "expression": "Expression",
+    "soulUrge": "Soul Urge",
+    "personality": "Personality",
+    "compound": "Compound",
+    "root": "Root",
+    "planet": "Traditional Association",
+    "traceTitle": "Step-by-Step Calculation Trace",
+    "showTrace": "Show Trace",
+    "hideTrace": "Hide Trace",
+    "unassignedNotice": "9 unassigned to letters"
+  },
+  "compatibility": {
+    "title": "9×9 Vedic Compatibility Matrix",
+    "subtitle": "Symmetric 0–100 symbolic score combining Mulank-Mulank, Bhagyank-Bhagyank, and cross-harmony from the versioned rule pack.",
+    "overallScore": "Overall Score",
+    "mulankPair": "Mulank Harmony",
+    "bhagyankPair": "Bhagyank Harmony",
+    "crossPair": "Cross Harmony",
+    "matrixTitle": "Reference Matrix (1–9)",
+    "personA": "Profile A",
+    "personB": "Profile B"
+  },
+  "cycle": {
+    "title": "9-Year Personal Year Cycle",
+    "subtitle": "Computed from birth day + birth month + target calendar year.",
+    "year": "Year",
+    "personalYear": "Personal Year",
+    "theme": "Reflective Theme"
+  },
+  "vault": {
+    "title": "Local Profile Vault",
+    "subtitle": "Stored exclusively in your browser's localStorage. Private by default — nothing leaves your device unless you explicitly export or send a consented AI query.",
+    "privacyBadge": "100% Local • Private by Default",
+    "empty": "No saved profiles yet. Calculate a profile above and click \"Save to Local Vault\".",
+    "load": "Load",
+    "setAsPartner": "Compare as B",
+    "delete": "Delete",
+    "exportJson": "Export Vault JSON",
+    "importJson": "Import Vault JSON",
+    "clearAll": "Clear Vault",
+    "importSuccess": "Profiles imported into your local vault.",
+    "importError": "Could not import JSON. Please check the file format.",
+    "savedToast": "Profile saved locally to your browser vault."
+  },
+  "advisor": {
+    "title": "Consent-Gated Gemini Advisor",
+    "subtitle": "Optional AI commentary routed through your configured Cloudflare Worker proxy. No API keys are ever bundled in the client.",
+    "proxyLabel": "Proxy Endpoint URL",
+    "proxyPlaceholder": "https://divitech-gemini-proxy.<account>.workers.dev",
+    "questionLabel": "Reflective Question",
+    "questionPlaceholder": "Ask for a cultural reflection on your current Personal Year or number trace...",
+    "consentLabel": "I explicitly consent to sending my selected summary numbers (and question) to the configured proxy URL above. I understand this is strictly for cultural/reflective exploration, not medical, psychological, scientific, or investment advice.",
+    "submit": "Request Reflection",
+    "sending": "Contacting proxy...",
+    "noProxyError": "Configure a proxy URL (or set NEXT_PUBLIC_GEMINI_PROXY_URL at build time) before sending a request.",
+    "noConsentError": "Explicit privacy consent is required before any outbound request.",
+    "responseTitle": "Advisor Reflection",
+    "notConfigured": "Offline-safe mode: no proxy URL is configured yet. See cloudflare-worker/gemini-proxy.ts to deploy a free-tier proxy."
+  },
+  "footer": {
+    "copyright": "© Divitech Technologies Private Limited",
+    "contact": "Support",
+    "website": "Website",
+    "dataPack": "Rule Pack",
+    "localMode": "Bundled local pack",
+    "cdnMode": "jsDelivr pack"
+  }
+}

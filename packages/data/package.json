@@ -1,0 +1,23 @@
+{
+  "name": "@divitech/data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./v1/manifest.json": "./v1/manifest.json",
+    "./v1/numerology-rules.json": "./v1/numerology-rules.json",
+    "./v1/i18n/en.json": "./v1/i18n/en.json",
+    "./v1/i18n/bn.json": "./v1/i18n/bn.json",
+    "./v1/i18n/hi.json": "./v1/i18n/hi.json"
+  },
+  "files": [
+    "src",
+    "v1"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

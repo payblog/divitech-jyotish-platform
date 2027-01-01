@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-geist: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-bengali: "Noto Sans Bengali", "Inter", system-ui, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #08090B;
+  color: #F2F3F5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="bn"] body {
+  font-family: var(--font-bengali);
+}
+
+html[lang="hi"] body {
+  font-family: var(--font-devanagari);
+}
+
+html[lang="en"] body {
+  font-family: var(--font-geist);
+}
+
+/* Refined focus visibility using Soft Sky */
+:focus-visible {
+  outline: 2px solid #8FA8FF;
+  outline-offset: 2px;
+}
+
+/* Subtle obsidian radial ambience */
+.bg-obsidian-grid {
+  background-color: #08090B;
+  background-image:
+    radial-gradient(60% 45% at 50% 0%, rgba(47, 85, 232, 0.14) 0%, rgba(8, 9, 11, 0) 70%),
+    linear-gradient(to right, rgba(60, 65, 73, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(60, 65, 73, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+}
+
+.card-surface {
+  background: linear-gradient(180deg, rgba(18, 20, 24, 0.96) 0%, rgba(14, 16, 20, 0.98) 100%);
+  border: 1px solid rgba(60, 65, 73, 0.65);
+}
+
+.input-surface {
+  background-color: #0E1014;
+  border: 1px solid #3C4149;
+  color: #F2F3F5;
+}
+
+.input-surface::placeholder {
+  color: rgba(195, 200, 208, 0.55);
+}
+
+.input-surface:focus {
+  border-color: #8FA8FF;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 85, 232, 0.2);
+}
+
+/* Date picker icon contrast on dark surfaces */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}

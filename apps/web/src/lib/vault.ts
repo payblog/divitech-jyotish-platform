@@ -1,0 +1,128 @@
+export interface VaultProfile {
+  id: string;
+  label: string;
+  fullName: string;
+  dob: string;
+  createdAt: string;
+  updatedAt: string;
+  isPrivate: true;
+}
+
+export interface VaultExportPayload {
+  schemaVersion: 1;
+  app: "divitech-jyotish-platform";
+  exportedAt: string;
+  profiles: VaultProfile[];
+}
+
+export const VAULT_STORAGE_KEY = "divitech_jyotish_vault_v1";
+
+function isValidIsoDate(value: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+function sanitizeProfile(raw: unknown): VaultProfile | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const obj = raw as Record<string, unknown>;
+  const id = typeof obj.id === "string" && obj.id.trim() ? obj.id.trim() : null;
+  const label = typeof obj.label === "string" && obj.label.trim() ? obj.label.trim().slice(0, 80) : null;
+  const fullName = typeof obj.fullName === "string" ? obj.fullName.trim().slice(0, 160) : "";
+  const dob = typeof obj.dob === "string" && isValidIsoDate(obj.dob.trim()) ? obj.dob.trim() : null;
+
+  if (!id || !label || !dob) return null;
+
+  const now = new Date().toISOString();
+  return {
+    id,
+    label,
+    fullName,
+    dob,
+    createdAt: typeof obj.createdAt === "string" ? obj.createdAt : now,
+    updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : now,
+    isPrivate: true,
+  };
+}
+
+export function loadVaultProfiles(): VaultProfile[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(VAULT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    const list = Array.isArray(parsed)
+      ? parsed
+      : typeof parsed === "object" && parsed !== null && Array.isArray((parsed as { profiles?: unknown }).profiles)
+        ? (parsed as { profiles: unknown[] }).profiles
+        : [];
+    return list
+      .map(sanitizeProfile)
+      .filter((item): item is VaultProfile => item !== null);
+  } catch {
+    return [];
+  }
+}
+
+export function saveVaultProfiles(profiles: VaultProfile[]): void {
+  if (typeof window === "undefined") return;
+  const payload: VaultExportPayload = {
+    schemaVersion: 1,
+    app: "divitech-jyotish-platform",
+    exportedAt: new Date().toISOString(),
+    profiles,
+  };
+  window.localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(payload));
+}
+
+export function createProfileId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `prof-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+export function exportVaultJson(profiles: VaultProfile[]): string {
+  const payload: VaultExportPayload = {
+    schemaVersion: 1,
+    app: "divitech-jyotish-platform",
+    exportedAt: new Date().toISOString(),
+    profiles,
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+export function parseImportedVaultJson(jsonText: string): VaultProfile[] {
+  const parsed = JSON.parse(jsonText) as unknown;
+  const rawList = Array.isArray(parsed)
+    ? parsed
+    : typeof parsed === "object" &&
+        parsed !== null &&
+        Array.isArray((parsed as { profiles?: unknown }).profiles)
+      ? (parsed as { profiles: unknown[] }).profiles
+      : null;
+
+  if (!rawList) {
+    throw new Error("Invalid vault JSON structure.");
+  }
+
+  const valid = rawList
+    .map(sanitizeProfile)
+    .filter((item): item is VaultProfile => item !== null);
+
+  if (valid.length === 0 && rawList.length > 0) {
+    throw new Error("No valid profiles found in imported file.");
+  }
+
+  return valid;
+}
+
+export function mergeVaultProfiles(
+  existing: VaultProfile[],
+  incoming: VaultProfile[]
+): VaultProfile[] {
+  const byId = new Map<string, VaultProfile>();
+  for (const item of existing) byId.set(item.id, item);
+  for (const item of incoming) byId.set(item.id, item);
+  return Array.from(byId.values()).sort((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt)
+  );
+}

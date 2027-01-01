@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+dist/
+build/
+next-env.d.ts
+
+# Env & secrets (never commit keys)
+.env
+.env.*
+!.env.example
+.dev.vars
+wrangler.toml
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# Editors
+.vscode/
+.idea/
