@@ -93,13 +93,15 @@ export function JyotishPlatform() {
       alert("Please enter a Date of Birth before saving.");
       return;
     }
+    const timestamp = new Date().toISOString();
     const newProfile: VaultProfile = {
       id: `profile-${Date.now()}`,
       label: profileLabel.trim() || "Personal",
       fullName: fullName.trim() || "Anonymous",
       dob,
-      notes: "Saved from calculator",
-      createdAt: new Date().toISOString(),
+      createdAt: timestamp,
+      updatedAt: timestamp,
+      isPrivate: true,
     };
     const next = [...vaultProfiles, newProfile];
     handleVaultChange(next);
