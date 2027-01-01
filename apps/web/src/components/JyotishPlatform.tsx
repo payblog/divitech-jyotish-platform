@@ -141,19 +141,30 @@ export function JyotishPlatform() {
     : profileRelation;
 
   const engineOutput = useMemo(() => {
+    const trimmedDob = dob.trim();
+    // Validate complete YYYY-MM-DD before passing to engine calculations
+    if (!trimmedDob || !/^\d{4}-\d{2}-\d{2}$/.test(trimmedDob)) {
+      return {
+        indian: null,
+        chaldean: null,
+        pythagorean: null,
+        cycle: [],
+        error: null as string | null,
+      };
+    }
     try {
-      const indian = calculateIndianNumerology(dob, fullName, rulePack);
+      const indian = calculateIndianNumerology(trimmedDob, fullName, rulePack);
       const chaldean =
         fullName.replace(/[^A-Za-z]/g, "").length > 0
           ? calculateChaldean(fullName, rulePack)
           : null;
       const pythagorean = calculatePythagorean(
-        dob,
+        trimmedDob,
         fullName,
         { preserveMaster },
         rulePack
       );
-      const cycle = calculatePersonalYearCycle(dob, startYear, rulePack);
+      const cycle = calculatePersonalYearCycle(trimmedDob, startYear, rulePack);
       return { indian, chaldean, pythagorean, cycle, error: null as string | null };
     } catch (err) {
       return {
@@ -167,7 +178,14 @@ export function JyotishPlatform() {
   }, [dob, fullName, preserveMaster, startYear, rulePack]);
 
   const compatibilityOutput = useMemo(() => {
-    if (!dob.trim() || !partnerDob.trim()) {
+    const trimmedA = dob.trim();
+    const trimmedB = partnerDob.trim();
+    if (
+      !trimmedA ||
+      !trimmedB ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(trimmedA) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(trimmedB)
+    ) {
       return {
         result: null,
         error: null as string | null,
@@ -175,7 +193,7 @@ export function JyotishPlatform() {
     }
     try {
       return {
-        result: scoreCompatibility(dob, partnerDob, rulePack),
+        result: scoreCompatibility(trimmedA, trimmedB, rulePack),
         error: null as string | null,
       };
     } catch (err) {

@@ -80,14 +80,24 @@ export function ExecutiveReportView({
 
   // Generate deterministic numerology profile
   const report: StandaloneReportResult | null = React.useMemo(() => {
-    if (!activeProfile.fullName || !activeProfile.dob) {
+    const trimmedDob = activeProfile.dob.trim();
+    // Strictly guard against incomplete date inputs (e.g. while typing year in Edge: "0001-02-03" or "202-01-01")
+    if (
+      !activeProfile.fullName ||
+      !trimmedDob ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(trimmedDob)
+    ) {
       return null;
     }
-    return generateStandaloneReport({
-      fullName: activeProfile.fullName,
-      dob: activeProfile.dob,
-      referenceYear: 2027,
-    });
+    try {
+      return generateStandaloneReport({
+        fullName: activeProfile.fullName,
+        dob: trimmedDob,
+        referenceYear: 2027,
+      });
+    } catch {
+      return null;
+    }
   }, [activeProfile]);
 
   // Request Gemini Deep Analysis whenever member changes or explicitly requested
