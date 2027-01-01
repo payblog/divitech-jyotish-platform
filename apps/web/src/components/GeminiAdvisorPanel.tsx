@@ -41,6 +41,11 @@ export function GeminiAdvisorPanel({
   async function handleGenerateAnalysis() {
     setError(null);
 
+    if (!summary.mulank || !summary.bhagyank) {
+      setError("Please enter your Date of Birth on the Calculator tab before generating an AI reading.");
+      return;
+    }
+
     if (!user) {
       signInWithGoogle();
       return;

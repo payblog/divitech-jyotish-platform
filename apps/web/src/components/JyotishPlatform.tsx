@@ -238,8 +238,9 @@ export function JyotishPlatform() {
       />
 
       <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-        {/* Premium Cosmic Insight Hero Card (inspired by iOS flagship astronomy UI) */}
-        <section className="ios-card relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10">
+        {/* Profile Input / Switcher Hero Card (Only shown on Calculator / Home tab so it does not repeat across views) */}
+        {activeTab === "calculator" && (
+          <section className="ios-card relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10">
           {/* Subtle decorative celestial dial on the right */}
           <svg
             viewBox="0 0 260 260"
@@ -360,6 +361,7 @@ export function JyotishPlatform() {
             </p>
           )}
         </section>
+        )}
 
         {/* Active View */}
         <div className="mt-6">
