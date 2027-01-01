@@ -140,17 +140,20 @@ html[lang="en"] body {
 .theme-light header nav,
 .theme-light .subtab-bar {
   background-color: #FFFFFF !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
 }
 
-.theme-light header nav button:not(.bg-royal-500) {
-  color: #64748B !important;
-}
-
-.theme-light header nav button:not(.bg-royal-500):hover {
-  background-color: #F1F5F9 !important;
+.theme-light header nav button:not(.bg-royal-500),
+.theme-light .subtab-btn {
   color: #0F172A !important;
+  font-weight: 600 !important;
+}
+
+.theme-light header nav button:not(.bg-royal-500):hover,
+.theme-light .subtab-btn:hover {
+  background-color: #E2E8F0 !important;
+  color: #000000 !important;
 }
 
 .theme-light .ios-input {

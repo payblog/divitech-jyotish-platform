@@ -201,6 +201,12 @@ export function JyotishPlatform() {
   }, [dob, fullName, preserveMaster, startYear, rulePack]);
 
   const compatibilityOutput = useMemo(() => {
+    if (!dob.trim() || !partnerDob.trim()) {
+      return {
+        result: null,
+        error: null as string | null,
+      };
+    }
     try {
       return {
         result: scoreCompatibility(dob, partnerDob, rulePack),
@@ -374,15 +380,15 @@ export function JyotishPlatform() {
           {activeTab === "numerology" && (
             <div className="space-y-6">
               {/* Sleek Sub-Tabs Navigation for Personal Numerology */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-700/60 bg-ink-950/80 p-1.5 backdrop-blur-xl">
+              <div className="subtab-bar flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-700/60 bg-ink-950/80 p-1.5 backdrop-blur-xl">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("report")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                       personalSubTab === "report"
-                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
-                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                        ? "bg-royal-500 text-white shadow-md shadow-royal-500/25"
+                        : "subtab-btn text-mist-400 hover:text-mist-100 hover:bg-ink-900"
                     }`}
                   >
                     📄 Executive Report &amp; PDF
@@ -392,8 +398,8 @@ export function JyotishPlatform() {
                     onClick={() => setPersonalSubTab("calculator")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                       personalSubTab === "calculator"
-                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
-                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                        ? "bg-royal-500 text-white shadow-md shadow-royal-500/25"
+                        : "subtab-btn text-mist-400 hover:text-mist-100 hover:bg-ink-900"
                     }`}
                   >
                     🔢 Calculator &amp; Traces
@@ -403,8 +409,8 @@ export function JyotishPlatform() {
                     onClick={() => setPersonalSubTab("cycle")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                       personalSubTab === "cycle"
-                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
-                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                        ? "bg-royal-500 text-white shadow-md shadow-royal-500/25"
+                        : "subtab-btn text-mist-400 hover:text-mist-100 hover:bg-ink-900"
                     }`}
                   >
                     📅 9-Year Cycle
@@ -414,8 +420,8 @@ export function JyotishPlatform() {
                     onClick={() => setPersonalSubTab("advisor")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                       personalSubTab === "advisor"
-                        ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
-                        : "text-mist-400 hover:text-mist-100 hover:bg-ink-900"
+                        ? "bg-royal-500 text-white shadow-md shadow-royal-500/25"
+                        : "subtab-btn text-mist-400 hover:text-mist-100 hover:bg-ink-900"
                     }`}
                   >
                     ✨ AI Advisor (Gemini)
@@ -472,6 +478,8 @@ export function JyotishPlatform() {
             <CompatibilityPanel
               messages={messages}
               rulePack={rulePack}
+              primaryName={fullName}
+              primaryDob={dob}
               partnerName={partnerName}
               partnerDob={partnerDob}
               onPartnerNameChange={setPartnerName}
