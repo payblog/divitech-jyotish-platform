@@ -14,49 +14,40 @@ export function DisclaimerFooter({
   rulePackSource,
 }: DisclaimerFooterProps) {
   return (
-    <footer className="mt-16 border-t border-ink-700/60 bg-ink-950/70">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="rounded-xl border border-ink-700/60 bg-ink-900/70 p-4">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 inline-flex shrink-0 rounded-full border border-skysoft/30 bg-royal-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-skysoft">
-              {messages.disclaimer.badge}
-            </span>
-            <p className="text-xs leading-relaxed text-mist-400">
-              {messages.disclaimer.full}
-            </p>
-          </div>
-        </div>
+    <footer className="mt-16 border-t border-ink-700/45">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">
+        <p className="max-w-3xl text-xs leading-relaxed text-mist-400/85">
+          <span className="font-medium text-mist-200">
+            {messages.disclaimer.badge}.
+          </span>{" "}
+          {messages.disclaimer.full}
+        </p>
 
-        <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-mist-400 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="font-medium text-mist-200">
-              {messages.footer.copyright}
-            </span>
+        <div className="mt-6 flex flex-col justify-between gap-3 border-t border-ink-700/35 pt-5 text-xs text-mist-400 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span className="text-mist-200">{messages.footer.copyright}</span>
             <a
               href="https://divitech.in"
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-skysoft"
+              className="transition hover:text-mist-50"
             >
-              {messages.footer.website}: divitech.in
+              divitech.in
             </a>
             <a
               href="mailto:support@cashngifts.in"
-              className="transition hover:text-skysoft"
+              className="transition hover:text-mist-50"
             >
-              {messages.footer.contact}: support@cashngifts.in
+              support@cashngifts.in
             </a>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-lg border border-ink-700/60 bg-obsidian px-2.5 py-1 font-mono text-[11px] text-mist-400">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-skysoft" />
-            <span>
-              {messages.footer.dataPack} v{rulePackVersion} •{" "}
-              {rulePackSource === "jsdelivr"
-                ? messages.footer.cdnMode
-                : messages.footer.localMode}
-            </span>
-          </div>
+          <span className="font-mono text-[11px] tabular-nums text-mist-400/75">
+            {messages.footer.dataPack} v{rulePackVersion} ·{" "}
+            {rulePackSource === "jsdelivr"
+              ? messages.footer.cdnMode
+              : messages.footer.localMode}
+          </span>
         </div>
       </div>
     </footer>

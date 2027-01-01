@@ -60,47 +60,46 @@ export function GeminiAdvisorPanel({
     }
   }
 
+  const contextPairs = Object.entries(summary).filter(
+    ([, value]) => value !== undefined && value !== ""
+  );
+
   return (
-    <section className="card-surface rounded-2xl p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-semibold text-mist-50">
-            {messages.advisor.title}
-          </h2>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-mist-400">
-            {messages.advisor.subtitle}
-          </p>
-        </div>
-        <span className="rounded-full border border-skysoft/30 bg-ink-950 px-2.5 py-1 text-[11px] font-medium text-skysoft">
-          No Client API Keys
-        </span>
+    <section className="max-w-2xl">
+      <div className="border-b border-ink-700/50 pb-4">
+        <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
+          {messages.advisor.title}
+        </h2>
+        <p className="mt-1 text-xs leading-relaxed text-mist-400">
+          {messages.advisor.subtitle}
+        </p>
       </div>
 
       {!proxyUrl.trim() && (
-        <div className="mt-4 rounded-lg border border-ink-700/70 bg-obsidian/70 px-3.5 py-2.5 text-xs text-mist-400">
+        <p className="mt-4 border-l-2 border-ink-700 pl-3 text-xs leading-relaxed text-mist-400">
           {messages.advisor.notConfigured}
-        </div>
+        </p>
       )}
 
-      {/* Preview of outgoing summary payload */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {Object.entries(summary).map(([key, value]) =>
-          value !== undefined && value !== "" ? (
-            <span
-              key={key}
-              className="rounded-md border border-ink-700/70 bg-obsidian px-2 py-1 font-mono text-[11px] text-mist-200"
-            >
-              {key}: <span className="text-skysoft">{String(value)}</span>
-            </span>
-          ) : null
-        )}
-      </div>
+      {/* Quiet monospace summary line */}
+      {contextPairs.length > 0 && (
+        <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-b border-ink-700/35 pb-4 text-xs">
+          {contextPairs.map(([key, value]) => (
+            <div key={key} className="flex items-baseline gap-1.5">
+              <dt className="text-mist-400/80">{key}</dt>
+              <dd className="font-mono font-medium tabular-nums text-mist-50">
+                {String(value)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <div>
           <label
             htmlFor="advisor-proxy-url"
-            className="block text-xs font-medium text-mist-200"
+            className="block text-[11px] font-medium text-mist-400"
           >
             {messages.advisor.proxyLabel}
           </label>
@@ -110,70 +109,72 @@ export function GeminiAdvisorPanel({
             value={proxyUrl}
             onChange={(e) => setProxyUrl(e.target.value)}
             placeholder={messages.advisor.proxyPlaceholder}
-            className="input-surface mt-1.5 w-full rounded-lg px-3 py-2 font-mono text-xs"
+            className="field-input mt-1.5 w-full rounded-md px-3 py-2 font-mono text-xs"
           />
         </div>
 
         <div>
           <label
             htmlFor="advisor-question"
-            className="block text-xs font-medium text-mist-200"
+            className="block text-[11px] font-medium text-mist-400"
           >
             {messages.advisor.questionLabel}
           </label>
           <textarea
             id="advisor-question"
-            rows={3}
+            rows={4}
             maxLength={600}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder={messages.advisor.questionPlaceholder}
-            className="input-surface mt-1.5 w-full rounded-lg px-3 py-2 text-sm"
+            className="field-input mt-1.5 w-full rounded-md px-3 py-2 text-sm leading-relaxed"
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-700/70 bg-obsidian/70 p-3.5 text-xs leading-relaxed text-mist-200">
+        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-mist-400 transition hover:text-mist-200">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-royal-500"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-royal-500"
           />
           <span>{messages.advisor.consentLabel}</span>
         </label>
 
         {error && (
-          <p className="rounded-lg border border-amber-500/40 bg-obsidian px-3 py-2 text-xs text-mist-200">
+          <p className="border-l-2 border-skysoft/70 pl-3 text-xs text-mist-200">
             {error}
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={loading || !consent || !question.trim()}
-          className="inline-flex items-center justify-center rounded-lg bg-royal-500 px-4 py-2 text-sm font-medium text-mist-50 transition hover:bg-royal-600 disabled:cursor-not-allowed disabled:opacity-45"
-        >
-          {loading ? messages.advisor.sending : messages.advisor.submit}
-        </button>
+        <div className="pt-1">
+          <button
+            type="submit"
+            disabled={loading || !consent || !question.trim()}
+            className="rounded-md bg-royal-500 px-4 py-2 text-sm font-medium text-mist-50 transition hover:bg-royal-600 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {loading ? messages.advisor.sending : messages.advisor.submit}
+          </button>
+        </div>
       </form>
 
       {result && (
-        <div className="mt-6 rounded-xl border border-skysoft/35 bg-obsidian/80 p-4">
-          <div className="flex items-center justify-between gap-2">
+        <article className="mt-8 border-t border-ink-700/50 pt-6">
+          <div className="flex items-baseline justify-between gap-2">
             <h3 className="text-sm font-semibold text-mist-50">
               {messages.advisor.responseTitle}
             </h3>
-            <span className="font-mono text-[10px] text-skysoft">
+            <span className="font-mono text-[11px] text-mist-400">
               {result.model}
             </span>
           </div>
-          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-mist-200">
+          <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-mist-200">
             {result.reply}
           </p>
-          <p className="mt-3 border-t border-ink-700/50 pt-2 text-[11px] text-mist-400">
+          <p className="mt-4 text-[11px] text-mist-400/75">
             {result.disclaimer}
           </p>
-        </div>
+        </article>
       )}
     </section>
   );

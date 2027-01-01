@@ -29,6 +29,7 @@ const config: Config = {
           "var(--font-bengali)",
           "var(--font-devanagari)",
           "system-ui",
+          "-apple-system",
           "sans-serif",
         ],
         bn: [
@@ -43,9 +44,6 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
-      },
-      boxShadow: {
-        glow: "0 0 0 1px rgba(143, 168, 255, 0.25), 0 12px 32px rgba(47, 85, 232, 0.16)",
       },
     },
   },

@@ -64,27 +64,22 @@ export function ProfileVaultPanel({
   }
 
   return (
-    <section className="card-surface rounded-2xl p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-semibold text-mist-50">
-              {messages.vault.title}
-            </h2>
-            <span className="rounded-full border border-skysoft/30 bg-royal-500/15 px-2.5 py-0.5 text-[11px] font-medium text-skysoft">
-              {messages.vault.privacyBadge}
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-mist-400">
+    <section>
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ink-700/50 pb-4">
+        <div className="max-w-xl">
+          <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
+            {messages.vault.title}
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-mist-400">
             {messages.vault.subtitle}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onSaveCurrent}
-            className="rounded-lg bg-royal-500 px-3 py-2 text-xs font-medium text-mist-50 transition hover:bg-royal-600"
+            className="rounded-md bg-royal-500 px-3 py-1.5 text-xs font-medium text-mist-50 transition hover:bg-royal-600"
           >
             {messages.form.saveToVault}
           </button>
@@ -92,14 +87,14 @@ export function ProfileVaultPanel({
             type="button"
             onClick={handleExport}
             disabled={profiles.length === 0}
-            className="rounded-lg border border-ink-700 bg-obsidian px-3 py-2 text-xs font-medium text-mist-200 transition hover:border-skysoft/50 disabled:cursor-not-allowed disabled:opacity-45"
+            className="rounded-md border border-ink-700/70 bg-transparent px-3 py-1.5 text-xs font-medium text-mist-200 transition hover:border-mist-400/50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {messages.vault.exportJson}
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="rounded-lg border border-ink-700 bg-obsidian px-3 py-2 text-xs font-medium text-mist-200 transition hover:border-skysoft/50"
+            className="rounded-md border border-ink-700/70 bg-transparent px-3 py-1.5 text-xs font-medium text-mist-200 transition hover:border-mist-400/50"
           >
             {messages.vault.importJson}
           </button>
@@ -107,7 +102,7 @@ export function ProfileVaultPanel({
             <button
               type="button"
               onClick={() => onProfilesChange([])}
-              className="rounded-lg border border-ink-700/70 bg-obsidian px-3 py-2 text-xs font-medium text-mist-400 transition hover:border-red-400/50 hover:text-mist-50"
+              className="px-2 py-1.5 text-xs text-mist-400 transition hover:text-mist-50"
             >
               {messages.vault.clearAll}
             </button>
@@ -124,10 +119,10 @@ export function ProfileVaultPanel({
 
       {statusMessage && (
         <p
-          className={`mt-4 rounded-lg border px-3 py-2 text-xs ${
+          className={`mt-4 border-l-2 px-3 py-2 text-xs text-mist-200 ${
             statusKind === "ok"
-              ? "border-skysoft/35 bg-royal-500/10 text-mist-200"
-              : "border-red-400/40 bg-obsidian text-mist-200"
+              ? "border-royal-500 bg-ink-950/70"
+              : "border-mist-400 bg-ink-950/70"
           }`}
         >
           {statusMessage}
@@ -135,58 +130,64 @@ export function ProfileVaultPanel({
       )}
 
       {profiles.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-ink-700 bg-obsidian/50 p-8 text-center text-xs text-mist-400">
-          {messages.vault.empty}
+        <div className="py-12 text-center">
+          <p className="text-xs text-mist-400">{messages.vault.empty}</p>
         </div>
       ) : (
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {profiles.map((profile) => (
-            <article
-              key={profile.id}
-              className="flex flex-col rounded-xl border border-ink-700/70 bg-obsidian/70 p-4"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-semibold text-mist-50">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[500px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-ink-700/45 text-[11px] text-mist-400/80">
+                <th className="py-2.5 pr-4 font-normal">Label</th>
+                <th className="py-2.5 pr-4 font-normal">Name</th>
+                <th className="py-2.5 pr-4 font-normal">DOB</th>
+                <th className="py-2.5 text-right font-normal">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-700/35">
+              {profiles.map((profile) => (
+                <tr
+                  key={profile.id}
+                  className="group transition-colors hover:bg-ink-950/60"
+                >
+                  <td className="py-3 pr-4 font-medium text-mist-50">
                     {profile.label}
-                  </h3>
-                  <p className="mt-0.5 truncate text-xs text-mist-400">
+                  </td>
+                  <td className="py-3 pr-4 text-mist-200">
                     {profile.fullName || "—"}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded border border-ink-700 px-1.5 py-0.5 font-mono text-[10px] text-mist-400">
-                  Local
-                </span>
-              </div>
-              <p className="mt-3 font-mono text-xs tabular-nums text-skysoft">
-                {profile.dob}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2 pt-2 border-t border-ink-700/40">
-                <button
-                  type="button"
-                  onClick={() => onLoadAsPrimary(profile)}
-                  className="rounded-md bg-royal-500/20 px-2.5 py-1 text-[11px] font-medium text-skysoft transition hover:bg-royal-500/35"
-                >
-                  {messages.vault.load}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onLoadAsPartner(profile)}
-                  className="rounded-md border border-ink-700 px-2.5 py-1 text-[11px] font-medium text-mist-200 transition hover:border-skysoft/50"
-                >
-                  {messages.vault.setAsPartner}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(profile.id)}
-                  className="ml-auto rounded-md px-2 py-1 text-[11px] text-mist-400 transition hover:text-mist-50"
-                >
-                  {messages.vault.delete}
-                </button>
-              </div>
-            </article>
-          ))}
+                  </td>
+                  <td className="py-3 pr-4 font-mono tabular-nums text-mist-400">
+                    {profile.dob}
+                  </td>
+                  <td className="py-3 text-right">
+                    <div className="inline-flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onLoadAsPrimary(profile)}
+                        className="font-medium text-skysoft transition hover:text-mist-50"
+                      >
+                        {messages.vault.load}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onLoadAsPartner(profile)}
+                        className="text-mist-200 transition hover:text-mist-50"
+                      >
+                        {messages.vault.setAsPartner}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(profile.id)}
+                        className="text-mist-400/75 transition hover:text-mist-50"
+                      >
+                        {messages.vault.delete}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>
