@@ -20,19 +20,19 @@ export function PersonalYearPanel({
   const firstEntry = cycle[0];
 
   return (
-    <section>
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink-700/50 pb-4">
+    <section className="ios-card rounded-[26px] p-5 sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
+          <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
             {messages.cycle.title}
           </h2>
           <p className="mt-1 text-xs text-mist-400">{messages.cycle.subtitle}</p>
         </div>
 
-        <div className="w-32">
+        <div className="w-36">
           <label
             htmlFor="cycle-start-year"
-            className="block text-[11px] font-medium text-mist-400"
+            className="block pl-1 text-[11px] font-medium text-mist-400"
           >
             {messages.form.referenceYear}
           </label>
@@ -48,49 +48,71 @@ export function PersonalYearPanel({
                 onStartYearChange(parsed);
               }
             }}
-            className="field-input mt-1 w-full rounded-md px-2.5 py-1.5 font-mono text-sm tabular-nums"
+            className="ios-input mt-1 w-full rounded-full px-4 py-1.5 font-mono text-sm tabular-nums"
           />
         </div>
       </div>
 
-      {/* Almanac-style hairline ledger timeline */}
-      <ol className="divide-y divide-ink-700/40">
+      <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
         {cycle.map((entry, index) => {
-          const isCurrent = index === 0;
+          const active = index === 0;
           return (
-            <li
+            <article
               key={entry.year}
-              className={`grid grid-cols-[64px_48px_1fr] items-baseline gap-4 py-4 transition-colors sm:grid-cols-[80px_56px_150px_1fr] ${
-                isCurrent ? "rounded-md bg-ink-950/75 px-3 -mx-3" : ""
+              className={`rounded-[22px] p-5 transition ${
+                active
+                  ? "ios-card-light"
+                  : "border border-ink-700/45 bg-obsidian/75 hover:border-ink-700"
               }`}
             >
-              <span
-                className={`font-mono text-sm tabular-nums ${
-                  isCurrent ? "font-semibold text-mist-50" : "text-mist-400"
+              <div className="flex items-center justify-between">
+                <span
+                  className={`font-mono text-xs font-semibold tabular-nums ${
+                    active ? "text-ink-700" : "text-mist-400"
+                  }`}
+                >
+                  {entry.year}
+                </span>
+                <span
+                  className={`flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-bold tabular-nums ${
+                    active
+                      ? "brand-orb text-mist-50"
+                      : "bg-ink-900 text-skysoft"
+                  }`}
+                >
+                  {entry.value}
+                </span>
+              </div>
+
+              <h3
+                className={`mt-4 text-[15px] font-bold tracking-[-0.015em] ${
+                  active ? "text-obsidian" : "text-mist-50"
                 }`}
               >
-                {entry.year}
-              </span>
-
-              <span
-                className={`font-mono text-2xl font-semibold tabular-nums leading-none ${
-                  isCurrent ? "text-skysoft" : "text-mist-200"
-                }`}
-              >
-                {entry.value}
-              </span>
-
-              <span className="col-span-1 text-sm font-medium text-mist-50">
                 {entry.theme.title}
-              </span>
-
-              <span className="col-span-3 text-xs leading-relaxed text-mist-400 sm:col-span-1">
+              </h3>
+              <p
+                className={`mt-1 text-xs leading-relaxed ${
+                  active ? "text-ink-700" : "text-mist-400"
+                }`}
+              >
                 {entry.theme.focus}
-              </span>
-            </li>
+              </p>
+
+              <div
+                className={`mt-4 h-1.5 w-full overflow-hidden rounded-full ${
+                  active ? "bg-mist-200" : "bg-ink-900"
+                }`}
+              >
+                <div
+                  className="h-full rounded-full bg-royal-500"
+                  style={{ width: `${Math.round((entry.value / 9) * 100)}%` }}
+                />
+              </div>
+            </article>
           );
         })}
-      </ol>
+      </div>
 
       {firstEntry && (
         <TraceTable

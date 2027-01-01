@@ -28,23 +28,27 @@ export function CompatibilityPanel({
   error,
 }: CompatibilityPanelProps) {
   return (
-    <div className="space-y-10">
-      <section>
-        <div className="border-b border-ink-700/50 pb-3">
-          <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
-            {messages.compatibility.title}
-          </h2>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-mist-400">
-            {messages.compatibility.subtitle}
-          </p>
+    <div className="space-y-6">
+      <section className="ios-card rounded-[26px] p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
+              {messages.compatibility.title}
+            </h2>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-mist-400">
+              {messages.compatibility.subtitle}
+            </p>
+          </div>
+          <span className="rounded-full bg-mist-50/10 px-3 py-1 font-mono text-[11px] text-skysoft">
+            v{rulePack.version}
+          </span>
         </div>
 
-        {/* Minimal inline Partner B controls */}
-        <div className="grid gap-4 border-b border-ink-700/40 py-5 sm:grid-cols-2">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <div>
             <label
               htmlFor="partner-name"
-              className="block text-[11px] font-medium text-mist-400"
+              className="block pl-1 text-[11px] font-medium text-mist-400"
             >
               {messages.form.partnerName}
             </label>
@@ -54,14 +58,14 @@ export function CompatibilityPanel({
               value={partnerName}
               onChange={(e) => onPartnerNameChange(e.target.value)}
               placeholder="e.g. Meera Roy"
-              className="field-input mt-1.5 w-full rounded-md px-3 py-2 text-sm"
+              className="ios-input mt-1.5 w-full rounded-2xl px-4 py-2.5 text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="partner-dob"
-              className="block text-[11px] font-medium text-mist-400"
+              className="block pl-1 text-[11px] font-medium text-mist-400"
             >
               {messages.form.partnerDob}
             </label>
@@ -70,67 +74,64 @@ export function CompatibilityPanel({
               type="date"
               value={partnerDob}
               onChange={(e) => onPartnerDobChange(e.target.value)}
-              className="field-input mt-1.5 w-full rounded-md px-3 py-2 font-mono text-sm"
+              className="ios-input mt-1.5 w-full rounded-2xl px-4 py-2.5 font-mono text-sm"
             />
           </div>
         </div>
 
         {error && (
-          <p className="mt-4 border-l-2 border-skysoft/70 bg-ink-950/60 px-3 py-2 text-xs text-mist-200">
+          <p className="mt-4 rounded-2xl border border-skysoft/30 bg-obsidian/70 px-4 py-2.5 text-xs text-mist-200">
             {error}
           </p>
         )}
 
         {result && (
           <>
-            <div className="grid divide-y divide-ink-700/45 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-              <div className="py-6 sm:pr-6">
-                <p className="text-xs text-mist-400">
+            <div className="mt-6 grid gap-4 sm:grid-cols-4">
+              <div className="ios-card-light flex flex-col justify-between rounded-[24px] p-5 text-center">
+                <p className="text-xs font-semibold text-ink-700">
                   {messages.compatibility.overallScore}
                 </p>
-                <p className="mt-2 text-5xl font-semibold tracking-[-0.04em] tabular-nums text-mist-50">
+                <p className="mt-2 text-5xl font-bold tracking-[-0.04em] tabular-nums text-obsidian">
                   {result.overallScore}
-                  <span className="ml-0.5 text-lg font-normal text-mist-400/70">
-                    /100
-                  </span>
                 </p>
-                <p className="mt-2 text-xs font-medium text-skysoft">
+                <span className="mx-auto mt-2 inline-flex rounded-full bg-royal-500 px-3 py-0.5 text-[11px] font-semibold text-mist-50">
                   {result.band}
-                </p>
+                </span>
               </div>
 
-              <div className="py-6 sm:px-6">
+              <div className="rounded-[24px] border border-ink-700/45 bg-obsidian/75 p-5 text-center">
                 <p className="text-xs text-mist-400">
                   {messages.compatibility.mulankPair}
                 </p>
-                <p className="mt-2 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-mist-50">
+                <p className="mt-2 text-3xl font-bold tabular-nums text-mist-50">
                   {result.mulankScore}
                 </p>
-                <p className="mt-2 font-mono text-[11px] text-mist-400">
+                <p className="mt-2 font-mono text-xs text-skysoft">
                   {result.personA.mulank} ↔ {result.personB.mulank}
                 </p>
               </div>
 
-              <div className="py-6 sm:px-6">
+              <div className="rounded-[24px] border border-ink-700/45 bg-obsidian/75 p-5 text-center">
                 <p className="text-xs text-mist-400">
                   {messages.compatibility.bhagyankPair}
                 </p>
-                <p className="mt-2 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-mist-50">
+                <p className="mt-2 text-3xl font-bold tabular-nums text-mist-50">
                   {result.bhagyankScore}
                 </p>
-                <p className="mt-2 font-mono text-[11px] text-mist-400">
+                <p className="mt-2 font-mono text-xs text-skysoft">
                   {result.personA.bhagyank} ↔ {result.personB.bhagyank}
                 </p>
               </div>
 
-              <div className="py-6 sm:pl-6">
+              <div className="rounded-[24px] border border-ink-700/45 bg-obsidian/75 p-5 text-center">
                 <p className="text-xs text-mist-400">
                   {messages.compatibility.crossPair}
                 </p>
-                <p className="mt-2 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-mist-50">
+                <p className="mt-2 text-3xl font-bold tabular-nums text-mist-50">
                   {Math.round((result.crossABScore + result.crossBAScore) / 2)}
                 </p>
-                <p className="mt-2 font-mono text-[11px] text-mist-400">
+                <p className="mt-2 font-mono text-xs text-skysoft">
                   {result.crossABScore} / {result.crossBAScore}
                 </p>
               </div>
@@ -146,48 +147,42 @@ export function CompatibilityPanel({
         )}
       </section>
 
-      {/* Clean hairline 9×9 Reference Matrix */}
-      <section>
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink-700/50 pb-3">
-          <h3 className="text-sm font-semibold text-mist-50">
+      {/* Rounded 9×9 Matrix */}
+      <section className="ios-card rounded-[26px] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-mist-50">
             {messages.compatibility.matrixTitle}
           </h3>
-          <div className="flex items-center gap-4 text-[11px] text-mist-400">
+          <div className="flex items-center gap-3 text-[11px] text-mist-400">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-royal-500" />
-              Mulank pair
+              <span className="h-2.5 w-2.5 rounded-full bg-royal-500" />
+              Mulank
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full border border-skysoft" />
-              Bhagyank pair
-            </span>
-            <span className="font-mono text-mist-400/70">
-              v{rulePack.version}
+              <span className="h-2.5 w-2.5 rounded-full border border-skysoft" />
+              Bhagyank
             </span>
           </div>
         </div>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-center font-mono text-xs">
+          <table className="w-full min-w-[520px] border-separate border-spacing-1.5 text-center font-mono text-xs">
             <thead>
-              <tr className="border-b border-ink-700/50">
-                <th className="py-2 pr-2 text-left text-[11px] font-normal text-mist-400/70">
+              <tr>
+                <th className="p-1.5 text-[11px] font-normal text-mist-400">
                   A \ B
                 </th>
                 {DIGITS.map((col) => (
-                  <th
-                    key={col}
-                    className="py-2 text-[11px] font-medium text-mist-400"
-                  >
+                  <th key={col} className="p-1.5 text-xs font-semibold text-skysoft">
                     {col}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-700/30">
+            <tbody>
               {DIGITS.map((row) => (
                 <tr key={row}>
-                  <th className="border-r border-ink-700/40 py-2 pr-3 text-left text-[11px] font-medium text-mist-400">
+                  <th className="p-1.5 text-xs font-semibold text-skysoft">
                     {row}
                   </th>
                   {DIGITS.map((col) => {
@@ -201,30 +196,23 @@ export function CompatibilityPanel({
                       result?.personA.bhagyank === row &&
                       result?.personB.bhagyank === col;
 
-                    // Restrained tonal scale
-                    const bgStyle =
-                      score >= 85
-                        ? "rgba(47, 85, 232, 0.22)"
+                    const bg = isMulankHit
+                      ? "bg-royal-500 text-mist-50 font-bold shadow-md"
+                      : score >= 85
+                        ? "bg-royal-500/25 text-mist-50"
                         : score >= 75
-                          ? "rgba(47, 85, 232, 0.11)"
+                          ? "bg-royal-500/12 text-mist-200"
                           : score >= 58
-                            ? "rgba(18, 20, 24, 0.55)"
-                            : "transparent";
+                            ? "bg-ink-900 text-mist-200"
+                            : "bg-obsidian/80 text-mist-400/75";
 
                     return (
                       <td
                         key={`${row}-${col}`}
-                        style={{ backgroundColor: bgStyle }}
-                        className={`relative px-2 py-2.5 tabular-nums transition-colors hover:bg-ink-900 ${
-                          isMulankHit
-                            ? "font-semibold text-mist-50 ring-1 ring-inset ring-royal-500"
-                            : isBhagyankHit
-                              ? "font-semibold text-skysoft ring-1 ring-inset ring-skysoft/80"
-                              : score >= 75
-                                ? "text-mist-50"
-                                : score >= 58
-                                  ? "text-mist-200"
-                                  : "text-mist-400/75"
+                        className={`rounded-xl py-2 tabular-nums transition ${bg} ${
+                          isBhagyankHit && !isMulankHit
+                            ? "font-bold text-skysoft ring-2 ring-inset ring-skysoft"
+                            : ""
                         }`}
                         title={`(${row}, ${col}) = ${score}/100`}
                       >

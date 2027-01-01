@@ -65,41 +65,53 @@ export function GeminiAdvisorPanel({
   );
 
   return (
-    <section className="max-w-2xl">
-      <div className="border-b border-ink-700/50 pb-4">
-        <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
-          {messages.advisor.title}
-        </h2>
-        <p className="mt-1 text-xs leading-relaxed text-mist-400">
-          {messages.advisor.subtitle}
-        </p>
+    <section className="ios-card rounded-[26px] p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-center gap-3.5">
+          <span className="brand-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-mist-50">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+            </svg>
+          </span>
+          <div>
+            <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
+              {messages.advisor.title}
+            </h2>
+            <p className="mt-0.5 max-w-xl text-xs text-mist-400">
+              {messages.advisor.subtitle}
+            </p>
+          </div>
+        </div>
+        <span className="rounded-full bg-mist-50/10 px-3 py-1 text-[11px] font-semibold text-skysoft">
+          No Client API Keys
+        </span>
       </div>
 
       {!proxyUrl.trim() && (
-        <p className="mt-4 border-l-2 border-ink-700 pl-3 text-xs leading-relaxed text-mist-400">
+        <div className="mt-5 rounded-2xl border border-ink-700/55 bg-obsidian/70 px-4 py-3 text-xs leading-relaxed text-mist-400">
           {messages.advisor.notConfigured}
-        </p>
+        </div>
       )}
 
-      {/* Quiet monospace summary line */}
       {contextPairs.length > 0 && (
-        <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-b border-ink-700/35 pb-4 text-xs">
+        <div className="mt-5 flex flex-wrap gap-2">
           {contextPairs.map(([key, value]) => (
-            <div key={key} className="flex items-baseline gap-1.5">
-              <dt className="text-mist-400/80">{key}</dt>
-              <dd className="font-mono font-medium tabular-nums text-mist-50">
-                {String(value)}
-              </dd>
-            </div>
+            <span
+              key={key}
+              className="rounded-full border border-ink-700/55 bg-obsidian/80 px-3 py-1 font-mono text-[11px] text-mist-400"
+            >
+              {key}:{" "}
+              <span className="font-semibold text-mist-50">{String(value)}</span>
+            </span>
           ))}
-        </dl>
+        </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
           <label
             htmlFor="advisor-proxy-url"
-            className="block text-[11px] font-medium text-mist-400"
+            className="block pl-1 text-[11px] font-medium text-mist-400"
           >
             {messages.advisor.proxyLabel}
           </label>
@@ -109,14 +121,14 @@ export function GeminiAdvisorPanel({
             value={proxyUrl}
             onChange={(e) => setProxyUrl(e.target.value)}
             placeholder={messages.advisor.proxyPlaceholder}
-            className="field-input mt-1.5 w-full rounded-md px-3 py-2 font-mono text-xs"
+            className="ios-input mt-1.5 w-full rounded-2xl px-4 py-2.5 font-mono text-xs"
           />
         </div>
 
         <div>
           <label
             htmlFor="advisor-question"
-            className="block text-[11px] font-medium text-mist-400"
+            className="block pl-1 text-[11px] font-medium text-mist-400"
           >
             {messages.advisor.questionLabel}
           </label>
@@ -127,51 +139,49 @@ export function GeminiAdvisorPanel({
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder={messages.advisor.questionPlaceholder}
-            className="field-input mt-1.5 w-full rounded-md px-3 py-2 text-sm leading-relaxed"
+            className="ios-input mt-1.5 w-full rounded-[22px] px-4 py-3 text-sm leading-relaxed"
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-mist-400 transition hover:text-mist-200">
+        <label className="flex cursor-pointer items-start gap-3 rounded-[20px] border border-ink-700/50 bg-obsidian/70 p-4 text-xs leading-relaxed text-mist-200 transition hover:border-ink-700">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-royal-500"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-royal-500"
           />
           <span>{messages.advisor.consentLabel}</span>
         </label>
 
         {error && (
-          <p className="border-l-2 border-skysoft/70 pl-3 text-xs text-mist-200">
+          <p className="rounded-2xl border border-skysoft/30 bg-obsidian px-4 py-2.5 text-xs text-mist-200">
             {error}
           </p>
         )}
 
-        <div className="pt-1">
-          <button
-            type="submit"
-            disabled={loading || !consent || !question.trim()}
-            className="rounded-md bg-royal-500 px-4 py-2 text-sm font-medium text-mist-50 transition hover:bg-royal-600 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {loading ? messages.advisor.sending : messages.advisor.submit}
-          </button>
-        </div>
+        <button
+          type="submit"
+          disabled={loading || !consent || !question.trim()}
+          className="rounded-full bg-royal-500 px-6 py-2.5 text-sm font-semibold text-mist-50 transition hover:bg-royal-600 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {loading ? messages.advisor.sending : messages.advisor.submit}
+        </button>
       </form>
 
       {result && (
-        <article className="mt-8 border-t border-ink-700/50 pt-6">
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-sm font-semibold text-mist-50">
+        <article className="ios-card-light mt-6 rounded-[24px] p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-bold text-obsidian">
               {messages.advisor.responseTitle}
             </h3>
-            <span className="font-mono text-[11px] text-mist-400">
+            <span className="rounded-full bg-obsidian/8 px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink-700">
               {result.model}
             </span>
           </div>
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-mist-200">
+          <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-obsidian/90">
             {result.reply}
           </p>
-          <p className="mt-4 text-[11px] text-mist-400/75">
+          <p className="mt-4 border-t border-mist-200 pt-3 text-[11px] text-ink-700">
             {result.disclaimer}
           </p>
         </article>

@@ -34,7 +34,7 @@ export function JyotishPlatform() {
   const [activeTab, setActiveTab] = useState<PlatformTab>("calculator");
 
   // Primary inputs (preloaded with deterministic fixture 1994-08-29 → Mulank 2/29, Bhagyank 6/42)
-  const [profileLabel, setProfileLabel] = useState<string>("Sample Profile");
+  const [profileLabel, setProfileLabel] = useState<string>("Personal");
   const [fullName, setFullName] = useState<string>("Aarav Sen");
   const [dob, setDob] = useState<string>("1994-08-29");
   const [preserveMaster, setPreserveMaster] = useState<boolean>(true);
@@ -158,7 +158,7 @@ export function JyotishPlatform() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-obsidian text-mist-50">
+    <div className="bg-starfield flex min-h-screen flex-col text-mist-50">
       <Header
         messages={messages}
         locale={locale}
@@ -168,157 +168,198 @@ export function JyotishPlatform() {
         vaultCount={vaultProfiles.length}
       />
 
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-8 sm:px-6 lg:px-8 lg:pt-10">
-        <div className="grid gap-10 lg:grid-cols-[290px_1fr] lg:gap-14">
-          {/* Left Sticky Profile Rail */}
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div>
-              <h1 className="text-xl font-semibold tracking-[-0.025em] text-mist-50">
-                {messages.hero.title}
-              </h1>
-              <p className="mt-2 text-xs leading-relaxed text-mist-400">
-                {messages.hero.subtitle}
-              </p>
+      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+        {/* Premium Cosmic Insight Hero Card (inspired by iOS flagship astronomy UI) */}
+        <section className="ios-card relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10">
+          {/* Subtle decorative celestial dial on the right */}
+          <svg
+            viewBox="0 0 260 260"
+            className="pointer-events-none absolute -top-10 -right-12 h-[260px] w-[260px] opacity-30 sm:h-[320px] sm:w-[320px] sm:opacity-40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="130" cy="130" r="112" stroke="#3C4149" strokeWidth="1" />
+            <circle cx="130" cy="130" r="88" stroke="#8FA8FF" strokeWidth="1" strokeDasharray="3 5" />
+            <circle cx="130" cy="130" r="60" stroke="#2F55E8" strokeWidth="1.2" />
+            <ellipse cx="130" cy="130" rx="112" ry="38" transform="rotate(-24 130 130)" stroke="#8FA8FF" strokeWidth="0.9" strokeOpacity="0.6" />
+            <ellipse cx="130" cy="130" rx="112" ry="38" transform="rotate(34 130 130)" stroke="#3C4149" strokeWidth="0.9" />
+            <circle cx="130" cy="18" r="3" fill="#8FA8FF" />
+            <circle cx="190" cy="130" r="2.5" fill="#2F55E8" />
+            <circle cx="96" cy="180" r="2" fill="#F2F3F5" />
+          </svg>
+
+          <div className="relative z-10 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center rounded-full bg-royal-500 px-3 py-1 text-[11px] font-semibold tracking-[0.01em] text-mist-50">
+                {messages.brand.org.split(" ")[0]} Jyotish
+              </span>
+              <span className="text-xs text-mist-400">
+                {messages.disclaimer.badge}
+              </span>
             </div>
 
-            <div className="mt-6 space-y-4 border-t border-ink-700/50 pt-5">
-              <div>
-                <label
-                  htmlFor="profile-label"
-                  className="block text-[11px] font-medium text-mist-400"
-                >
-                  {messages.form.profileLabel}
-                </label>
-                <input
-                  id="profile-label"
-                  type="text"
-                  value={profileLabel}
-                  onChange={(e) => setProfileLabel(e.target.value)}
-                  placeholder={messages.form.profileLabelPlaceholder}
-                  className="field-input mt-1.5 w-full rounded-md px-3 py-2 text-sm"
-                />
-              </div>
+            <h1 className="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-mist-50 sm:text-5xl">
+              {messages.hero.title}
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist-400 sm:text-[15px]">
+              {messages.hero.subtitle}
+            </p>
 
-              <div>
-                <label
-                  htmlFor="full-name"
-                  className="block text-[11px] font-medium text-mist-400"
+            {/* Clean Apple-style profile pill checklist */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[
+                "100% Local Vault",
+                "9 Unassigned (Chaldean)",
+                "Master 11/22/33",
+                "EN · বাংলা · हिन्दी",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-700/60 bg-obsidian/70 px-3 py-1 text-[11px] font-medium text-mist-200"
                 >
-                  {messages.form.fullName}
-                </label>
-                <input
-                  id="full-name"
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder={messages.form.fullNamePlaceholder}
-                  className="field-input mt-1.5 w-full rounded-md px-3 py-2 text-sm"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="dob"
-                  className="block text-[11px] font-medium text-mist-400"
-                >
-                  {messages.form.dob}
-                </label>
-                <input
-                  id="dob"
-                  type="date"
-                  value={dob}
-                  onChange={(e) => setDob(e.target.value)}
-                  className="field-input mt-1.5 w-full rounded-md px-3 py-2 font-mono text-sm tabular-nums"
-                />
-              </div>
-
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={handleSaveCurrentToVault}
-                  className="w-full rounded-md bg-royal-500 px-3.5 py-2 text-sm font-medium text-mist-50 transition hover:bg-royal-600"
-                >
-                  {messages.form.saveToVault}
-                </button>
-                {vaultToast && (
-                  <p className="mt-2 text-[11px] text-skysoft">{vaultToast}</p>
-                )}
-              </div>
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-skysoft" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" />
+                  </svg>
+                  {item}
+                </span>
+              ))}
             </div>
-
-            <div className="mt-6 space-y-2 border-t border-ink-700/40 pt-4 text-[11px] leading-relaxed text-mist-400/80">
-              <p>{messages.disclaimer.short}</p>
-              <p className="font-mono text-[10px] text-mist-400/60">
-                Local-only vault · Zero client API keys
-              </p>
-            </div>
-          </aside>
-
-          {/* Right Primary Reading Canvas */}
-          <div className="min-w-0">
-            {activeTab === "calculator" && (
-              <CalculatorPanel
-                messages={messages}
-                rulePack={rulePack}
-                indian={engineOutput.indian}
-                chaldean={engineOutput.chaldean}
-                pythagorean={engineOutput.pythagorean}
-                preserveMaster={preserveMaster}
-                onToggleMaster={setPreserveMaster}
-                error={engineOutput.error}
-              />
-            )}
-
-            {activeTab === "compatibility" && (
-              <CompatibilityPanel
-                messages={messages}
-                rulePack={rulePack}
-                partnerName={partnerName}
-                partnerDob={partnerDob}
-                onPartnerNameChange={setPartnerName}
-                onPartnerDobChange={setPartnerDob}
-                result={compatibilityOutput.result}
-                error={compatibilityOutput.error}
-              />
-            )}
-
-            {activeTab === "cycle" && (
-              <PersonalYearPanel
-                messages={messages}
-                startYear={startYear}
-                onStartYearChange={setStartYear}
-                cycle={engineOutput.cycle}
-              />
-            )}
-
-            {activeTab === "vault" && (
-              <ProfileVaultPanel
-                messages={messages}
-                profiles={vaultProfiles}
-                onProfilesChange={handleVaultChange}
-                onLoadAsPrimary={(profile) => {
-                  setProfileLabel(profile.label);
-                  setFullName(profile.fullName);
-                  setDob(profile.dob);
-                  setActiveTab("calculator");
-                }}
-                onLoadAsPartner={(profile) => {
-                  setPartnerName(profile.fullName || profile.label);
-                  setPartnerDob(profile.dob);
-                  setActiveTab("compatibility");
-                }}
-                onSaveCurrent={handleSaveCurrentToVault}
-              />
-            )}
-
-            {activeTab === "advisor" && (
-              <GeminiAdvisorPanel
-                messages={messages}
-                locale={locale}
-                summary={advisorSummary}
-              />
-            )}
           </div>
+
+          {/* Sleek horizontal iOS profile bar inside hero */}
+          <div className="relative z-10 mt-7 grid gap-3 border-t border-ink-700/45 pt-6 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-3">
+              <label
+                htmlFor="profile-label"
+                className="block pl-1 text-[11px] font-medium text-mist-400"
+              >
+                {messages.form.profileLabel}
+              </label>
+              <input
+                id="profile-label"
+                type="text"
+                value={profileLabel}
+                onChange={(e) => setProfileLabel(e.target.value)}
+                placeholder={messages.form.profileLabelPlaceholder}
+                className="ios-input mt-1.5 w-full rounded-full px-4 py-2.5 text-sm"
+              />
+            </div>
+
+            <div className="lg:col-span-3">
+              <label
+                htmlFor="full-name"
+                className="block pl-1 text-[11px] font-medium text-mist-400"
+              >
+                {messages.form.fullName}
+              </label>
+              <input
+                id="full-name"
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder={messages.form.fullNamePlaceholder}
+                className="ios-input mt-1.5 w-full rounded-full px-4 py-2.5 text-sm"
+              />
+            </div>
+
+            <div className="lg:col-span-3">
+              <label
+                htmlFor="dob"
+                className="block pl-1 text-[11px] font-medium text-mist-400"
+              >
+                {messages.form.dob}
+              </label>
+              <input
+                id="dob"
+                type="date"
+                value={dob}
+                onChange={(e) => setDob(e.target.value)}
+                className="ios-input mt-1.5 w-full rounded-full px-4 py-2.5 font-mono text-sm tabular-nums"
+              />
+            </div>
+
+            <div className="lg:col-span-3">
+              <button
+                type="button"
+                onClick={handleSaveCurrentToVault}
+                className="w-full rounded-full bg-mist-50 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-mist-200 active:scale-[0.99]"
+              >
+                {messages.form.saveToVault}
+              </button>
+            </div>
+          </div>
+
+          {vaultToast && (
+            <p className="relative z-10 mt-3 text-xs font-medium text-skysoft">
+              {vaultToast}
+            </p>
+          )}
+        </section>
+
+        {/* Active View */}
+        <div className="mt-6">
+          {activeTab === "calculator" && (
+            <CalculatorPanel
+              messages={messages}
+              rulePack={rulePack}
+              indian={engineOutput.indian}
+              chaldean={engineOutput.chaldean}
+              pythagorean={engineOutput.pythagorean}
+              preserveMaster={preserveMaster}
+              onToggleMaster={setPreserveMaster}
+              error={engineOutput.error}
+            />
+          )}
+
+          {activeTab === "compatibility" && (
+            <CompatibilityPanel
+              messages={messages}
+              rulePack={rulePack}
+              partnerName={partnerName}
+              partnerDob={partnerDob}
+              onPartnerNameChange={setPartnerName}
+              onPartnerDobChange={setPartnerDob}
+              result={compatibilityOutput.result}
+              error={compatibilityOutput.error}
+            />
+          )}
+
+          {activeTab === "cycle" && (
+            <PersonalYearPanel
+              messages={messages}
+              startYear={startYear}
+              onStartYearChange={setStartYear}
+              cycle={engineOutput.cycle}
+            />
+          )}
+
+          {activeTab === "vault" && (
+            <ProfileVaultPanel
+              messages={messages}
+              profiles={vaultProfiles}
+              onProfilesChange={handleVaultChange}
+              onLoadAsPrimary={(profile) => {
+                setProfileLabel(profile.label);
+                setFullName(profile.fullName);
+                setDob(profile.dob);
+                setActiveTab("calculator");
+              }}
+              onLoadAsPartner={(profile) => {
+                setPartnerName(profile.fullName || profile.label);
+                setPartnerDob(profile.dob);
+                setActiveTab("compatibility");
+              }}
+              onSaveCurrent={handleSaveCurrentToVault}
+            />
+          )}
+
+          {activeTab === "advisor" && (
+            <GeminiAdvisorPanel
+              messages={messages}
+              locale={locale}
+              summary={advisorSummary}
+            />
+          )}
         </div>
       </main>
 

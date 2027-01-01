@@ -24,6 +24,51 @@ const LOCALE_OPTIONS: Array<{ code: SupportedLocale; label: string }> = [
   { code: "hi", label: "हिन्दी" },
 ];
 
+export function NavIcon({
+  id,
+  className = "h-4 w-4",
+}: {
+  id: PlatformTab;
+  className?: string;
+}) {
+  switch (id) {
+    case "calculator":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" />
+        </svg>
+      );
+    case "compatibility":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="9" cy="12" r="5" />
+          <circle cx="15" cy="12" r="5" />
+        </svg>
+      );
+    case "cycle":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-3-6.7" />
+          <path d="M21 3v6h-6" />
+        </svg>
+      );
+    case "vault":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="4" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 9v6" />
+        </svg>
+      );
+    case "advisor":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+        </svg>
+      );
+  }
+}
+
 export function Header({
   messages,
   locale,
@@ -45,98 +90,94 @@ export function Header({
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-ink-700/50 bg-obsidian/92 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <button
-          type="button"
-          onClick={() => onTabChange("calculator")}
-          className="group flex shrink-0 items-center gap-2.5 text-left"
-        >
-          <svg
-            viewBox="0 0 20 20"
-            className="h-[18px] w-[18px] shrink-0 text-mist-50"
-            fill="none"
-            aria-hidden="true"
+    <>
+      <header className="sticky top-0 z-30 border-b border-ink-700/40 bg-obsidian/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Brand */}
+          <button
+            type="button"
+            onClick={() => onTabChange("calculator")}
+            className="flex shrink-0 items-center gap-2.5 text-left"
           >
-            <circle cx="10" cy="10" r="8" stroke="#3C4149" strokeWidth="1.4" />
-            <path
-              d="M10 2a8 8 0 0 1 8 8"
-              stroke="#8FA8FF"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-            <circle cx="10" cy="10" r="2.2" fill="#2F55E8" />
-          </svg>
-          <span className="text-[13.5px] font-semibold tracking-[-0.01em] text-mist-50 transition group-hover:text-mist-200">
-            {messages.brand.name}
-          </span>
-        </button>
+            <span className="brand-orb flex h-8 w-8 items-center justify-center rounded-full">
+              <svg viewBox="0 0 20 20" className="h-4 w-4 text-mist-50" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="6.2" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 2" />
+                <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+              </svg>
+            </span>
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-mist-50">
+              {messages.brand.name}
+            </span>
+          </button>
 
-        {/* Desktop underline navigation */}
-        <nav
-          className="hidden h-full items-center gap-6 md:flex"
-          aria-label="Primary sections"
-        >
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onTabChange(tab.id)}
-                className={`relative flex h-full items-center gap-1.5 text-[13px] font-medium transition ${
-                  active
-                    ? "text-mist-50"
-                    : "text-mist-400 hover:text-mist-200"
-                }`}
-                aria-current={active ? "page" : undefined}
-              >
-                <span>{tab.label}</span>
-                {tab.badge !== undefined && (
-                  <span className="font-mono text-[11px] tabular-nums text-mist-400">
-                    {tab.badge}
-                  </span>
-                )}
-                {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-royal-500" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
+          {/* Desktop pill navigation */}
+          <nav
+            className="hidden items-center gap-1 rounded-full border border-ink-700/55 bg-ink-950/90 p-1 md:flex"
+            aria-label="Primary sections"
+          >
+            {tabs.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onTabChange(tab.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${
+                    active
+                      ? "bg-royal-500 text-mist-50 shadow-sm"
+                      : "text-mist-400 hover:bg-ink-900 hover:text-mist-50"
+                  }`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  <span>{tab.label}</span>
+                  {tab.badge !== undefined && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums ${
+                        active
+                          ? "bg-mist-50/20 text-mist-50"
+                          : "bg-ink-900 text-mist-400"
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
 
-        {/* Minimal Language Switcher */}
-        <div
-          className="inline-flex shrink-0 items-center divide-x divide-ink-700/50 rounded-md border border-ink-700/60 bg-ink-950"
-          role="group"
-          aria-label="Language switcher"
-        >
-          {LOCALE_OPTIONS.map((opt) => {
-            const active = locale === opt.code;
-            return (
-              <button
-                key={opt.code}
-                type="button"
-                onClick={() => onLocaleChange(opt.code)}
-                className={`px-2 py-1 text-[11px] font-medium transition ${
-                  active
-                    ? "bg-ink-900 text-mist-50"
-                    : "text-mist-400 hover:text-mist-200"
-                }`}
-                aria-pressed={active}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
+          {/* iOS Segmented Language Switcher */}
+          <div
+            className="inline-flex shrink-0 items-center rounded-full border border-ink-700/60 bg-ink-950 p-0.5"
+            role="group"
+            aria-label="Language switcher"
+          >
+            {LOCALE_OPTIONS.map((opt) => {
+              const active = locale === opt.code;
+              return (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => onLocaleChange(opt.code)}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                    active
+                      ? "bg-mist-50 text-obsidian shadow-sm"
+                      : "text-mist-400 hover:text-mist-50"
+                  }`}
+                  aria-pressed={active}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile horizontal underline tabs */}
+      {/* Mobile Floating iPhone-style Bottom Dock */}
       <nav
-        className="flex gap-5 overflow-x-auto border-t border-ink-700/40 px-4 md:hidden"
-        aria-label="Mobile sections"
+        className="ios-glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-[24px] px-2 py-2 shadow-2xl md:hidden"
+        aria-label="Mobile navigation dock"
       >
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
@@ -145,24 +186,24 @@ export function Header({
               key={tab.id}
               type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`relative shrink-0 py-2.5 text-xs font-medium transition ${
-                active ? "text-mist-50" : "text-mist-400"
+              className={`relative flex flex-1 flex-col items-center gap-0.5 rounded-[18px] py-1.5 transition ${
+                active
+                  ? "bg-royal-500/20 text-skysoft"
+                  : "text-mist-400 active:scale-95"
               }`}
               aria-current={active ? "page" : undefined}
             >
-              <span>{tab.label}</span>
+              <NavIcon id={tab.id} className="h-[18px] w-[18px]" />
+              <span className="max-w-[60px] truncate text-[10px] font-medium">
+                {tab.label}
+              </span>
               {tab.badge !== undefined && (
-                <span className="ml-1 font-mono text-[10px] tabular-nums text-mist-400">
-                  {tab.badge}
-                </span>
-              )}
-              {active && (
-                <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-royal-500" />
+                <span className="absolute top-1 right-2.5 h-2 w-2 rounded-full bg-royal-500" />
               )}
             </button>
           );
         })}
       </nav>
-    </header>
+    </>
   );
 }

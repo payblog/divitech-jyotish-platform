@@ -20,6 +20,29 @@ interface CalculatorPanelProps {
   error: string | null;
 }
 
+function OrbIcon({ variant }: { variant: "sun" | "orbit" | "name" }) {
+  return (
+    <span className="brand-orb mx-auto flex h-12 w-12 items-center justify-center rounded-full text-mist-50">
+      {variant === "sun" && (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
+        </svg>
+      )}
+      {variant === "orbit" && (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <ellipse cx="12" cy="12" rx="8" ry="3.5" transform="rotate(-28 12 12)" />
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+        </svg>
+      )}
+      {variant === "name" && (
+        <span className="text-[17px] font-semibold tracking-tight">Aa</span>
+      )}
+    </span>
+  );
+}
+
 export function CalculatorPanel({
   messages,
   rulePack,
@@ -32,7 +55,7 @@ export function CalculatorPanel({
 }: CalculatorPanelProps) {
   if (error) {
     return (
-      <div className="border-l-2 border-skysoft/70 bg-ink-950/60 px-4 py-3 text-sm text-mist-200">
+      <div className="ios-card rounded-[24px] p-5 text-sm text-mist-200">
         {error}
       </div>
     );
@@ -48,175 +71,174 @@ export function CalculatorPanel({
   }));
 
   return (
-    <div className="space-y-10">
-      {/* Indian (Vedic) primary reading */}
+    <div className="space-y-6">
+      {/* Indian (Vedic) — Signature High-Contrast Light Bento Cards */}
       {indian && (
         <section>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink-700/50 pb-3">
-            <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
-              {messages.results.indianTitle}
-            </h2>
-            <span className="font-mono text-xs tabular-nums text-mist-400">
-              {indian.dob.iso}
-            </span>
-          </div>
-
-          <div className="grid divide-y divide-ink-700/45 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <div className="py-6 sm:pr-6">
-              <p className="text-xs text-mist-400">{messages.results.mulank}</p>
-              <p className="mt-2 text-5xl font-semibold tracking-[-0.04em] tabular-nums text-mist-50">
+          <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+            <article className="ios-card-light rounded-[26px] px-5 py-7 text-center transition hover:-translate-y-0.5">
+              <OrbIcon variant="sun" />
+              <p className="mt-4 text-xs font-semibold tracking-[0.01em] text-ink-700">
+                {messages.results.mulank}
+              </p>
+              <p className="mt-1.5 text-[46px] font-bold leading-none tracking-[-0.04em] tabular-nums text-obsidian">
                 {indian.mulank.formatted}
               </p>
-              <p className="mt-3 text-xs text-mist-200">
-                {indian.mulankPlanet.sanskrit}
-                <span className="text-mist-400">
-                  {" "}
-                  · {indian.mulankPlanet.english}
-                </span>
+              <p className="mt-3 text-sm font-semibold text-obsidian">
+                {indian.mulankPlanet.sanskrit} · {indian.mulankPlanet.english}
               </p>
-              <p className="mt-0.5 text-xs text-mist-400/80">
+              <p className="mt-1 text-xs leading-relaxed text-ink-700">
                 {indian.mulankPlanet.motif}
               </p>
-            </div>
+            </article>
 
-            <div className="py-6 sm:px-6">
-              <p className="text-xs text-mist-400">
+            <article className="ios-card-light rounded-[26px] px-5 py-7 text-center transition hover:-translate-y-0.5">
+              <OrbIcon variant="orbit" />
+              <p className="mt-4 text-xs font-semibold tracking-[0.01em] text-ink-700">
                 {messages.results.bhagyank}
               </p>
-              <p className="mt-2 text-5xl font-semibold tracking-[-0.04em] tabular-nums text-mist-50">
+              <p className="mt-1.5 text-[46px] font-bold leading-none tracking-[-0.04em] tabular-nums text-obsidian">
                 {indian.bhagyank.formatted}
               </p>
-              <p className="mt-3 text-xs text-mist-200">
-                {indian.bhagyankPlanet.sanskrit}
-                <span className="text-mist-400">
-                  {" "}
-                  · {indian.bhagyankPlanet.english}
-                </span>
+              <p className="mt-3 text-sm font-semibold text-obsidian">
+                {indian.bhagyankPlanet.sanskrit} · {indian.bhagyankPlanet.english}
               </p>
-              <p className="mt-0.5 text-xs text-mist-400/80">
+              <p className="mt-1 text-xs leading-relaxed text-ink-700">
                 {indian.bhagyankPlanet.motif}
               </p>
-            </div>
+            </article>
 
-            <div className="py-6 sm:pl-6">
-              <p className="text-xs text-mist-400">{messages.results.namank}</p>
-              <p className="mt-2 text-5xl font-semibold tracking-[-0.04em] tabular-nums text-mist-50">
+            <article className="ios-card-light rounded-[26px] px-5 py-7 text-center transition hover:-translate-y-0.5">
+              <OrbIcon variant="name" />
+              <p className="mt-4 text-xs font-semibold tracking-[0.01em] text-ink-700">
+                {messages.results.namank}
+              </p>
+              <p className="mt-1.5 text-[46px] font-bold leading-none tracking-[-0.04em] tabular-nums text-obsidian">
                 {indian.namank ? indian.namank.formatted : "—"}
               </p>
-              <p className="mt-3 text-xs text-mist-200">
-                {indian.namank
-                  ? `${messages.results.compound} ${indian.namank.compound}`
-                  : "No Latin name entered"}
+              <p className="mt-3 text-sm font-semibold text-obsidian">
+                {indian.namank ? `${messages.results.compound} ${indian.namank.compound}` : "Chaldean Name"}
               </p>
-              <p className="mt-0.5 text-xs text-mist-400/80">
+              <p className="mt-1 text-xs leading-relaxed text-ink-700">
                 {indian.namank
-                  ? `${messages.results.root} ${indian.namank.root} · Chaldean`
+                  ? `${messages.results.root} ${indian.namank.root} (9 unassigned)`
                   : messages.form.fullNamePlaceholder}
               </p>
-            </div>
+            </article>
           </div>
 
-          {indian.theme && (
-            <p className="border-t border-ink-700/35 pt-4 text-[13px] leading-relaxed text-mist-200/90">
-              {indian.theme}
-            </p>
-          )}
-
-          <TraceTable
-            steps={indian.trace}
-            title={messages.results.traceTitle}
-            showLabel={messages.results.showTrace}
-            hideLabel={messages.results.hideTrace}
-            defaultOpen
-          />
+          {/* Dark Trace Container */}
+          <div className="ios-card mt-5 rounded-[26px] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold tracking-[-0.02em] text-mist-50">
+                {messages.results.indianTitle}
+              </h2>
+              <span className="rounded-full bg-mist-50/10 px-3 py-1 font-mono text-[11px] tabular-nums text-skysoft">
+                {indian.dob.iso}
+              </span>
+            </div>
+            {indian.theme && (
+              <p className="mt-2.5 text-[13px] leading-relaxed text-mist-400">
+                {indian.theme}
+              </p>
+            )}
+            <TraceTable
+              steps={indian.trace}
+              title={messages.results.traceTitle}
+              showLabel={messages.results.showTrace}
+              hideLabel={messages.results.hideTrace}
+              defaultOpen
+            />
+          </div>
         </section>
       )}
 
-      {/* Chaldean & Pythagorean side-by-side ledger */}
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      {/* Chaldean + Pythagorean iOS Dark Cards */}
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* Chaldean */}
-        <section className="flex flex-col">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink-700/50 pb-3">
-            <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
-              {messages.results.chaldeanTitle}
-            </h2>
-            <span className="text-[11px] text-mist-400">
+        <section className="ios-card flex flex-col rounded-[26px] p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-mist-50">
+                {messages.results.chaldeanTitle}
+              </h2>
+              <p className="mt-1 text-xs text-mist-400">
+                {messages.results.chaldeanNote}
+              </p>
+            </div>
+            <span className="rounded-full border border-skysoft/25 bg-royal-500/12 px-2.5 py-1 text-[10px] font-semibold text-skysoft">
               {messages.results.unassignedNotice}
             </span>
           </div>
 
           {chaldean ? (
             <>
-              <div className="flex items-baseline justify-between gap-4 py-5">
+              <div className="mt-5 flex items-center justify-between rounded-[20px] border border-ink-700/45 bg-obsidian/70 px-5 py-4">
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.08em] text-mist-400">
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-mist-400">
                     {chaldean.normalizedName}
                   </p>
-                  <p className="mt-1 text-4xl font-semibold tracking-[-0.03em] tabular-nums text-mist-50">
+                  <p className="mt-1 text-4xl font-bold tracking-[-0.03em] tabular-nums text-mist-50">
                     {chaldean.formatted}
                   </p>
                 </div>
-                <div className="text-right font-mono text-xs tabular-nums text-mist-400">
-                  <p>
+                <div className="text-right text-xs">
+                  <p className="text-mist-400">
                     {messages.results.compound}{" "}
-                    <span className="text-mist-50">{chaldean.compound}</span>
+                    <span className="font-mono font-semibold text-mist-50">
+                      {chaldean.compound}
+                    </span>
                   </p>
-                  <p className="mt-0.5">
+                  <p className="mt-1 text-mist-400">
                     {messages.results.root}{" "}
-                    <span className="text-skysoft">{chaldean.value}</span>
+                    <span className="font-mono font-semibold text-skysoft">
+                      {chaldean.value}
+                    </span>
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-x-2.5 gap-y-1.5 border-y border-ink-700/35 py-3 font-mono text-xs">
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
                 {chaldean.letterBreakdown.map((item, idx) => (
-                  <span key={`${item.letter}-${idx}`} className="tabular-nums">
-                    <span className="text-mist-200">{item.letter}</span>
-                    <sub className="ml-0.5 text-[10px] text-mist-400">
-                      {item.value}
-                    </sub>
+                  <span
+                    key={`${item.letter}-${idx}`}
+                    className="inline-flex items-center gap-1 rounded-full border border-ink-700/55 bg-ink-950 px-2.5 py-1 font-mono text-xs tabular-nums"
+                  >
+                    <span className="font-medium text-mist-200">{item.letter}</span>
+                    <span className="text-skysoft">{item.value}</span>
                   </span>
                 ))}
               </div>
             </>
           ) : (
-            <p className="py-5 text-xs text-mist-400">
+            <p className="mt-4 rounded-[18px] bg-obsidian/60 p-4 text-xs text-mist-400">
               {messages.form.fullNamePlaceholder}
             </p>
           )}
 
-          {/* Clean Chaldean 1–9 table */}
-          <div className="mt-4">
-            <p className="mb-2 text-[11px] text-mist-400/80">
-              {messages.results.chaldeanNote}
-            </p>
-            <div className="grid grid-cols-3 border-t border-l border-ink-700/45 sm:grid-cols-9">
-              {chaldeanRows.map((row) => (
+          {/* Rounded 1–8 + unassigned 9 tiles */}
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-9">
+            {chaldeanRows.map((row) => (
+              <div
+                key={row.digit}
+                className={`rounded-2xl border px-1.5 py-2.5 text-center ${
+                  row.digit === 9
+                    ? "border-dashed border-skysoft/35 bg-royal-500/10"
+                    : "border-ink-700/45 bg-obsidian/70"
+                }`}
+              >
                 <div
-                  key={row.digit}
-                  className={`border-r border-b border-ink-700/45 px-1.5 py-2 text-center ${
-                    row.digit === 9 ? "bg-ink-950/90" : ""
+                  className={`font-mono text-xs font-semibold tabular-nums ${
+                    row.digit === 9 ? "text-skysoft" : "text-mist-50"
                   }`}
                 >
-                  <div
-                    className={`font-mono text-[11px] font-medium tabular-nums ${
-                      row.digit === 9 ? "text-mist-400/60" : "text-mist-200"
-                    }`}
-                  >
-                    {row.digit}
-                  </div>
-                  <div
-                    className={`mt-1 text-[10px] leading-tight ${
-                      row.digit === 9
-                        ? "italic text-mist-400/50"
-                        : "text-mist-400"
-                    }`}
-                  >
-                    {row.digit === 9 ? "none" : row.letters.join(" ")}
-                  </div>
+                  {row.digit}
                 </div>
-              ))}
-            </div>
+                <div className="mt-1 text-[10px] leading-tight text-mist-400">
+                  {row.digit === 9 ? "—" : row.letters.join(" ")}
+                </div>
+              </div>
+            ))}
           </div>
 
           {chaldean && (
@@ -229,31 +251,29 @@ export function CalculatorPanel({
           )}
         </section>
 
-        {/* Pythagorean */}
-        <section className="flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700/50 pb-3">
-            <h2 className="text-base font-semibold tracking-[-0.015em] text-mist-50">
+        {/* Pythagorean — iOS Settings-inspired inset rows */}
+        <section className="ios-card flex flex-col rounded-[26px] p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-mist-50">
               {messages.results.pythagoreanTitle}
             </h2>
-            <div className="inline-flex items-center gap-2 text-xs text-mist-400">
-              <span id="master-toggle-label" className="select-none">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-ink-700/50 bg-obsidian/70 px-3 py-1.5">
+              <span id="master-switch-label" className="text-[11px] font-medium text-mist-200">
                 Master 11/22/33
               </span>
               <button
                 type="button"
                 role="switch"
-                aria-labelledby="master-toggle-label"
+                aria-labelledby="master-switch-label"
                 aria-checked={preserveMaster}
                 onClick={() => onToggleMaster(!preserveMaster)}
-                className={`relative inline-flex h-[18px] w-8 shrink-0 items-center rounded-full border transition ${
-                  preserveMaster
-                    ? "border-royal-500 bg-royal-500"
-                    : "border-ink-700 bg-ink-950"
+                className={`relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full transition duration-200 ${
+                  preserveMaster ? "bg-royal-500" : "bg-ink-700/70"
                 }`}
               >
                 <span
-                  className={`inline-block h-3 w-3 transform rounded-full bg-mist-50 transition ${
-                    preserveMaster ? "translate-x-[15px]" : "translate-x-[2px]"
+                  className={`inline-block h-[18px] w-[18px] transform rounded-full bg-mist-50 shadow-sm transition duration-200 ${
+                    preserveMaster ? "translate-x-[18px]" : "translate-x-[2px]"
                   }`}
                 />
               </button>
@@ -262,32 +282,20 @@ export function CalculatorPanel({
 
           {pythagorean && (
             <>
-              <div className="divide-y divide-ink-700/35">
+              <div className="mt-5 divide-y divide-ink-700/40 overflow-hidden rounded-[22px] border border-ink-700/45 bg-obsidian/70">
                 {[
-                  {
-                    label: messages.results.lifePath,
-                    item: pythagorean.lifePath,
-                  },
-                  {
-                    label: messages.results.expression,
-                    item: pythagorean.expression,
-                  },
-                  {
-                    label: messages.results.soulUrge,
-                    item: pythagorean.soulUrge,
-                  },
-                  {
-                    label: messages.results.personality,
-                    item: pythagorean.personality,
-                  },
+                  { label: messages.results.lifePath, item: pythagorean.lifePath },
+                  { label: messages.results.expression, item: pythagorean.expression },
+                  { label: messages.results.soulUrge, item: pythagorean.soulUrge },
+                  { label: messages.results.personality, item: pythagorean.personality },
                 ].map(({ label, item }) => (
                   <div
                     key={label}
-                    className="flex items-baseline justify-between gap-4 py-4"
+                    className="flex items-center justify-between gap-4 px-5 py-4"
                   >
                     <div>
-                      <p className="text-[13px] text-mist-200">{label}</p>
-                      <p className="mt-0.5 font-mono text-[11px] text-mist-400/80">
+                      <p className="text-sm font-medium text-mist-50">{label}</p>
+                      <p className="mt-0.5 text-xs text-mist-400">
                         {item
                           ? item.isMaster
                             ? `Master preserved · root ${item.root}`
@@ -296,8 +304,10 @@ export function CalculatorPanel({
                       </p>
                     </div>
                     <span
-                      className={`text-3xl font-semibold tracking-[-0.03em] tabular-nums ${
-                        item?.isMaster ? "text-skysoft" : "text-mist-50"
+                      className={`flex h-11 min-w-[44px] items-center justify-center rounded-2xl px-3 font-mono text-xl font-bold tabular-nums ${
+                        item?.isMaster
+                          ? "bg-royal-500/20 text-skysoft"
+                          : "bg-ink-900 text-mist-50"
                       }`}
                     >
                       {item ? item.value : "—"}
