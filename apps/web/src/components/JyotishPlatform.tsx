@@ -21,6 +21,7 @@ import {
 import { CalculatorPanel } from "./CalculatorPanel";
 import { CompatibilityPanel } from "./CompatibilityPanel";
 import { DisclaimerFooter } from "./DisclaimerFooter";
+import { ExecutiveReportView } from "./ExecutiveReportView";
 import { GeminiAdvisorPanel } from "./GeminiAdvisorPanel";
 import { Header, type PlatformTab } from "./Header";
 import { PersonalYearPanel } from "./PersonalYearPanel";
@@ -310,6 +311,8 @@ export function JyotishPlatform() {
               error={engineOutput.error}
             />
           )}
+
+          {activeTab === "report" && <ExecutiveReportView />}
 
           {activeTab === "compatibility" && (
             <CompatibilityPanel

@@ -4,6 +4,7 @@ import type { Messages, SupportedLocale } from "@divitech/data";
 
 export type PlatformTab =
   | "calculator"
+  | "report"
   | "compatibility"
   | "cycle"
   | "vault"
@@ -36,6 +37,16 @@ export function NavIcon({
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" />
+        </svg>
+      );
+    case "report":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10 9 9 9 8 9" />
         </svg>
       );
     case "compatibility":
@@ -79,6 +90,7 @@ export function Header({
 }: HeaderProps) {
   const tabs: Array<{ id: PlatformTab; label: string; badge?: number }> = [
     { id: "calculator", label: messages.nav.calculator },
+    { id: "report", label: "Executive Report & PDF" },
     { id: "compatibility", label: messages.nav.compatibility },
     { id: "cycle", label: messages.nav.cycle },
     {

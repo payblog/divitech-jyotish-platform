@@ -17,3 +17,5 @@ export {
   lookupPairScore,
   scoreCompatibility,
 } from "./compatibility.ts";
+export * from "./standalone-report.ts";
+
