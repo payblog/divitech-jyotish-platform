@@ -53,6 +53,22 @@ export function CalculatorPanel({
   onToggleMaster,
   error,
 }: CalculatorPanelProps) {
+  if (error && error.includes("Invalid date of birth \"\"")) {
+    return (
+      <div className="ios-card rounded-[28px] p-8 sm:p-12 text-center space-y-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-royal-500/10 text-royal-400">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 className="text-xl font-bold text-mist-50">Enter Your Birth Date Above</h3>
+        <p className="text-sm text-mist-400 max-w-md mx-auto">
+          Please select your Date of Birth in the card above and click <span className="font-semibold text-skysoft">&quot;Show My Results&quot;</span> to unlock your Mulank, Bhagyank, and Chaldean Vedic profile.
+        </p>
+      </div>
+    );
+  }
+
   if (error) {
     return (
       <div className="ios-card rounded-[24px] p-5 text-sm text-mist-200">

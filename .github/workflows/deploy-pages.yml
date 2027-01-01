@@ -57,6 +57,8 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ""
           # Versioned jsDelivr tag URL for JSON rule packs & i18n bundles (override via repo variable if desired)
           NEXT_PUBLIC_JSDELIVR_BASE: ${{ vars.NEXT_PUBLIC_JSDELIVR_BASE || format('https://cdn.jsdelivr.net/gh/{0}@v1.0.0/packages/data', github.repository) }}
+          # Gemini 2.5 Flash Lite API Key
+          NEXT_PUBLIC_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Optional Cloudflare Worker proxy URL for consent-gated Gemini Advisor
           NEXT_PUBLIC_GEMINI_PROXY_URL: ${{ vars.NEXT_PUBLIC_GEMINI_PROXY_URL || '' }}
         run: pnpm run build:pages

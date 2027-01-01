@@ -12,6 +12,7 @@ import {
   type NumerologyRulePack,
 } from "@divitech/numerology";
 import { loadLocaleMessages, loadNumerologyRulePack } from "@/lib/rule-loader";
+import { useAuth } from "@/lib/auth-context";
 import {
   createProfileId,
   loadVaultProfiles,
@@ -29,6 +30,7 @@ import { ProfileVaultPanel } from "./ProfileVaultPanel";
 import { SuperAdminPanel } from "./SuperAdminPanel";
 
 export function JyotishPlatform() {
+  const { user, signInWithGoogle, remainingQuota } = useAuth();
   const [locale, setLocale] = useState<SupportedLocale>("en");
   const [messages, setMessages] = useState<Messages>(BUNDLED_MESSAGES.en);
   const [rulePack, setRulePack] = useState<NumerologyRulePack>(DEFAULT_RULE_PACK);
@@ -102,22 +104,20 @@ export function JyotishPlatform() {
     });
   }
 
-  function handleSaveCurrentToVault() {
-    const label = profileLabel.trim() || fullName.trim() || dob;
-    const now = new Date().toISOString();
-    const newProfile: VaultProfile = {
-      id: createProfileId(),
-      label: label.slice(0, 80),
-      fullName: fullName.trim().slice(0, 160),
-      dob,
-      createdAt: now,
-      updatedAt: now,
-      isPrivate: true,
-    };
-    const next = [newProfile, ...vaultProfiles];
-    handleVaultChange(next);
-    setVaultToast(messages.vault.savedToast);
-    window.setTimeout(() => setVaultToast(null), 2800);
+  function handleShowMyResults() {
+    if (!dob) {
+      alert("Please enter your Date of Birth.");
+      return;
+    }
+    if (!user) {
+      signInWithGoogle();
+      return;
+    }
+    if (user.tier !== "admin" && remainingQuota <= 0) {
+      alert("Account limit reached. Contact Super Admin (dipankar@cashngifts.in) to upgrade your account.");
+      return;
+    }
+    setActiveTab("report");
   }
 
   const engineOutput = useMemo(() => {
@@ -225,26 +225,6 @@ export function JyotishPlatform() {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist-400 sm:text-[15px]">
               {messages.hero.subtitle}
             </p>
-
-            {/* Clean Apple-style profile pill checklist */}
-            <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                "100% Local Vault",
-                "9 Unassigned (Chaldean)",
-                "Master 11/22/33",
-                "EN · বাংলা · हिन्दी",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink-700/60 bg-obsidian/70 px-3 py-1 text-[11px] font-medium text-mist-200"
-                >
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-skysoft" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m3.5 8.5 3 3 6-6.5" />
-                  </svg>
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
 
           {/* Sleek horizontal iOS profile bar inside hero */}
@@ -302,10 +282,10 @@ export function JyotishPlatform() {
             <div className="lg:col-span-3">
               <button
                 type="button"
-                onClick={handleSaveCurrentToVault}
-                className="w-full rounded-full bg-mist-50 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-mist-200 active:scale-[0.99]"
+                onClick={handleShowMyResults}
+                className="w-full rounded-full bg-royal-500 px-5 py-2.5 text-sm font-bold text-mist-50 shadow-lg shadow-royal-500/25 transition hover:bg-royal-600 active:scale-[0.99]"
               >
-                {messages.form.saveToVault}
+                Show My Results →
               </button>
             </div>
           </div>

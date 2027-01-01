@@ -88,10 +88,7 @@ export function DisclaimerFooter({
 
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-ink-700/55 bg-obsidian px-3 py-1 font-mono text-[11px] tabular-nums text-mist-400">
               <span className="h-1.5 w-1.5 rounded-full bg-royal-500" />
-              {messages.footer.dataPack} v{rulePackVersion} ·{" "}
-              {rulePackSource === "jsdelivr"
-                ? messages.footer.cdnMode
-                : messages.footer.localMode}
+              Divitech Jyotish Platform · Verified Vedic Engine
             </span>
           </div>
         </div>
