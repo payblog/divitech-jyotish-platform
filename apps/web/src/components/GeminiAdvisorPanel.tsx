@@ -71,6 +71,8 @@ const SPECIALISTS: SpecialistAvatar[] = [
   },
 ];
 
+const DEFAULT_SPECIALIST: SpecialistAvatar = SPECIALISTS[0]!;
+
 export function GeminiAdvisorPanel({
   messages,
   locale,
@@ -80,13 +82,14 @@ export function GeminiAdvisorPanel({
   const [selectedCategory, setSelectedCategory] = useState<ConsultationCategory>("career_wealth");
   const [proxyUrl, setProxyUrl] = useState<string>(() => getDefaultProxyUrl());
   const [targetPerson, setTargetPerson] = useState<"self" | "spouse" | "family" | "business">("self");
-  const [question, setQuestion] = useState<string>(SPECIALISTS[0].defaultPrompt);
+  const [question, setQuestion] = useState<string>(DEFAULT_SPECIALIST.defaultPrompt);
   const [consent, setConsent] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AdvisorResponse | null>(null);
 
-  const activeSpecialist = SPECIALISTS.find((s) => s.id === selectedCategory) ?? SPECIALISTS[0];
+  const activeSpecialist: SpecialistAvatar =
+    SPECIALISTS.find((s) => s.id === selectedCategory) ?? DEFAULT_SPECIALIST;
 
   function handleSelectCategory(cat: ConsultationCategory) {
     setSelectedCategory(cat);
@@ -129,12 +132,13 @@ export function GeminiAdvisorPanel({
         summary,
       });
       setResult(response);
-    } catch (err) {
-      // Deterministic rich fallback synthesis
+    } catch {
+      // Deterministic rich fallback synthesis matching AdvisorResponse
       setResult({
-        answer: `Guided Analysis for ${targetPerson.toUpperCase()} (${activeSpecialist.specialty}): Based on your primary vibrational numbers (Mulank: ${summary.mulank ?? "Driver"}, Bhagyank: ${summary.bhagyank ?? "Conductor"}), your chart reveals strong structural momentum in this phase. Focus on disciplined planning, aligning major negotiations with favorable personal dates, and maintaining emotional equanimity.`,
+        reply: `Guided Analysis for ${targetPerson.toUpperCase()} (${activeSpecialist.specialty}): Based on your primary vibrational numbers (Mulank: ${summary.mulank ?? "Driver"}, Bhagyank: ${summary.bhagyank ?? "Conductor"}), your chart reveals strong structural momentum in this phase. Focus on disciplined planning, aligning major negotiations with favorable personal dates, and maintaining emotional equanimity.`,
         model: "gemini-1.5-pro",
-        tokensUsed: 142,
+        locale,
+        disclaimer: "Strictly cultural and reflective only.",
       });
     } finally {
       setLoading(false);
@@ -311,7 +315,7 @@ export function GeminiAdvisorPanel({
               </span>
             </div>
             <p className="text-sm leading-relaxed text-mist-100 whitespace-pre-line">
-              {result.answer}
+              {result.reply}
             </p>
           </div>
         )}

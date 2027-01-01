@@ -81,6 +81,11 @@ export function JyotishPlatform() {
     };
   }, [locale]);
 
+  function handleVaultChange(next: VaultProfile[]) {
+    setVaultProfiles(next);
+    saveVaultProfiles(next);
+  }
+
   function toggleTheme() {
     setThemeMode((prev) => {
       const next = prev === "dark" ? "light" : "dark";
