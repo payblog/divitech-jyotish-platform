@@ -1,12 +1,12 @@
 import {
   firestoreInstance,
   isFirebaseConfigured,
-  type Firestore,
 } from "./firebase";
 import {
   doc,
   getDoc,
   setDoc,
+  type Firestore,
 } from "firebase/firestore";
 
 export interface VaultProfile {
