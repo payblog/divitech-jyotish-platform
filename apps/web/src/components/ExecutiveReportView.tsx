@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth-context";
 import {
   loadUserMembers,
   saveUserMembers,
+  deleteUserMember,
   RELATION_LABELS,
   type MemberProfile,
   type MemberRelation,
@@ -48,13 +49,9 @@ export function ExecutiveReportView() {
   const activeMember = members.find((m) => m.id === selectedMemberId) ?? members[0];
 
   // Generate deterministic numerology profile
-  const report: StandaloneReportResult = React.useMemo(() => {
+  const report: StandaloneReportResult | null = React.useMemo(() => {
     if (!activeMember) {
-      return generateStandaloneReport({
-        fullName: "Aarav Kapoor",
-        dob: "1994-08-29",
-        referenceYear: 2027,
-      });
+      return null;
     }
     return generateStandaloneReport({
       fullName: activeMember.fullName,
@@ -65,7 +62,7 @@ export function ExecutiveReportView() {
 
   // Request Gemini Deep Analysis whenever member changes or explicitly requested
   useEffect(() => {
-    if (activeMember) {
+    if (activeMember && report) {
       setIsLoadingGemini(true);
       requestDeepGeminiAnalysis(report, RELATION_LABELS[activeMember.relation])
         .then((dossier) => {
@@ -74,8 +71,19 @@ export function ExecutiveReportView() {
         .finally(() => {
           setIsLoadingGemini(false);
         });
+    } else {
+      setGeminiDossier(null);
     }
   }, [activeMember, report]);
+
+  function handleDeleteMember(memberId: string) {
+    if (!confirm("Are you sure you want to remove this profile?")) return;
+    const next = deleteUserMember(memberId, user?.uid);
+    setMembers(next);
+    if (selectedMemberId === memberId) {
+      setSelectedMemberId(next[0]?.id ?? "");
+    }
+  }
 
   async function handleAddMember(e: React.FormEvent) {
     e.preventDefault();
@@ -155,17 +163,17 @@ export function ExecutiveReportView() {
               <button
                 type="button"
                 onClick={signInWithGoogle}
-                className="rounded-full bg-royal-500 px-5 py-2.5 text-xs font-semibold text-mist-50 shadow-lg shadow-royal-500/30 hover:bg-royal-600 active:scale-[0.99]"
+                className="rounded-full bg-royal-500 px-5 py-2.5 text-xs font-semibold text-mist-50 shadow-lg shadow-royal-500/30 hover:bg-royal-600 active:scale-[0.99] transition"
               >
-                Sign in with Google SSO
+                Sign in with Google
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setIsAddingMember(!isAddingMember)}
-                className="rounded-full border border-ink-700 bg-ink-900 px-4 py-2.5 text-xs font-semibold text-mist-100 hover:bg-ink-800 active:scale-[0.99]"
+                className="rounded-full border border-ink-700 bg-ink-900 px-4 py-2.5 text-xs font-semibold text-mist-100 hover:bg-ink-800 active:scale-[0.99] transition"
               >
-                {isAddingMember ? "Close Member Form" : "+ Add Family / Member"}
+                {isAddingMember ? "Close Form" : "+ Add Profile"}
               </button>
             )}
 
@@ -184,25 +192,48 @@ export function ExecutiveReportView() {
 
         {/* Member Pills */}
         <div className="mt-6 flex flex-wrap items-center gap-2 pt-4 border-t border-ink-800/80">
-          <span className="text-xs font-medium text-mist-400 mr-2">Active Member:</span>
-          {members.map((m) => {
-            const isSelected = m.id === (activeMember?.id ?? "");
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setSelectedMemberId(m.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition ${
-                  isSelected
-                    ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
-                    : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
-                }`}
-              >
-                <span className="font-semibold">{m.fullName}</span>
-                <span className="opacity-75 text-[10px] uppercase font-mono">({RELATION_LABELS[m.relation]})</span>
-              </button>
-            );
-          })}
+          <span className="text-xs font-medium text-mist-400 mr-2">Profiles:</span>
+          {members.length === 0 ? (
+            <span className="text-xs italic text-mist-400">
+              No profiles yet. Click &quot;+ Add Profile&quot; to create your first report.
+            </span>
+          ) : (
+            members.map((m) => {
+              const isSelected = m.id === (activeMember?.id ?? "");
+              return (
+                <div
+                  key={m.id}
+                  className={`inline-flex items-center gap-2 rounded-full pl-4 pr-2 py-1.5 text-xs font-medium transition ${
+                    isSelected
+                      ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
+                      : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMemberId(m.id)}
+                    className="flex items-center gap-1.5"
+                  >
+                    <span className="font-semibold">{m.fullName}</span>
+                    <span className="opacity-75 text-[10px] uppercase font-mono">({RELATION_LABELS[m.relation]})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeleteMember(m.id);
+                    }}
+                    title="Remove Profile"
+                    className="rounded-full p-1 text-mist-400 hover:bg-white/20 hover:text-mist-50 transition"
+                  >
+                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M4 4l8 8M12 4l-8 8" />
+                    </svg>
+                  </button>
+                </div>
+              );
+            })
+          )}
         </div>
 
         {/* Quota Exceeded Alert */}
@@ -278,6 +309,26 @@ export function ExecutiveReportView() {
       {/* =========================================================================
           PRINT & SCREEN CONTAINER
           ========================================================================= */}
+      {!report ? (
+        <section className="rounded-3xl border border-ink-700/50 bg-[#0E1014]/70 p-12 text-center backdrop-blur-xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-royal-500/10 text-royal-400 mb-4">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12 4v16m8-8H4" />
+            </svg>
+          </div>
+          <h2 className="text-xl font-bold text-mist-50">No Active Profile</h2>
+          <p className="mt-2 text-sm text-mist-400 max-w-md mx-auto">
+            Click &quot;+ Add Profile&quot; above to enter your details (or a family member) and generate an instant, verified Vedic &amp; Chaldean numerology dossier.
+          </p>
+          <button
+            type="button"
+            onClick={() => setIsAddingMember(true)}
+            className="mt-6 rounded-full bg-royal-500 px-6 py-2.5 text-xs font-semibold text-mist-50 shadow-lg shadow-royal-500/30 hover:bg-royal-600 transition"
+          >
+            + Add First Profile
+          </button>
+        </section>
+      ) : (
       <div className="report-print-container space-y-8 print:space-y-0 print:p-0">
         {/* ==================== PAGE 1 OF 2 ==================== */}
         <div className="print:page print:break-after-page space-y-6">
@@ -709,6 +760,7 @@ export function ExecutiveReportView() {
           </p>
         </div>
       </div>
+      )}
     </div>
   );
 }

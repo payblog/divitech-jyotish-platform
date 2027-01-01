@@ -36,9 +36,9 @@ export function JyotishPlatform() {
   const [activeTab, setActiveTab] = useState<PlatformTab>("calculator");
 
   // Primary inputs (preloaded with deterministic fixture 1994-08-29 → Mulank 2/29, Bhagyank 6/42)
-  const [profileLabel, setProfileLabel] = useState<string>("Personal");
-  const [fullName, setFullName] = useState<string>("Aarav Sen");
-  const [dob, setDob] = useState<string>("1994-08-29");
+  const [profileLabel, setProfileLabel] = useState<string>("");
+  const [fullName, setFullName] = useState<string>("");
+  const [dob, setDob] = useState<string>("");
   const [preserveMaster, setPreserveMaster] = useState<boolean>(true);
   const [startYear, setStartYear] = useState<number>(2027);
 

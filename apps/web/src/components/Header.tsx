@@ -135,7 +135,7 @@ export function Header({
 
           {/* Desktop pill navigation */}
           <nav
-            className="hidden items-center gap-1 rounded-full border border-ink-700/55 bg-ink-950/90 p-1 md:flex"
+            className="hidden items-center gap-1 rounded-full border border-ink-700/55 bg-ink-950/90 p-1 lg:flex"
             aria-label="Primary sections"
           >
             {tabs.map((tab) => {
@@ -145,14 +145,14 @@ export function Header({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
                     active
                       ? "bg-royal-500 text-mist-50 shadow-sm"
                       : "text-mist-400 hover:bg-ink-900 hover:text-mist-50"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
-                  <span>{tab.label}</span>
+                  <span className="whitespace-nowrap">{tab.label}</span>
                   {tab.badge !== undefined && (
                     <span
                       className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums ${
@@ -173,13 +173,18 @@ export function Header({
           <div className="flex items-center gap-2 shrink-0">
             {user ? (
               <div className="flex items-center gap-2">
-                <span className="hidden sm:inline text-xs font-medium text-mist-200">
-                  {user.displayName} {isSuperAdmin ? "(Super Admin)" : `(${user.tier})`}
+                <span className="hidden sm:inline-block max-w-[120px] md:max-w-[180px] truncate text-xs font-medium text-mist-200">
+                  {user.displayName}
                 </span>
+                {isSuperAdmin && (
+                  <span className="rounded-full bg-royal-500/20 border border-royal-500/40 px-2 py-0.5 text-[10px] font-semibold text-skysoft">
+                    Admin
+                  </span>
+                )}
                 <button
                   type="button"
                   onClick={signOut}
-                  className="rounded-full border border-ink-700 bg-ink-900 px-3 py-1 text-[11px] font-medium text-mist-300 hover:bg-ink-800"
+                  className="rounded-full border border-ink-700 bg-ink-900 px-3 py-1 text-[11px] font-medium text-mist-300 hover:bg-ink-800 transition"
                 >
                   Sign Out
                 </button>
@@ -189,9 +194,9 @@ export function Header({
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="rounded-full bg-royal-500 px-3.5 py-1 text-[11px] font-semibold text-mist-50 hover:bg-royal-600 transition"
+                  className="rounded-full bg-royal-500 px-3.5 py-1 text-[11px] font-semibold text-mist-50 hover:bg-royal-600 transition shadow-sm"
                 >
-                  Sign in with Google
+                  Sign in
                 </button>
               </div>
             )}
@@ -226,7 +231,7 @@ export function Header({
 
       {/* Mobile Floating iPhone-style Bottom Dock */}
       <nav
-        className="ios-glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-[24px] px-2 py-2 shadow-2xl md:hidden"
+        className="ios-glass fixed inset-x-2 bottom-2 z-40 flex items-center justify-between rounded-[26px] p-1.5 shadow-2xl lg:hidden border border-ink-700/60 bg-[#0E1014]/90 backdrop-blur-2xl"
         aria-label="Mobile navigation dock"
       >
         {tabs.map((tab) => {
@@ -236,19 +241,19 @@ export function Header({
               key={tab.id}
               type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`relative flex flex-1 flex-col items-center gap-0.5 rounded-[18px] py-1.5 transition ${
+              className={`relative flex flex-1 flex-col items-center justify-center gap-1 rounded-[20px] py-2 px-1 transition ${
                 active
-                  ? "bg-royal-500/20 text-skysoft"
-                  : "text-mist-400 active:scale-95"
+                  ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/25"
+                  : "text-mist-400 hover:text-mist-200 active:scale-95"
               }`}
               aria-current={active ? "page" : undefined}
             >
-              <NavIcon id={tab.id} className="h-[18px] w-[18px]" />
-              <span className="max-w-[60px] truncate text-[10px] font-medium">
-                {tab.label}
+              <NavIcon id={tab.id} className="h-4 w-4" />
+              <span className="max-w-[48px] truncate text-[9px] font-medium leading-none">
+                {tab.id === "report" ? "Report" : tab.id === "compatibility" ? "Match" : tab.id === "cycle" ? "Cycle" : tab.label}
               </span>
               {tab.badge !== undefined && (
-                <span className="absolute top-1 right-2.5 h-2 w-2 rounded-full bg-royal-500" />
+                <span className="absolute top-1 right-2 h-1.5 w-1.5 rounded-full bg-mist-50" />
               )}
             </button>
           );
