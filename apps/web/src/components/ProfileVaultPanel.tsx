@@ -101,8 +101,8 @@ export function ProfileVaultPanel({
                     </span>
                   )}
                   {profile.aiDossier && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/20 border border-purple-500/30 px-2 py-0.5 text-[10px] font-bold text-purple-300">
-                      ✨ AI Advisor Saved
+                    <span className="inline-flex items-center gap-1 rounded-full bg-royal-500/15 border border-royal-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-royal-300">
+                      AI Advisor Saved
                     </span>
                   )}
                 </div>

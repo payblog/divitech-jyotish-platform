@@ -16,8 +16,8 @@ interface HeaderProps {
   activeTab: PlatformTab;
   onTabChange: (tab: PlatformTab) => void;
   vaultCount: number;
-  themeMode: "dark" | "light";
-  onToggleTheme: () => void;
+  themeMode?: "dark" | "light";
+  onToggleTheme?: () => void;
 }
 
 const LOCALE_OPTIONS: Array<{ code: SupportedLocale; label: string }> = [
@@ -89,28 +89,25 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-ink-700/40 bg-obsidian/75 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-ink-800/80 bg-[#08090B]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Brand */}
+          {/* Brand - styled matching Divitech design language */}
           <button
             type="button"
             onClick={() => onTabChange("numerology")}
-            className="flex shrink-0 items-center gap-2.5 text-left"
+            className="flex shrink-0 items-center gap-2 text-left group"
           >
-            <span className="brand-orb flex h-8 w-8 items-center justify-center rounded-full">
-              <svg viewBox="0 0 20 20" className="h-4 w-4 text-mist-50" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="6.2" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 2" />
-                <circle cx="10" cy="10" r="2.2" fill="currentColor" />
-              </svg>
+            <span className="text-[20px] font-black tracking-[-0.04em] text-white">
+              divitech<span className="text-royal-400">.</span>
             </span>
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-mist-50">
-              {messages.brand.name}
+            <span className="rounded-md bg-ink-800/80 border border-ink-700/60 px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-mist-300">
+              Jyotish
             </span>
           </button>
 
           {/* Desktop pill navigation */}
           <nav
-            className="hidden items-center gap-1 rounded-full border border-ink-700/55 bg-ink-950/90 p-1 lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-ink-800/80 bg-[#0E1014]/90 p-1 lg:flex shadow-inner"
             aria-label="Primary sections"
           >
             {tabs.map((tab) => {
@@ -120,10 +117,10 @@ export function Header({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
                     active
-                      ? "bg-royal-500 text-mist-50 shadow-sm"
-                      : "text-mist-400 hover:bg-ink-900 hover:text-mist-50"
+                      ? "bg-white text-black font-semibold shadow-sm"
+                      : "text-mist-400 hover:text-white hover:bg-ink-850"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
@@ -132,8 +129,8 @@ export function Header({
                     <span
                       className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums ${
                         active
-                          ? "bg-mist-50/20 text-mist-50"
-                          : "bg-ink-900 text-mist-400"
+                          ? "bg-black/15 text-black font-bold"
+                          : "bg-ink-800 text-mist-300"
                       }`}
                     >
                       {tab.badge}
@@ -144,51 +141,32 @@ export function Header({
             })}
           </nav>
 
-          {/* Auth & Theme Toggle */}
+          {/* Auth Section (White theme toggle permanently hidden for clean dark aesthetic) */}
           <div className="flex items-center gap-2 shrink-0">
-            {/* Dark / Light Mode Button */}
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              title={`Switch to ${themeMode === "dark" ? "Light" : "Dark"} mode`}
-              className="rounded-full border border-ink-700/60 bg-ink-950 p-2 text-mist-300 hover:text-mist-50 transition"
-            >
-              {themeMode === "dark" ? (
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="5" />
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
-            </button>
-
             {user ? (
-              <div className="flex items-center gap-2">
-                <span className="hidden sm:inline-block max-w-[120px] md:max-w-[180px] truncate text-xs font-medium text-mist-200">
+              <div className="flex items-center gap-2.5">
+                <span className="hidden sm:inline-block max-w-[140px] md:max-w-[200px] truncate text-xs font-medium text-mist-200">
                   {user.displayName}
                 </span>
                 {isSuperAdmin && (
-                  <span className="rounded-full bg-royal-500/20 border border-royal-500/40 px-2 py-0.5 text-[10px] font-semibold text-skysoft">
-                    Admin
+                  <span className="rounded-full bg-royal-500/20 border border-royal-500/40 px-2.5 py-0.5 text-[10px] font-semibold text-skysoft">
+                    Super Admin
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={signOut}
-                  className="rounded-full border border-ink-700 bg-ink-900 px-3 py-1 text-[11px] font-medium text-mist-300 hover:bg-ink-800 transition"
+                  className="rounded-full border border-ink-700/80 bg-ink-900/90 px-3.5 py-1.5 text-[11px] font-medium text-mist-300 hover:text-white hover:border-ink-600 transition"
                 >
                   Sign Out
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="rounded-full bg-royal-500 px-3.5 py-1 text-[11px] font-semibold text-mist-50 hover:bg-royal-600 transition shadow-sm"
+                  className="rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold text-black hover:bg-mist-100 transition shadow-sm"
                 >
                   Sign in
                 </button>
