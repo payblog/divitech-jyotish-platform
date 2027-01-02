@@ -80,7 +80,9 @@
     "calculate": "Calculate & Trace",
     "saveToVault": "Save to Local Vault",
     "profileLabel": "Profile Label",
-    "profileLabelPlaceholder": "e.g. Personal, Family"
+    "profileLabelPlaceholder": "e.g. Personal, Family",
+    "profileRelation": "Profile / Relation",
+    "specifyRelation": "Specify relation (e.g. Mentor, Cousin)"
   },
   "results": {
     "indianTitle": "Indian (Vedic) Numerology",

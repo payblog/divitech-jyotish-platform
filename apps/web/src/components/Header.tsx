@@ -77,10 +77,10 @@ export function Header({
   const { user, isSuperAdmin, signInWithGoogle, signOut } = useAuth();
 
   const tabLabels: Record<PlatformTab, string> = {
-    numerology: messages.nav?.numerology ?? "Personal Numerology",
-    compatibility: messages.nav?.compatibility ?? "Relationship Compatibility",
-    vault: messages.nav?.vault ?? "Profile Vault",
-    admin: messages.nav?.admin ?? "Admin Console",
+    numerology: messages.nav?.personalNumerology ?? "Personal Numerology",
+    compatibility: messages.nav?.relationshipCompatibility ?? "Relationship Compatibility",
+    vault: messages.nav?.profileVault ?? "Profile Vault",
+    admin: messages.nav?.adminConsole ?? "Admin Console",
   };
 
   const tabs: Array<{ id: PlatformTab; label: string; badge?: number }> = [

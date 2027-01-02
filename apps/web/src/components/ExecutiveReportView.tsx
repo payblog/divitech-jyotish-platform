@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import type { StandaloneReportResult } from "@divitech/numerology";
+import { generateStandaloneReport, type StandaloneReportResult } from "@divitech/numerology";
 import type { Messages, SupportedLocale } from "@divitech/data";
 import { useAuth } from "@/lib/auth-context";
 import {

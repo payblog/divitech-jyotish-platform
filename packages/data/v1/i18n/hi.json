@@ -80,7 +80,9 @@
     "calculate": "गणना व चरण देखें",
     "saveToVault": "लोकल वॉल्ट में सहेजें",
     "profileLabel": "प्रोफ़ाइल नाम",
-    "profileLabelPlaceholder": "जैसे: व्यक्तिगत, परिवार"
+    "profileLabelPlaceholder": "जैसे: व्यक्तिगत, परिवार",
+    "profileRelation": "प्रोफ़ाइल / संबंध",
+    "specifyRelation": "संबंध निर्दिष्ट करें (जैसे गुरु, चचेरा भाई)"
   },
   "results": {
     "indianTitle": "भारतीय (वैदिक) अंकशास्त्र",

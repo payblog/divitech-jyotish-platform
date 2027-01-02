@@ -80,7 +80,9 @@
     "calculate": "গণনা ও ধাপ দেখুন",
     "saveToVault": "লোকাল ভল্টে সংরক্ষণ করুন",
     "profileLabel": "প্রোফাইলের নাম",
-    "profileLabelPlaceholder": "যেমন: ব্যক্তিগত, পরিবার"
+    "profileLabelPlaceholder": "যেমন: ব্যক্তিগত, পরিবার",
+    "profileRelation": "প্রোফাইল / সম্পর্ক",
+    "specifyRelation": "সম্পর্ক উল্লেখ করুন (যেমন পরামর্শদাতা, কাজিন)"
   },
   "results": {
     "indianTitle": "ভারতীয় (বৈদিক) সংখ্যাতত্ত্ব",

@@ -564,10 +564,10 @@ export function JyotishPlatform() {
                   </svg>
                 </div>
                 <h2 className="mt-5 text-2xl sm:text-3xl font-bold tracking-tight text-mist-50">
-                  {messages.common.signInPromptTitle}
+                  {messages.common.signInToViewTitle}
                 </h2>
                 <p className="mt-2.5 max-w-lg mx-auto text-sm leading-relaxed text-mist-400">
-                  {messages.common.signInPromptSubtitle}
+                  {messages.common.signInToViewSubtitle}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <button
