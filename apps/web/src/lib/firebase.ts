@@ -137,7 +137,38 @@ export function getMockAllUsers(): UserAccountProfile[] {
   }
 }
 
-export function saveMockAllUsers(users: UserAccountProfile[]) {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(MOCK_USERS_TABLE_KEY, JSON.stringify(users));
+export async function fetchAllUsersFromFirestore(): Promise<UserAccountProfile[]> {
+  if (!isFirebaseConfigured || !firestoreInstance) {
+    return getMockAllUsers();
+  }
+  try {
+    const usersCol = collection(firestoreInstance, "users");
+    const snap = await getDocs(usersCol);
+    if (snap.empty) {
+      return getMockAllUsers();
+    }
+    const list: UserAccountProfile[] = [];
+    snap.forEach((d) => {
+      const data = d.data() as UserAccountProfile;
+      list.push(data);
+    });
+    return list;
+  } catch (err) {
+    console.warn("Error fetching users from Firestore:", err);
+    return getMockAllUsers();
+  }
+}
+
+export async function updateUserInFirestore(user: UserAccountProfile): Promise<void> {
+  if (!isFirebaseConfigured || !firestoreInstance) {
+    const current = getMockAllUsers().map((u) => (u.uid === user.uid ? user : u));
+    saveMockAllUsers(current);
+    return;
+  }
+  try {
+    const ref = doc(firestoreInstance, "users", user.uid);
+    await setDoc(ref, user, { merge: true });
+  } catch (err) {
+    console.warn("Error updating user in Firestore:", err);
+  }
 }

@@ -101,6 +101,24 @@ export function JyotishPlatform() {
     fetchUserVault(user.uid).then((profiles) => {
       if (!cancelled) {
         setVaultProfiles(profiles);
+        // If there's an active profile or saved profiles, populate default submitted profile
+        if (profiles.length > 0) {
+          const primary = profiles[0];
+          setSubmittedProfile({
+            fullName: primary.fullName,
+            dob: primary.dob,
+            relation: primary.label,
+          });
+          setFullName(primary.fullName);
+          setDob(primary.dob);
+          if (RELATION_OPTIONS.includes(primary.label)) {
+            setProfileRelation(primary.label);
+            setCustomRelation("");
+          } else {
+            setProfileRelation("Others");
+            setCustomRelation(primary.label);
+          }
+        }
       }
     });
 

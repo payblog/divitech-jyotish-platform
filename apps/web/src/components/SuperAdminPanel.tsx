@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import {
   getMockAllUsers,
-  saveMockAllUsers,
+  fetchAllUsersFromFirestore,
+  updateUserInFirestore,
   SUPER_ADMIN_EMAIL,
   type UserAccountProfile,
 } from "@/lib/firebase";
@@ -19,7 +20,17 @@ export function SuperAdminPanel() {
   useEffect(() => {
     setFreeLimit(systemConfig.freeTierLimit);
     setPremiumLimit(systemConfig.premiumTierLimit);
-    setUsersList(getMockAllUsers());
+
+    let cancelled = false;
+    fetchAllUsersFromFirestore().then((users) => {
+      if (!cancelled) {
+        setUsersList(users);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [systemConfig]);
 
   if (!isSuperAdmin) {
@@ -44,6 +55,7 @@ export function SuperAdminPanel() {
   }
 
   function handleToggleTier(uid: string) {
+    let targetUser: UserAccountProfile | null = null;
     const updated = usersList.map((u) => {
       if (u.uid === uid && u.email.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
         const nextTier = u.tier === "free" ? "premium" : "free";
@@ -51,60 +63,84 @@ export function SuperAdminPanel() {
         const oneYearLater = new Date();
         oneYearLater.setFullYear(now.getFullYear() + 1);
 
-        return {
+        const mod: UserAccountProfile = {
           ...u,
           tier: nextTier as "free" | "premium",
           premiumStartDate: nextTier === "premium" ? now.toISOString().slice(0, 10) : undefined,
           premiumEndDate: nextTier === "premium" ? oneYearLater.toISOString().slice(0, 10) : undefined,
         };
+        targetUser = mod;
+        return mod;
       }
       return u;
     });
     setUsersList(updated);
-    saveMockAllUsers(updated);
+    if (targetUser) {
+      updateUserInFirestore(targetUser);
+    }
     setToast("User tier updated with subscription window.");
     setTimeout(() => setToast(null), 2500);
   }
 
   function handleSetSubscriptionDates(uid: string, start: string, end: string) {
+    let targetUser: UserAccountProfile | null = null;
     const updated = usersList.map((u) => {
       if (u.uid === uid) {
-        return {
+        const mod: UserAccountProfile = {
           ...u,
           premiumStartDate: start,
           premiumEndDate: end,
         };
+        targetUser = mod;
+        return mod;
       }
       return u;
     });
     setUsersList(updated);
-    saveMockAllUsers(updated);
+    if (targetUser) {
+      updateUserInFirestore(targetUser);
+    }
     setToast("Subscription dates saved.");
     setTimeout(() => setToast(null), 2500);
   }
 
   function handleToggleBan(uid: string) {
+    let targetUser: UserAccountProfile | null = null;
     const updated = usersList.map((u) => {
       if (u.uid === uid && u.email.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
         const nextBan = !u.isBanned;
-        return {
+        const mod: UserAccountProfile = {
           ...u,
           isBanned: nextBan,
           banReason: nextBan ? "Account suspended by Super Admin" : undefined,
         };
+        targetUser = mod;
+        return mod;
       }
       return u;
     });
     setUsersList(updated);
-    saveMockAllUsers(updated);
+    if (targetUser) {
+      updateUserInFirestore(targetUser);
+    }
     setToast("User ban status updated.");
     setTimeout(() => setToast(null), 2500);
   }
 
   function handleResetUsage(uid: string) {
-    const updated = usersList.map((u) => (u.uid === uid ? { ...u, usageCount: 0 } : u));
+    let targetUser: UserAccountProfile | null = null;
+    const updated = usersList.map((u) => {
+      if (u.uid === uid) {
+        const mod: UserAccountProfile = { ...u, usageCount: 0 };
+        targetUser = mod;
+        return mod;
+      }
+      return u;
+    });
     setUsersList(updated);
-    saveMockAllUsers(updated);
+    if (targetUser) {
+      updateUserInFirestore(targetUser);
+    }
     setToast("User quota usage reset to 0.");
     setTimeout(() => setToast(null), 2500);
   }

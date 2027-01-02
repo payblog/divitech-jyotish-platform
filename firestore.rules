@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.email.lower() == 'dipankar@cashngifts.in';
+    }
+
+    // User account documents
+    match /users/{userId} {
+      // Anyone authenticated can read user docs or Super Admin can read all
+      allow read: if isOwner(userId) || isSuperAdmin();
+      // User can create/update their own profile, or Super Admin can manage any user
+      allow create, update: if isOwner(userId) || isSuperAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // Vault profiles and history
+    match /vaults/{userId} {
+      allow read, write: if isOwner(userId) || isSuperAdmin();
+    }
+
+    // System configurations
+    match /system/{configDoc} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+  }
+}
