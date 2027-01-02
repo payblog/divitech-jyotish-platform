@@ -84,9 +84,17 @@ export function JyotishPlatform() {
     relation: string;
   } | null>(null);
 
-  // Clear legacy unauthenticated localStorage on initial load
+  // Clear legacy unauthenticated localStorage on initial load & restore preferred locale
   useEffect(() => {
     clearLegacyLocalStorageVault();
+    try {
+      const savedLocale = localStorage.getItem("divitech_jyotish_locale") as SupportedLocale | null;
+      if (savedLocale && (savedLocale === "en" || savedLocale === "bn" || savedLocale === "hi")) {
+        setLocale(savedLocale);
+      }
+    } catch {
+      // ignore localStorage error
+    }
   }, []);
 
   // Sync vault with user's Firestore cloud storage
@@ -215,6 +223,15 @@ export function JyotishPlatform() {
       cancelled = true;
     };
   }, [locale]);
+
+  function handleLocaleChange(next: SupportedLocale) {
+    setLocale(next);
+    try {
+      localStorage.setItem("divitech_jyotish_locale", next);
+    } catch {
+      // ignore localStorage error
+    }
+  }
 
   function handleVaultChange(next: VaultProfile[]) {
     setVaultProfiles(next);
@@ -407,7 +424,7 @@ export function JyotishPlatform() {
       <Header
         messages={messages}
         locale={locale}
-        onLocaleChange={setLocale}
+        onLocaleChange={handleLocaleChange}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         vaultCount={vaultProfiles.length}
@@ -457,7 +474,7 @@ export function JyotishPlatform() {
                 htmlFor="profile-relation"
                 className="block pl-1 text-[11px] font-medium text-mist-400"
               >
-                Profile / Relation
+                {messages.form.profileRelation}
               </label>
               <div className="mt-1.5 space-y-1.5">
                 <select
@@ -466,18 +483,22 @@ export function JyotishPlatform() {
                   onChange={(e) => setProfileRelation(e.target.value)}
                   className="ios-input w-full rounded-full px-4 py-2.5 text-sm cursor-pointer"
                 >
-                  {RELATION_OPTIONS.map((rel) => (
-                    <option key={rel} value={rel} className="bg-ink-950 text-mist-50">
-                      {rel}
-                    </option>
-                  ))}
+                  {RELATION_OPTIONS.map((rel) => {
+                    const relationKey = rel.toLowerCase() as keyof typeof messages.relations;
+                    const localizedLabel = messages.relations?.[relationKey] ?? rel;
+                    return (
+                      <option key={rel} value={rel} className="bg-ink-950 text-mist-50">
+                        {localizedLabel}
+                      </option>
+                    );
+                  })}
                 </select>
                 {profileRelation === "Others" && (
                   <input
                     type="text"
                     value={customRelation}
                     onChange={(e) => setCustomRelation(e.target.value)}
-                    placeholder="Specify relation (e.g. Mentor, Cousin)"
+                    placeholder={messages.form.specifyRelation}
                     className="ios-input w-full rounded-full px-4 py-2 text-xs"
                     autoFocus
                   />
@@ -524,7 +545,7 @@ export function JyotishPlatform() {
                 onClick={handleShowMyResults}
                 className="w-full rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-lg hover:bg-mist-100 transition active:scale-[0.99]"
               >
-                Show Results
+                {messages.common.showResults}
               </button>
             </div>
           </div>
@@ -543,10 +564,10 @@ export function JyotishPlatform() {
                   </svg>
                 </div>
                 <h2 className="mt-5 text-2xl sm:text-3xl font-bold tracking-tight text-mist-50">
-                  Sign in to View Your Numerology Dossier
+                  {messages.common.signInPromptTitle}
                 </h2>
                 <p className="mt-2.5 max-w-lg mx-auto text-sm leading-relaxed text-mist-400">
-                  Enter your details above and click <strong className="text-mist-100">&quot;Show Results&quot;</strong> to calculate your Vedic (Mulank &amp; Bhagyank) and Chaldean numerology reports, 9-year personal cycle, and AI Advisor insights.
+                  {messages.common.signInPromptSubtitle}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <button
@@ -554,14 +575,14 @@ export function JyotishPlatform() {
                     onClick={handleShowMyResults}
                     className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black shadow-lg hover:bg-mist-100 transition active:scale-[0.99]"
                   >
-                    Calculate Profile
+                    {messages.common.calculateProfile}
                   </button>
                   <button
                     type="button"
                     onClick={signInWithGoogle}
                     className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
                   >
-                    Sign in with Google
+                    {messages.common.signInWithGoogle}
                   </button>
                 </div>
               </div>
@@ -628,7 +649,7 @@ export function JyotishPlatform() {
                     <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span>Executive Report &amp; PDF</span>
+                    <span>{messages.subtabs?.report ?? "Executive Report & PDF"}</span>
                   </button>
                   <button
                     type="button"
@@ -642,7 +663,7 @@ export function JyotishPlatform() {
                     <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
-                    <span>Calculator &amp; Traces</span>
+                    <span>{messages.subtabs?.calculator ?? "Calculator & Traces"}</span>
                   </button>
                   <button
                     type="button"
@@ -656,7 +677,7 @@ export function JyotishPlatform() {
                     <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
-                    <span>9-Year Cycle</span>
+                    <span>{messages.subtabs?.cycle ?? "9-Year Cycle"}</span>
                   </button>
                   <button
                     type="button"
@@ -670,7 +691,7 @@ export function JyotishPlatform() {
                     <svg className="h-3.5 w-3.5 text-royal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    <span>AI Advisor</span>
+                    <span>{messages.subtabs?.advisor ?? "AI Advisor"}</span>
                   </button>
                 </div>
 
@@ -752,6 +773,7 @@ export function JyotishPlatform() {
           {activeTab === "compatibility" && (
             <CompatibilityPanel
               messages={messages}
+              locale={locale}
               rulePack={rulePack}
               profiles={vaultProfiles}
               primaryName={fullName}
@@ -840,7 +862,7 @@ export function JyotishPlatform() {
         rulePackVersion={rulePack.version}
         rulePackSource={rulePackSource}
         locale={locale}
-        onLocaleChange={setLocale}
+        onLocaleChange={handleLocaleChange}
       />
     </div>
   );

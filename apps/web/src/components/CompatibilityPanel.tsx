@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Messages } from "@divitech/data";
+import type { Messages, SupportedLocale } from "@divitech/data";
 import type { CompatibilityResult, NumerologyRulePack } from "@divitech/numerology";
 import type { VaultProfile } from "@/lib/vault";
 import { TraceTable } from "./TraceTable";
@@ -9,6 +9,7 @@ import { synthesizeCompatibilityAnalysis } from "@/lib/compatibility-analysis";
 
 interface CompatibilityPanelProps {
   messages: Messages;
+  locale?: SupportedLocale;
   rulePack: NumerologyRulePack;
   profiles: VaultProfile[];
   primaryName?: string;
@@ -33,6 +34,7 @@ const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export function CompatibilityPanel({
   messages,
+  locale = "en",
   rulePack,
   profiles,
   primaryName = "",
@@ -92,9 +94,10 @@ export function CompatibilityPanel({
       partnerDob,
       result.personB.mulank,
       result.personB.bhagyank,
-      result.overallScore
+      result.overallScore,
+      locale
     );
-  }, [result, isInputReady, isQuotaExceeded, isSamePerson, primaryName, primaryDob, partnerName, partnerDob]);
+  }, [result, isInputReady, isQuotaExceeded, isSamePerson, primaryName, primaryDob, partnerName, partnerDob, locale]);
 
   function handleSelectPrimaryProfile(profileId: string) {
     setSelectedProfileId(profileId);

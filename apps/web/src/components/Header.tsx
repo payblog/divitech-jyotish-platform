@@ -76,15 +76,22 @@ export function Header({
 }: HeaderProps) {
   const { user, isSuperAdmin, signInWithGoogle, signOut } = useAuth();
 
+  const tabLabels: Record<PlatformTab, string> = {
+    numerology: messages.nav?.numerology ?? "Personal Numerology",
+    compatibility: messages.nav?.compatibility ?? "Relationship Compatibility",
+    vault: messages.nav?.vault ?? "Profile Vault",
+    admin: messages.nav?.admin ?? "Admin Console",
+  };
+
   const tabs: Array<{ id: PlatformTab; label: string; badge?: number }> = [
-    { id: "numerology", label: "Personal Numerology" },
-    { id: "compatibility", label: "Relationship Compatibility" },
+    { id: "numerology", label: tabLabels.numerology },
+    { id: "compatibility", label: tabLabels.compatibility },
     {
       id: "vault",
-      label: "Profile Vault",
+      label: tabLabels.vault,
       badge: vaultCount > 0 ? vaultCount : undefined,
     },
-    ...(isSuperAdmin ? [{ id: "admin" as PlatformTab, label: "Admin Console" }] : []),
+    ...(isSuperAdmin ? [{ id: "admin" as PlatformTab, label: tabLabels.admin }] : []),
   ];
 
   return (
@@ -141,11 +148,37 @@ export function Header({
             })}
           </nav>
 
-          {/* Auth Section */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Language Switcher Pill & Auth Section */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {/* Quick Header Language Switcher */}
+            <div
+              className="hidden sm:inline-flex items-center rounded-full border border-white/10 bg-white/[0.02] p-0.5"
+              role="group"
+              aria-label="Language selector"
+            >
+              {LOCALE_OPTIONS.map((opt) => {
+                const active = locale === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => onLocaleChange(opt.code)}
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition ${
+                      active
+                        ? "bg-white text-black font-semibold shadow-sm"
+                        : "text-mist-400 hover:text-white"
+                    }`}
+                    aria-pressed={active}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
             {user ? (
-              <div className="flex items-center gap-2.5">
-                <span className="hidden sm:inline-block max-w-[140px] md:max-w-[200px] truncate text-xs font-medium text-mist-200">
+              <div className="flex items-center gap-2">
+                <span className="hidden md:inline-block max-w-[140px] truncate text-xs font-medium text-mist-200">
                   {user.displayName}
                 </span>
                 {isSuperAdmin && (
@@ -158,7 +191,7 @@ export function Header({
                   onClick={signOut}
                   className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-mist-300 hover:text-white hover:bg-white/[0.08] transition"
                 >
-                  Sign Out
+                  {messages.nav?.signOut ?? "Sign Out"}
                 </button>
               </div>
             ) : (
@@ -168,7 +201,7 @@ export function Header({
                   onClick={signInWithGoogle}
                   className="rounded-full bg-white hover:bg-mist-200 text-black px-4 py-1.5 text-xs font-semibold transition shadow-sm"
                 >
-                  Sign in
+                  {messages.nav?.signIn ?? "Sign in"}
                 </button>
               </div>
             )}

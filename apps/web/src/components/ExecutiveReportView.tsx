@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  type StandaloneReportResult,
-  generateStandaloneReport,
-} from "@divitech/numerology";
+import type { StandaloneReportResult } from "@divitech/numerology";
+import type { Messages, SupportedLocale } from "@divitech/data";
 import { useAuth } from "@/lib/auth-context";
 import {
   loadUserMembers,
@@ -20,12 +18,16 @@ import {
 } from "@/lib/gemini-dossier";
 
 interface ExecutiveReportViewProps {
+  locale?: SupportedLocale;
+  messages?: Messages;
   currentFullName?: string;
   currentDob?: string;
   currentRelation?: string;
 }
 
 export function ExecutiveReportView({
+  locale = "en",
+  messages,
   currentFullName = "",
   currentDob = "",
   currentRelation = "Self",
@@ -118,7 +120,7 @@ export function ExecutiveReportView({
   useEffect(() => {
     if (activeProfile && report) {
       setIsLoadingGemini(true);
-      requestDeepGeminiAnalysis(report, activeProfile.relationLabel)
+      requestDeepGeminiAnalysis(report, activeProfile.relationLabel, locale)
         .then((dossier) => {
           setGeminiDossier(dossier);
         })
@@ -128,7 +130,21 @@ export function ExecutiveReportView({
     } else {
       setGeminiDossier(null);
     }
-  }, [activeProfile, report]);
+  }, [activeProfile, report, locale]);
+
+  // Core Essence localized text
+  const coreEssenceText = React.useMemo(() => {
+    if (!report) return "";
+    if (locale === "bn") {
+      return `মূলাঙ্ক ${report.hero.mulank.formatted} (${report.hero.mulank.planet.sanskrit}) দ্বারা চালিত এবং নিয়তি ভাগ্যাঙ্ক ${report.hero.bhagyank.formatted} (${report.hero.bhagyank.planet.sanskrit}) দ্বারা পরিচালিত, আপনার সহজাত প্রেরণা সহানুভূতি, অন্তর্দৃষ্টি ও সহযোগিতার সাথে জ্ঞান, বিস্তার ও নৈতিক কর্তৃত্বের অপূর্ব মেলবন্ধন ঘটায়। আপনার ক্যালডিয়ান নামাঙ্ক কম্পন ${report.hero.chaldeanName.fullName.formatted} জনমানসে আপনার প্রতিপত্তি ও গ্রহণযোগ্যতাকে বহুগুণ বৃদ্ধি করে।`;
+    }
+    if (locale === "hi") {
+      return `मूलांक ${report.hero.mulank.formatted} (${report.hero.mulank.planet.sanskrit}) द्वारा संचालित और भाग्य अंक ${report.hero.bhagyank.formatted} (${report.hero.bhagyank.planet.sanskrit}) द्वारा निर्देशित, आपकी स्वाभाविक ऊर्जा संवेदनशीलता, अंतर्दृष्टि और सहयोग के साथ ज्ञान, विस्तार और नैतिक नेतृत्व का सुंदर समन्वय करती है। आपका कैल्डियन नामांक कंपन ${report.hero.chaldeanName.fullName.formatted} सार्वजनिक क्षेत्र में आपकी प्रतिष्ठा और विश्वसनीयता को सुदृढ़ करता है।`;
+    }
+    return report.hero.coreEssence;
+  }, [report, locale]);
+
+  const t = messages?.executiveReport;
 
   function handleDeleteMember(memberId: string) {
     if (!confirm("Are you sure you want to remove this profile?")) return;
@@ -224,14 +240,14 @@ export function ExecutiveReportView({
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
               </svg>
-              Print / Save Dossier PDF
+              {t?.printPdf ?? "Print / Save Dossier PDF"}
             </button>
           </div>
         </div>
 
         {/* Member Pills */}
         <div className="mt-6 flex flex-wrap items-center gap-2 pt-4 border-t border-white/[0.06]">
-          <span className="text-xs font-medium text-mist-400 mr-2">Saved Charts:</span>
+          <span className="text-xs font-medium text-mist-400 mr-2">{t?.savedCharts ?? "Saved Charts:"}</span>
 
           {/* Live Primary Profile Pill */}
           {currentFullName.trim() && currentDob.trim() && /^\d{4}-\d{2}-\d{2}$/.test(currentDob.trim()) ? (
@@ -386,17 +402,17 @@ export function ExecutiveReportView({
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-white/[0.08] pb-6 print:border-slate-300 print:pb-3 gap-4">
               <div>
                 <span className="text-xs font-semibold text-gold-400 print:text-amber-800">
-                  Vedic &amp; Chaldean Numerology Synthesis
+                  {t?.heroEyebrow ?? "Vedic & Chaldean Numerology Synthesis"}
                 </span>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white print:text-slate-900 mt-1">
                   {report.input.fullName}
                 </h1>
                 <p className="text-xs sm:text-sm text-mist-300 print:text-slate-600 mt-1.5 flex flex-wrap items-center gap-2">
-                  <span>Born <strong className="font-medium text-white print:text-slate-800">{report.input.dob}</strong></span>
+                  <span>{t?.born ?? "Born"} <strong className="font-medium text-white print:text-slate-800">{report.input.dob}</strong></span>
                   <span className="text-white/20">·</span>
-                  <span>Relation: <strong className="font-medium text-gold-300 print:text-amber-700">{activeProfile?.relationLabel ?? "Myself"}</strong></span>
+                  <span>{t?.relation ?? "Relation"}: <strong className="font-medium text-gold-300 print:text-amber-700">{activeProfile?.relationLabel ?? "Myself"}</strong></span>
                   <span className="text-white/20">·</span>
-                  <span>5-Year Window: {report.input.referenceYear}–{report.input.referenceYear + 4}</span>
+                  <span>{t?.forecastWindow ?? "5-Year Window"}: {report.input.referenceYear}–{report.input.referenceYear + 4}</span>
                 </p>
               </div>
 
@@ -405,7 +421,7 @@ export function ExecutiveReportView({
                   Divitech Jyotish
                 </div>
                 <div className="text-xs text-mist-400 print:text-slate-500 mt-0.5">
-                  Verified Analysis · {report.generatedAt.slice(0, 10)}
+                  {t?.verifiedOutput ?? "Verified Analysis"} · {report.generatedAt.slice(0, 10)}
                 </div>
               </div>
             </div>
@@ -415,7 +431,7 @@ export function ExecutiveReportView({
               {/* Mulank */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 print:border-slate-200 print:bg-slate-50 hover:border-gold-400/30 transition">
                 <div className="text-xs text-gold-400 print:text-amber-800 font-semibold">
-                  Mulank (Driver / Day Vibration)
+                  {t?.mulankDriver ?? "Mulank (Driver / Day Vibration)"}
                 </div>
                 <div className="mt-2 flex items-baseline gap-2.5">
                   <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white print:text-amber-950">
@@ -426,17 +442,17 @@ export function ExecutiveReportView({
                   </span>
                 </div>
                 <div className="text-xs text-mist-300 print:text-slate-600 mt-2">
-                  Ruling Archetype: <span className="text-white print:text-slate-800 font-semibold">{report.hero.mulank.planet.sanskrit}</span>
+                  {t?.rulingArchetype ?? "Ruling Archetype"}: <span className="text-white print:text-slate-800 font-semibold">{report.hero.mulank.planet.sanskrit}</span>
                 </div>
                 <p className="text-xs text-mist-400 print:text-slate-500 mt-1 leading-relaxed">
-                  Foundational instincts, natural temperament, and personal drive.
+                  {t?.mulankExpl ?? "Foundational instincts, natural temperament, and personal drive."}
                 </p>
               </div>
 
               {/* Bhagyank */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 print:border-slate-200 print:bg-slate-50 hover:border-gold-400/30 transition">
                 <div className="text-xs text-gold-400 print:text-amber-800 font-semibold">
-                  Bhagyank (Conductor / Destiny)
+                  {t?.bhagyankDestiny ?? "Bhagyank (Conductor / Destiny)"}
                 </div>
                 <div className="mt-2 flex items-baseline gap-2.5">
                   <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white print:text-amber-950">
@@ -447,17 +463,17 @@ export function ExecutiveReportView({
                   </span>
                 </div>
                 <div className="text-xs text-mist-300 print:text-slate-600 mt-2">
-                  Ruling Archetype: <span className="text-white print:text-slate-800 font-semibold">{report.hero.bhagyank.planet.sanskrit}</span>
+                  {t?.rulingArchetype ?? "Ruling Archetype"}: <span className="text-white print:text-slate-800 font-semibold">{report.hero.bhagyank.planet.sanskrit}</span>
                 </div>
                 <p className="text-xs text-mist-400 print:text-slate-500 mt-1 leading-relaxed">
-                  Life mission, evolutionary purpose, and dharmic milestones.
+                  {t?.bhagyankExpl ?? "Life mission, evolutionary purpose, and dharmic milestones."}
                 </p>
               </div>
 
               {/* Chaldean Full Name */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 print:border-slate-200 print:bg-slate-50 hover:border-gold-400/30 transition">
                 <div className="text-xs text-gold-400 print:text-amber-800 font-semibold">
-                  Chaldean Name (Namank)
+                  {t?.namankPublic ?? "Chaldean Name (Namank)"}
                 </div>
                 <div className="mt-2 flex items-baseline gap-2.5">
                   <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white print:text-amber-950">
@@ -468,10 +484,10 @@ export function ExecutiveReportView({
                   </span>
                 </div>
                 <div className="text-xs text-mist-300 print:text-slate-600 mt-2">
-                  Public Resonance: <span className="text-white print:text-slate-800 font-semibold">{report.hero.chaldeanName.fullName.planet.sanskrit}</span>
+                  {t?.publicResonance ?? "Public Resonance"}: <span className="text-white print:text-slate-800 font-semibold">{report.hero.chaldeanName.fullName.planet.sanskrit}</span>
                 </div>
                 <p className="text-xs text-mist-400 print:text-slate-500 mt-1 leading-relaxed">
-                  Social manifestation, vocal aura, and public resonance.
+                  {t?.namankExpl ?? "Social manifestation, vocal aura, and public resonance."}
                 </p>
               </div>
             </div>
@@ -479,10 +495,10 @@ export function ExecutiveReportView({
             {/* Core Essence Statement */}
             <div className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 print:border-amber-400 print:bg-amber-50/50">
               <div className="text-xs text-gold-400 print:text-amber-800 font-semibold mb-1">
-                Core Essence Analysis
+                {t?.coreEssence ?? "Core Essence Analysis"}
               </div>
               <p className="text-sm sm:text-base leading-relaxed text-white print:text-slate-800 font-normal">
-                {report.hero.coreEssence}
+                {coreEssenceText}
               </p>
             </div>
           </section>
@@ -508,7 +524,7 @@ export function ExecutiveReportView({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-3 border-t border-white/[0.06] print:border-slate-200">
                   <div className="space-y-2">
                     <span className="font-semibold text-gold-400 print:text-amber-800 text-xs block">
-                      Strategic Vocation Directives
+                      {t?.careerDirectives ?? "Strategic Vocation Directives"}
                     </span>
                     <ul className="space-y-2 text-xs sm:text-sm leading-relaxed text-mist-200 print:text-slate-800">
                       {geminiDossier.careerBlueprint.map((b, i) => (
@@ -522,7 +538,7 @@ export function ExecutiveReportView({
 
                   <div className="space-y-2">
                     <span className="font-semibold text-gold-400 print:text-amber-800 text-xs block">
-                      Harmonization &amp; Remedial Directives
+                      {t?.remedialDirectives ?? "Harmonization & Remedial Directives"}
                     </span>
                     <ul className="space-y-2 text-xs sm:text-sm leading-relaxed text-mist-200 print:text-slate-800">
                       {geminiDossier.remedialPractices.map((r, i) => (
@@ -541,7 +557,7 @@ export function ExecutiveReportView({
           {/* Life Pillars (4-Card Grid) */}
           <section className="rounded-[26px] border border-white/[0.08] bg-[#0E1014] p-6 lg:p-8 backdrop-blur-xl shadow-xl print:border-slate-300 print:bg-white print:p-4 print:shadow-none">
             <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 mb-5">
-              Pillars of Life: Vocation, Wealth, Vitality &amp; Harmony
+              {t?.pillarsTitle ?? "Pillars of Life: Vocation, Wealth, Vitality & Harmony"}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 print:gap-3">
               {/* Career */}
@@ -621,21 +637,21 @@ export function ExecutiveReportView({
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 flex items-center gap-2.5">
                   <span className="text-gold-400 text-sm">✦</span>
-                  Sacred Lo Shu Grid &amp; Planar Geometry
+                  {t?.loShuTitle ?? "Sacred Lo Shu Grid & Planar Geometry"}
                 </h3>
                 <p className="text-xs text-sand-300/70 print:text-slate-600 mt-0.5">
-                  Archetypal distribution of birth digits and Bhagyank mapped onto traditional energy quadrants.
+                  {t?.loShuSubtitle ?? "Archetypal distribution of birth digits and Bhagyank mapped onto traditional energy quadrants."}
                 </p>
               </div>
               <div className="flex items-center gap-3 text-[11px]">
                 <span className="flex items-center gap-1.5 text-gold-300 print:text-amber-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold-400" /> Present
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-400" /> {t?.present ?? "Present"}
                 </span>
                 <span className="flex items-center gap-1.5 text-amber-400 print:text-amber-800">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> Repeated
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> {t?.repeated ?? "Repeated"}
                 </span>
                 <span className="flex items-center gap-1.5 text-sand-400/50 print:text-slate-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/20" /> Dormant
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/20" /> {t?.dormant ?? "Dormant"}
                 </span>
               </div>
             </div>
