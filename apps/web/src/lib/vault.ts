@@ -140,12 +140,18 @@ export async function saveUserVault(uid: string, profiles: VaultProfile[]): Prom
   }
 
   try {
+    // Firestore throws error if objects contain undefined fields. Sanitize through JSON roundtrip.
+    const cleanProfiles = JSON.parse(JSON.stringify(profiles));
     const vaultRef = doc(firestoreInstance, "vaults", uid);
-    await setDoc(vaultRef, {
-      uid,
-      profiles,
-      updatedAt: new Date().toISOString(),
-    }, { merge: true });
+    await setDoc(
+      vaultRef,
+      {
+        uid,
+        profiles: cleanProfiles,
+        updatedAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
   } catch (err) {
     console.error("Error saving Firestore vault:", err);
   }
