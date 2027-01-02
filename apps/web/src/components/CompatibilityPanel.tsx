@@ -52,6 +52,7 @@ export function CompatibilityPanel({
   onSignIn,
 }: CompatibilityPanelProps) {
   const [selectedProfileId, setSelectedProfileId] = useState<string>("custom");
+  const [selectedPartnerProfileId, setSelectedPartnerProfileId] = useState<string>("custom");
 
   // Only consider quota exceeded if user is logged in and has 0 remaining quota
   const isQuotaExceeded = isLoggedIn && userTier !== "admin" && remainingQuota <= 0;
@@ -80,6 +81,20 @@ export function CompatibilityPanel({
       const found = profiles.find((p) => p.id === profileId);
       if (found) {
         onPrimarySelect(found.fullName || found.label, found.dob);
+      }
+    }
+  }
+
+  function handleSelectPartnerProfile(profileId: string) {
+    setSelectedPartnerProfileId(profileId);
+    if (profileId === "custom") {
+      onPartnerNameChange("");
+      onPartnerDobChange("");
+    } else {
+      const found = profiles.find((p) => p.id === profileId);
+      if (found) {
+        onPartnerNameChange(found.fullName || found.label);
+        onPartnerDobChange(found.dob);
       }
     }
   }
@@ -189,9 +204,40 @@ export function CompatibilityPanel({
 
           {/* 2nd Profile (Companion / Partner) */}
           <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4 space-y-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-mist-50/10 px-2.5 py-0.5 text-[11px] font-bold text-mist-200">
-              2nd Person (Companion / Partner)
-            </span>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-mist-50/10 px-2.5 py-0.5 text-[11px] font-bold text-mist-200">
+                2nd Person (Companion / Partner)
+              </span>
+              {profiles.length > 0 && (
+                <span className="text-[11px] text-mist-400">
+                  {profiles.length} saved in database
+                </span>
+              )}
+            </div>
+
+            {profiles.length > 0 ? (
+              <div>
+                <label className="block text-[11px] font-medium text-mist-400 mb-1">
+                  Choose from your saved profiles:
+                </label>
+                <select
+                  value={selectedPartnerProfileId}
+                  onChange={(e) => handleSelectPartnerProfile(e.target.value)}
+                  className="ios-input w-full rounded-2xl px-4 py-2.5 text-xs font-medium"
+                >
+                  <option value="custom">-- Enter Custom / New Person --</option>
+                  {profiles.map((p) => (
+                    <option key={p.id} value={p.id} className="bg-[#0E1014] text-white">
+                      {p.label}: {p.fullName || "Unnamed"} ({p.dob})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <p className="text-[11px] text-mist-400 italic">
+                Enter companion details to calculate compatibility:
+              </p>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               <div>
@@ -199,7 +245,10 @@ export function CompatibilityPanel({
                 <input
                   type="text"
                   value={partnerName}
-                  onChange={(e) => onPartnerNameChange(e.target.value)}
+                  onChange={(e) => {
+                    setSelectedPartnerProfileId("custom");
+                    onPartnerNameChange(e.target.value);
+                  }}
                   placeholder="e.g. Partner / Spouse Name"
                   className="ios-input mt-1 w-full rounded-2xl px-3 py-2 text-xs"
                 />
@@ -209,7 +258,10 @@ export function CompatibilityPanel({
                 <input
                   type="date"
                   value={partnerDob}
-                  onChange={(e) => onPartnerDobChange(e.target.value)}
+                  onChange={(e) => {
+                    setSelectedPartnerProfileId("custom");
+                    onPartnerDobChange(e.target.value);
+                  }}
                   className="ios-input mt-1 w-full rounded-2xl px-3 py-2 font-mono text-xs"
                 />
               </div>
