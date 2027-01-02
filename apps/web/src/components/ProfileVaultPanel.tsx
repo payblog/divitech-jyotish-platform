@@ -41,7 +41,7 @@ export function ProfileVaultPanel({
     <div className="space-y-6">
       {/* Panoramic Page Banner for Profile Vault */}
       <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0E1014] shadow-2xl">
-        <div className="relative h-48 sm:h-56 md:h-64 w-full">
+        <div className="relative min-h-[170px] sm:h-56 md:h-64 w-full">
           <img
             src="/banners/banner-vault.webp"
             alt="Profile Vault & History"
@@ -49,7 +49,7 @@ export function ProfileVaultPanel({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#08090B]/95 via-[#08090B]/60 to-transparent sm:via-[#08090B]/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
+          <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 md:p-10">
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-medium tracking-[0.24em] uppercase text-gold-400">
                 Personal Archive
@@ -63,10 +63,10 @@ export function ProfileVaultPanel({
                 </>
               )}
             </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            <h1 className="mt-1.5 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
               Profile Vault &amp; History
             </h1>
-            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
+            <p className="mt-1 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed line-clamp-2 sm:line-clamp-none">
               Review past profiles, their relation to you, and reload their numerology or compatibility reports anytime.
             </p>
           </div>

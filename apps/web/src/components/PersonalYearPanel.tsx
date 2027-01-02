@@ -23,7 +23,7 @@ export function PersonalYearPanel({
   return (
     <div className="space-y-10">
       {/* 1. Header & Control Bar */}
-      <section className="rounded-[32px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] p-8 sm:p-10 shadow-2xl backdrop-blur-xl">
+      <section className="rounded-[32px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-semibold text-gold-300">

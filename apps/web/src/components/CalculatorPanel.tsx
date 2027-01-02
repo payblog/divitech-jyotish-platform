@@ -94,7 +94,7 @@ export function CalculatorPanel({
         <section className="space-y-6">
           <div className="grid gap-6 sm:grid-cols-3">
             {/* Mulank Card */}
-            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-6 py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
+            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-5 py-6 sm:px-6 sm:py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
               <OrbIcon variant="sun" />
               <p className="mt-4 text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
                 {messages.results.mulank}
@@ -111,7 +111,7 @@ export function CalculatorPanel({
             </article>
 
             {/* Bhagyank Card */}
-            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-6 py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
+            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-5 py-6 sm:px-6 sm:py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
               <OrbIcon variant="orbit" />
               <p className="mt-4 text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
                 {messages.results.bhagyank}
@@ -128,7 +128,7 @@ export function CalculatorPanel({
             </article>
 
             {/* Namank Card */}
-            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-6 py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
+            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-5 py-6 sm:px-6 sm:py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
               <OrbIcon variant="name" />
               <p className="mt-4 text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
                 {messages.results.namank}

@@ -740,8 +740,8 @@ export function ExecutiveReportView({
               <span className="text-gold-400 text-sm">✦</span>
               5-Year Personal Year Horizon ({report.input.referenceYear} – {report.input.referenceYear + 4})
             </h3>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-sand-200/90 print:text-slate-700">
+            <div className="overflow-x-auto scrollbar-thin">
+              <table className="w-full min-w-[580px] text-left text-xs text-sand-200/90 print:text-slate-700">
                 <thead className="border-b border-white/[0.08] text-[10px] uppercase tracking-[0.18em] text-gold-400/90 print:border-slate-200 print:text-slate-600">
                   <tr>
                     <th className="py-2.5 px-3 font-medium">Year</th>

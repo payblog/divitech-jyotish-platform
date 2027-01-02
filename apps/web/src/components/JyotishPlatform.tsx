@@ -421,7 +421,7 @@ export function JyotishPlatform() {
           <div className="space-y-6">
             {/* Panoramic Page Banner */}
             <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0E1014] shadow-2xl">
-              <div className="relative h-48 sm:h-56 md:h-64 w-full">
+              <div className="relative min-h-[170px] sm:h-56 md:h-64 w-full">
                 <img
                   src="/banners/banner-numerology.webp"
                   alt="Personal Numerology"
@@ -429,7 +429,7 @@ export function JyotishPlatform() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#08090B]/95 via-[#08090B]/60 to-transparent sm:via-[#08090B]/40" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
+                <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 md:p-10">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-medium tracking-[0.24em] uppercase text-gold-400">
                       {messages.brand.org.split(" ")[0]} Jyotish
@@ -439,10 +439,10 @@ export function JyotishPlatform() {
                       {messages.disclaimer.badge}
                     </span>
                   </div>
-                  <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                  <h1 className="mt-1.5 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                     {messages.hero.title}
                   </h1>
-                  <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
+                  <p className="mt-1 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {messages.hero.subtitle}
                   </p>
                 </div>
@@ -613,13 +613,13 @@ export function JyotishPlatform() {
               </div>
             ) : (
             <div className="space-y-6">
-              {/* Sleek Sub-Tabs Navigation for Personal Numerology */}
-              <div className="subtab-bar flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-1.5 backdrop-blur-xl shadow-lg">
-                <div className="flex flex-wrap items-center gap-1.5">
+              {/* Sleek Sub-Tabs Navigation for Personal Numerology (Horizontally scrollable on mobile) */}
+              <div className="subtab-bar flex items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-1.5 backdrop-blur-xl shadow-lg">
+                <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap scrollbar-none py-1 px-1 w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("report")}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
                       personalSubTab === "report"
                         ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
                         : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
@@ -633,7 +633,7 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("calculator")}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
                       personalSubTab === "calculator"
                         ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
                         : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
@@ -647,7 +647,7 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("cycle")}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
                       personalSubTab === "cycle"
                         ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
                         : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
@@ -661,7 +661,7 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("advisor")}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
                       personalSubTab === "advisor"
                         ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
                         : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"

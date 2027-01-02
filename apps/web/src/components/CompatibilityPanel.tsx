@@ -114,7 +114,7 @@ export function CompatibilityPanel({
     <div className="space-y-6">
       {/* Panoramic Page Banner for Relationship Compatibility */}
       <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0E1014] shadow-2xl">
-        <div className="relative h-48 sm:h-56 md:h-64 w-full">
+        <div className="relative min-h-[170px] sm:h-56 md:h-64 w-full">
           <img
             src="/banners/banner-compatibility.webp"
             alt="Relationship Compatibility"
@@ -122,7 +122,7 @@ export function CompatibilityPanel({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#08090B]/95 via-[#08090B]/60 to-transparent sm:via-[#08090B]/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
+          <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 md:p-10">
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-medium tracking-[0.24em] uppercase text-gold-400">
                 9×9 Vedic Matrix
@@ -132,10 +132,10 @@ export function CompatibilityPanel({
                 Ashtakoota &amp; Guna Milan
               </span>
             </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            <h1 className="mt-1.5 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
               {messages.compatibility.title}
             </h1>
-            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
+            <p className="mt-1 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed line-clamp-2 sm:line-clamp-none">
               Select who you want to calculate compatibility for (1st Person) and enter their partner or companion (2nd Person).
             </p>
           </div>
@@ -359,7 +359,7 @@ export function CompatibilityPanel({
         {result && isInputReady && !isSamePerson && isLoggedIn && !isQuotaExceeded && (
           <>
             {/* Core Score Grid */}
-            <div className="mt-6 grid gap-4 sm:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
               <div className="ios-card-light flex flex-col justify-between rounded-[24px] p-5 text-center">
                 <p className="text-xs font-semibold text-ink-700">
                   {messages.compatibility.overallScore}
