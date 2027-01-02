@@ -4,6 +4,10 @@ interface ImageSlotPlaceholderProps {
   id: string;
   title: string;
   subtitle?: string;
+  dimensions?: string;
+  aspectRatioLabel?: string;
+  artDirection?: string;
+  geminiPrompt?: string;
   existingImageUrl?: string;
   className?: string;
 }
