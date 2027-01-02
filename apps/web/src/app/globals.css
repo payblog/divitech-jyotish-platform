@@ -113,7 +113,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.22);
 }
-}
 
 /* =========================================================================
    Print Stylesheet for 2-Page Executive A4 PDF Export
