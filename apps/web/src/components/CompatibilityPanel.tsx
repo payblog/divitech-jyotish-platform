@@ -24,6 +24,8 @@ interface CompatibilityPanelProps {
   userTier?: "free" | "premium" | "admin";
   freeLimit?: number;
   premiumLimit?: number;
+  isLoggedIn?: boolean;
+  onSignIn?: () => void;
   onUpgradePrompt?: () => void;
 }
 
@@ -46,10 +48,13 @@ export function CompatibilityPanel({
   userTier = "free",
   freeLimit = 2,
   premiumLimit = 15,
+  isLoggedIn = false,
+  onSignIn,
 }: CompatibilityPanelProps) {
   const [selectedProfileId, setSelectedProfileId] = useState<string>("custom");
 
-  const isQuotaExceeded = userTier !== "admin" && remainingQuota <= 0;
+  // Only consider quota exceeded if user is logged in and has 0 remaining quota
+  const isQuotaExceeded = isLoggedIn && userTier !== "admin" && remainingQuota <= 0;
   const isInputReady = Boolean(primaryDob.trim() && partnerDob.trim());
 
   const deepAnalysis = useMemo(() => {
@@ -232,7 +237,26 @@ export function CompatibilityPanel({
           </p>
         )}
 
-        {result && isInputReady && !isQuotaExceeded && (
+        {/* Prompt when not logged in */}
+        {isInputReady && !isLoggedIn && (
+          <div className="mt-5 rounded-2xl border border-royal-500/40 bg-royal-500/10 p-6 text-center">
+            <h3 className="text-sm font-bold text-skysoft">Sign In to View Compatibility Analysis</h3>
+            <p className="mt-1 text-xs text-mist-200 max-w-md mx-auto">
+              Please sign in with your Google account to reveal Vedic & Chaldean compatibility scores, detailed partner analysis, and wedding date recommendations.
+            </p>
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={onSignIn}
+                className="inline-flex items-center gap-2 rounded-full bg-royal-500 px-6 py-2.5 text-xs font-semibold text-white shadow-lg shadow-royal-500/25 hover:bg-royal-600 transition"
+              >
+                Sign In with Google
+              </button>
+            </div>
+          </div>
+        )}
+
+        {result && isInputReady && isLoggedIn && !isQuotaExceeded && (
           <>
             {/* Core Score Grid */}
             <div className="mt-6 grid gap-4 sm:grid-cols-4">

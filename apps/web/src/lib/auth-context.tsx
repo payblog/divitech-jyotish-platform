@@ -157,7 +157,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       ? systemConfig.premiumTierLimit
       : systemConfig.freeTierLimit;
 
-  const remainingQuota = user ? Math.max(0, effectiveLimit - user.usageCount) : 0;
+  const remainingQuota = user
+    ? Math.max(0, effectiveLimit - user.usageCount)
+    : systemConfig.freeTierLimit;
 
   async function signInWithGoogle() {
     if (!isFirebaseConfigured || !authInstance) {

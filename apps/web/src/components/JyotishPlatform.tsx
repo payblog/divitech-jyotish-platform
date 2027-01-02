@@ -761,6 +761,8 @@ export function JyotishPlatform() {
               userTier={user?.tier ?? "free"}
               freeLimit={systemConfig.freeTierLimit}
               premiumLimit={systemConfig.premiumTierLimit}
+              isLoggedIn={Boolean(user)}
+              onSignIn={signInWithGoogle}
             />
           )}
 
