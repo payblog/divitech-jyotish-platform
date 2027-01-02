@@ -107,20 +107,38 @@ export async function fetchUserVault(uid: string): Promise<VaultProfile[]> {
   }
 
   try {
+    // 1. First check users collection doc which is always accessible
+    const userDocRef = doc(firestoreInstance, "users", uid);
+    const userSnap = await getDoc(userDocRef);
+    if (userSnap.exists()) {
+      const userData = userSnap.data();
+      if (Array.isArray(userData.vaultProfiles) && userData.vaultProfiles.length > 0) {
+        const userSanitized = userData.vaultProfiles.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+        if (userSanitized.length > 0) {
+          if (typeof window !== "undefined") {
+            window.localStorage.setItem(`${VAULT_STORAGE_KEY}_${uid}`, JSON.stringify({ profiles: userSanitized }));
+          }
+          return userSanitized;
+        }
+      }
+    }
+
+    // 2. Fallback to /vaults/{uid} collection
     const vaultRef = doc(firestoreInstance, "vaults", uid);
     const snap = await getDoc(vaultRef);
-    if (!snap.exists()) {
-      return localFallback;
+    if (snap.exists()) {
+      const data = snap.data();
+      const profiles = Array.isArray(data.profiles) ? data.profiles : [];
+      const sanitized = profiles.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+      if (sanitized.length > 0) {
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem(`${VAULT_STORAGE_KEY}_${uid}`, JSON.stringify({ profiles: sanitized }));
+        }
+        return sanitized;
+      }
     }
-    const data = snap.data();
-    const profiles = Array.isArray(data.profiles) ? data.profiles : [];
-    const sanitized = profiles.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
-    
-    // Keep local cache warm
-    if (typeof window !== "undefined" && sanitized.length > 0) {
-      window.localStorage.setItem(`${VAULT_STORAGE_KEY}_${uid}`, JSON.stringify({ profiles: sanitized }));
-    }
-    return sanitized.length > 0 ? sanitized : localFallback;
+
+    return localFallback;
   } catch (err) {
     console.error("Error fetching Firestore vault:", err);
     return localFallback;
@@ -142,16 +160,33 @@ export async function saveUserVault(uid: string, profiles: VaultProfile[]): Prom
   try {
     // Firestore throws error if objects contain undefined fields. Sanitize through JSON roundtrip.
     const cleanProfiles = JSON.parse(JSON.stringify(profiles));
-    const vaultRef = doc(firestoreInstance, "vaults", uid);
+
+    // 1. Save directly into the user doc under 'vaultProfiles' so it immediately shows up in /users/{uid}
+    const userDocRef = doc(firestoreInstance, "users", uid);
     await setDoc(
-      vaultRef,
+      userDocRef,
       {
-        uid,
-        profiles: cleanProfiles,
+        vaultProfiles: cleanProfiles,
         updatedAt: new Date().toISOString(),
       },
       { merge: true }
     );
+
+    // 2. Also save to /vaults/{uid} collection if allowed by rules
+    try {
+      const vaultRef = doc(firestoreInstance, "vaults", uid);
+      await setDoc(
+        vaultRef,
+        {
+          uid,
+          profiles: cleanProfiles,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+    } catch (vaultErr) {
+      console.warn("Saving to /vaults/{uid} failed (likely Firestore rules pending publish):", vaultErr);
+    }
   } catch (err) {
     console.error("Error saving Firestore vault:", err);
   }
