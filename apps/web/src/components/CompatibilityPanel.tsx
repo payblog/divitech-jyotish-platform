@@ -22,6 +22,8 @@ interface CompatibilityPanelProps {
   error: string | null;
   remainingQuota?: number;
   userTier?: "free" | "premium" | "admin";
+  freeLimit?: number;
+  premiumLimit?: number;
   onUpgradePrompt?: () => void;
 }
 
@@ -42,6 +44,8 @@ export function CompatibilityPanel({
   error,
   remainingQuota = 2,
   userTier = "free",
+  freeLimit = 2,
+  premiumLimit = 15,
 }: CompatibilityPanelProps) {
   const [selectedProfileId, setSelectedProfileId] = useState<string>("custom");
 
@@ -97,7 +101,7 @@ export function CompatibilityPanel({
           <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-center">
             <h3 className="text-sm font-bold text-amber-300">Free Inquiries Limit Reached</h3>
             <p className="mt-1 text-xs text-mist-200 max-w-md mx-auto">
-              You have used your 2 free compatibility inquiries. To unlock 15 detailed reports or unlimited calculations, please upgrade to Premium.
+              You have used your {freeLimit} free compatibility {freeLimit === 1 ? "inquiry" : "inquiries"}. To unlock {premiumLimit} detailed reports or unlimited calculations, please upgrade to Premium.
             </p>
             <div className="mt-3">
               <a

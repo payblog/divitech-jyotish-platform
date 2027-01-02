@@ -53,7 +53,7 @@ const RELATION_OPTIONS = [
 ];
 
 export function JyotishPlatform() {
-  const { user, signInWithGoogle, remainingQuota } = useAuth();
+  const { user, signInWithGoogle, remainingQuota, systemConfig } = useAuth();
   const [locale, setLocale] = useState<SupportedLocale>("en");
   const [messages, setMessages] = useState<Messages>(BUNDLED_MESSAGES.en);
   const [rulePack, setRulePack] = useState<NumerologyRulePack>(DEFAULT_RULE_PACK);
@@ -759,6 +759,8 @@ export function JyotishPlatform() {
               error={compatibilityOutput.error}
               remainingQuota={remainingQuota}
               userTier={user?.tier ?? "free"}
+              freeLimit={systemConfig.freeTierLimit}
+              premiumLimit={systemConfig.premiumTierLimit}
             />
           )}
 

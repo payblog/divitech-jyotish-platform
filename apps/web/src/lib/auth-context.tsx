@@ -43,8 +43,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [systemConfig, setSystemConfig] = useState<SystemDynamicConfig>(DEFAULT_DYNAMIC_CONFIG);
 
   useEffect(() => {
-    // Load dynamic config
-    setSystemConfig(getStoredSystemConfig());
+    // 1. Initial cached / stored config
+    const cachedConfig = getStoredSystemConfig();
+    setSystemConfig(cachedConfig);
+
+    // 2. Fetch live system dynamic config from Firestore if configured
+    if (isFirebaseConfigured && firestoreInstance) {
+      const configRef = doc(firestoreInstance, "system", "dynamic_config");
+      getDoc(configRef)
+        .then((snap) => {
+          if (snap.exists()) {
+            const data = snap.data() as Partial<SystemDynamicConfig>;
+            const merged: SystemDynamicConfig = {
+              ...DEFAULT_DYNAMIC_CONFIG,
+              ...data,
+            };
+            setSystemConfig(merged);
+            saveStoredSystemConfig(merged);
+          }
+        })
+        .catch((err) => {
+          console.warn("Could not load dynamic system config from Firestore:", err);
+        });
+    }
 
     if (isFirebaseConfigured && authInstance) {
       const unsubscribe = onAuthStateChanged(authInstance, async (fbUser) => {
