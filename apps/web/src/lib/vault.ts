@@ -89,37 +89,53 @@ function sanitizeProfile(raw: unknown): VaultProfile | null {
 }
 
 export async function fetchUserVault(uid: string): Promise<VaultProfile[]> {
-  if (!isFirebaseConfigured || !firestoreInstance) {
-    if (typeof window === "undefined") return [];
+  // Try local user-scoped storage first for instant offline fallback
+  let localFallback: VaultProfile[] = [];
+  if (typeof window !== "undefined") {
     try {
       const raw = window.localStorage.getItem(`${VAULT_STORAGE_KEY}_${uid}`);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw) as unknown;
-      const list = Array.isArray(parsed) ? parsed : (parsed as { profiles?: unknown[] })?.profiles || [];
-      return list.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
-    } catch {
-      return [];
-    }
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        const list = Array.isArray(parsed) ? parsed : (parsed as { profiles?: unknown[] })?.profiles || [];
+        localFallback = list.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+      }
+    } catch {}
+  }
+
+  if (!isFirebaseConfigured || !firestoreInstance) {
+    return localFallback;
   }
 
   try {
     const vaultRef = doc(firestoreInstance, "vaults", uid);
     const snap = await getDoc(vaultRef);
-    if (!snap.exists()) return [];
+    if (!snap.exists()) {
+      return localFallback;
+    }
     const data = snap.data();
     const profiles = Array.isArray(data.profiles) ? data.profiles : [];
-    return profiles.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+    const sanitized = profiles.map(sanitizeProfile).filter((item): item is VaultProfile => item !== null);
+    
+    // Keep local cache warm
+    if (typeof window !== "undefined" && sanitized.length > 0) {
+      window.localStorage.setItem(`${VAULT_STORAGE_KEY}_${uid}`, JSON.stringify({ profiles: sanitized }));
+    }
+    return sanitized.length > 0 ? sanitized : localFallback;
   } catch (err) {
     console.error("Error fetching Firestore vault:", err);
-    return [];
+    return localFallback;
   }
 }
 
 export async function saveUserVault(uid: string, profiles: VaultProfile[]): Promise<void> {
-  if (!isFirebaseConfigured || !firestoreInstance) {
-    if (typeof window !== "undefined") {
+  // Always mirror to user-scoped local storage so page refresh is instantaneous and resilient
+  if (typeof window !== "undefined") {
+    try {
       window.localStorage.setItem(`${VAULT_STORAGE_KEY}_${uid}`, JSON.stringify({ profiles }));
-    }
+    } catch {}
+  }
+
+  if (!isFirebaseConfigured || !firestoreInstance) {
     return;
   }
 

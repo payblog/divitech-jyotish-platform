@@ -129,7 +129,7 @@ export function JyotishPlatform() {
 
   // If user signed in after clicking "Show My Results", resume pending submission
   useEffect(() => {
-    if (user?.uid && !submittedProfile) {
+    if (user?.uid) {
       try {
         const pendingStr = sessionStorage.getItem("jyotish_pending_submission");
         if (pendingStr) {
@@ -154,17 +154,30 @@ export function JyotishPlatform() {
             };
             setSubmittedProfile(activeSub);
 
-            const timestamp = new Date().toISOString();
-            const newProfile: VaultProfile = {
-              id: `profile-${Date.now()}`,
-              label: activeSub.relation || "Personal",
-              fullName: activeSub.fullName,
-              dob: activeSub.dob,
-              createdAt: timestamp,
-              updatedAt: timestamp,
-              isPrivate: true,
-            };
-            handleVaultChange([...vaultProfiles, newProfile]);
+            fetchUserVault(user.uid).then((existingVault) => {
+              const timestamp = new Date().toISOString();
+              const newProfile: VaultProfile = {
+                id: `profile-${Date.now()}`,
+                label: activeSub.relation || "Personal",
+                fullName: activeSub.fullName,
+                dob: activeSub.dob,
+                createdAt: timestamp,
+                updatedAt: timestamp,
+                isPrivate: true,
+              };
+              const updated = [
+                ...existingVault.filter(
+                  (p) =>
+                    !(
+                      p.dob === newProfile.dob &&
+                      p.fullName.trim().toLowerCase() === newProfile.fullName.trim().toLowerCase()
+                    )
+                ),
+                newProfile,
+              ];
+              handleVaultChange(updated);
+            });
+
             setActiveTab("numerology");
             setPersonalSubTab("report");
           }
