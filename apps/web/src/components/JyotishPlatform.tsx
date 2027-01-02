@@ -431,17 +431,18 @@ export function JyotishPlatform() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
                 <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center rounded-full bg-royal-500/20 border border-royal-500/40 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+                    <span className="text-[10px] font-medium tracking-[0.24em] uppercase text-gold-400">
                       {messages.brand.org.split(" ")[0]} Jyotish
                     </span>
-                    <span className="text-xs text-mist-400">
+                    <span className="text-white/20">/</span>
+                    <span className="text-xs text-sand-300/70 tracking-wide">
                       {messages.disclaimer.badge}
                     </span>
                   </div>
-                  <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.035em] text-white">
+                  <h1 className="mt-2 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
                     {messages.hero.title}
                   </h1>
-                  <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-mist-300">
+                  <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
                     {messages.hero.subtitle}
                   </p>
                 </div>

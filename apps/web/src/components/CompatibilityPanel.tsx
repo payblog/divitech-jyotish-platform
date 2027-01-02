@@ -124,17 +124,18 @@ export function CompatibilityPanel({
           <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-royal-500/20 border border-royal-500/40 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+              <span className="text-[10px] font-medium tracking-[0.24em] uppercase text-gold-400">
                 9×9 Vedic Matrix
               </span>
-              <span className="text-xs text-mist-400">
-                v{rulePack.version}
+              <span className="text-white/20">/</span>
+              <span className="text-xs text-sand-300/70 tracking-wide">
+                Ashtakoota &amp; Guna Milan
               </span>
             </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.035em] text-white">
+            <h1 className="mt-2 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
               {messages.compatibility.title}
             </h1>
-            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-mist-300">
+            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
               Select who you want to calculate compatibility for (1st Person) and enter their partner or companion (2nd Person).
             </p>
           </div>
@@ -144,10 +145,10 @@ export function CompatibilityPanel({
       <section className="ios-card rounded-[26px] p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
+            <h2 className="font-serif text-2xl font-normal text-sand-100">
               Dual Profile Selection
             </h2>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-mist-400">
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-sand-300/80">
               Select who you want to calculate compatibility for (1st Person) and enter their partner or companion (2nd Person).
             </p>
           </div>
@@ -163,7 +164,7 @@ export function CompatibilityPanel({
             <div className="mt-3">
               <a
                 href="mailto:support@cashngifts.in?subject=Upgrade%20to%20Premium%20-%20Divitech%20Jyotish"
-                className="inline-flex items-center gap-2 rounded-full bg-royal-500 px-5 py-2 text-xs font-semibold text-white shadow-md hover:bg-royal-600 transition"
+                className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2 text-xs font-semibold text-black shadow-md hover:bg-gold-300 transition tracking-wide"
               >
                 Purchase Premium · Contact support@cashngifts.in
               </a>
@@ -176,7 +177,7 @@ export function CompatibilityPanel({
           {/* 1st Profile (Primary / You / Family member from DB) */}
           <div className="rounded-2xl border border-white/[0.06] bg-[#0E1014]/60 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-skysoft">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-0.5 text-[11px] font-medium text-gold-300">
                 1st Person (Main Profile)
               </span>
               {profiles.length > 0 && (
@@ -242,7 +243,7 @@ export function CompatibilityPanel({
           {/* 2nd Profile (Companion / Partner) */}
           <div className="rounded-2xl border border-white/[0.06] bg-[#0E1014]/60 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-mist-50/10 px-2.5 py-0.5 text-[11px] font-bold text-mist-200">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 text-[11px] font-medium text-sand-200">
                 2nd Person (Companion / Partner)
               </span>
               {profiles.length > 0 && (

@@ -51,19 +51,22 @@ export function ProfileVaultPanel({
           <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-royal-500/20 border border-royal-500/40 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+              <span className="text-[10px] font-medium tracking-[0.24em] uppercase text-gold-400">
                 Personal Archive
               </span>
               {profiles.length > 0 && (
-                <span className="text-xs text-mist-400">
-                  {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
-                </span>
+                <>
+                  <span className="text-white/20">/</span>
+                  <span className="text-xs text-sand-300/70 tracking-wide">
+                    {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
+                  </span>
+                </>
               )}
             </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.035em] text-white">
+            <h1 className="mt-2 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
               Profile Vault &amp; History
             </h1>
-            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-mist-300">
+            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
               Review past profiles, their relation to you, and reload their numerology or compatibility reports anytime.
             </p>
           </div>
@@ -74,21 +77,21 @@ export function ProfileVaultPanel({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
+              <h2 className="font-serif text-2xl font-normal text-sand-100">
                 Recorded Records &amp; Profiles
               </h2>
-              <span className="rounded-full bg-royal-500/18 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+              <span className="rounded-full border border-gold-400/20 bg-gold-400/10 px-3 py-0.5 text-[10px] font-medium tracking-wider uppercase text-gold-300">
                 Saved Profiles &amp; Compatibility
               </span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-mist-400">
+            <p className="mt-1.5 text-xs leading-relaxed text-sand-300/80">
               Every profile and match you explore is automatically saved here in your history. Review past profiles, their relation to you, and load their numerology or compatibility reports anytime.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {profiles.length > 0 && (
-              <span className="rounded-full bg-royal-500/10 border border-royal-500/30 px-3 py-1 text-xs font-semibold text-skysoft">
+              <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-sand-300">
                 {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
               </span>
             )}
@@ -123,18 +126,18 @@ export function ProfileVaultPanel({
                 </div>
                 <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold text-mist-200">Relation to You:</span>
-                  <span className="inline-flex items-center rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-skysoft">
+                  <span className="text-[11px] font-medium text-sand-400">Relation to You:</span>
+                  <span className="inline-flex items-center rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-sand-200">
                     {profile.label}
                   </span>
                   {profile.partnerName && (
-                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                    <span className="rounded-full bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
                       Match: {profile.compatibilityScore ?? "--"}%
                     </span>
                   )}
                   {profile.aiDossier && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-royal-500/15 border border-royal-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-royal-300">
-                      AI Advisor Saved
+                    <span className="inline-flex items-center gap-1 rounded-full border border-gold-400/30 bg-gold-400/10 px-2.5 py-0.5 text-[10px] font-medium text-gold-300">
+                      ✦ AI Advisor Saved
                     </span>
                   )}
                 </div>
@@ -162,7 +165,7 @@ export function ProfileVaultPanel({
                 <button
                   type="button"
                   onClick={() => onLoadAsPrimary(profile)}
-                  className="rounded-full bg-mist-50 px-3.5 py-1.5 text-xs font-semibold text-obsidian transition hover:bg-mist-200"
+                  className="rounded-full bg-sand-100 px-4 py-1.5 text-xs font-semibold text-black transition hover:bg-white tracking-wide"
                 >
                   Load Profile
                 </button>
@@ -170,7 +173,7 @@ export function ProfileVaultPanel({
                   <button
                     type="button"
                     onClick={() => onLoadAIAdvisor(profile)}
-                    className="rounded-full border border-purple-500/50 bg-purple-500/10 px-3.5 py-1.5 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/20"
+                    className="rounded-full border border-gold-400/40 bg-gold-400/10 px-3.5 py-1.5 text-xs font-medium text-gold-300 transition hover:bg-gold-400/20 tracking-wide"
                   >
                     View AI Advisor
                   </button>
