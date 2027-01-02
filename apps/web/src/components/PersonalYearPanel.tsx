@@ -66,10 +66,11 @@ export function PersonalYearPanel({
       {/* 2. Visual Image Slot Placeholder: 9-Year Dharmic Epicycle */}
       <ImageSlotPlaceholder
         id="personal-year-cycle"
-        title="The 9-Year Dharmic Epicycle &amp; Evolutionary Waves"
+        title="The 9-Year Dharmic Epicycle & Evolutionary Waves"
         subtitle="Cyclic Planetary Waves from Initiation (Year 1) to Sovereign Completion (Year 9)"
         dimensions="1200 × 380 px"
         aspectRatioLabel="21:9 Widescreen Panorama"
+        existingImageUrl="/banners/banner-9year-cycle.webp"
         artDirection="Cinematic wide-angle visualization of an elegant celestial orbital wave showing nine glowing golden planetary nodes spaced across an obsidian starfield. Warm amber nebula dust, minimalist sacred geometry circles, authentic astronomical aesthetic, zero text clutter."
         geminiPrompt="Cinematic wide-angle visualization of an elegant celestial orbital path showing nine glowing golden planetary nodes spaced across an obsidian starfield, warm amber nebula dust, minimalist sacred geometry circles, photorealistic 3D depth of field, 8k resolution, Hasselblad aesthetic, 21:9 aspect ratio."
       />

@@ -230,6 +230,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
         subtitle="Cosmic Synthesis of Vedic Archetypes & Karmic Timelines"
         dimensions="1200 × 420 px"
         aspectRatioLabel="21:9 Widescreen Panorama"
+        existingImageUrl="/banners/banner-ai-advisor.webp"
         artDirection="Cinematic, atmospheric editorial visual of a contemporary South Asian strategist at an obsidian desk in a dark studio office at dusk. Warm ambient rim lighting, floating subtle gold holographic celestial rings and Vedic geometric epicycles, modern architectural glass windows, high aesthetic restraint."
         geminiPrompt="Cinematic wide-angle editorial photograph of an analytical South Asian leader seated in a modern dark luxury office at dusk, warm atmospheric amber lighting, contemplating glowing minimalist geometric celestial circles and Vedic planetary alignments projected subtly in the air, Hasselblad 80mm depth of field, warm amber and deep obsidian accents, architectural elegance, authentic, photorealistic, 8k resolution, 21:9 aspect ratio."
       />

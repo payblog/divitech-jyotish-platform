@@ -176,10 +176,11 @@ export function CalculatorPanel({
       {/* 2. Visual Image Slot Placeholder: The Sacred Triad */}
       <ImageSlotPlaceholder
         id="calculator-triad"
-        title="The Sacred Triad: Driver, Conductor &amp; Cosmic Namank"
-        subtitle="Classical Vedic Planetary Alignments &amp; Chaldean Acoustic Resonance"
+        title="The Sacred Triad: Driver, Conductor & Cosmic Namank"
+        subtitle="Classical Vedic Planetary Alignments & Chaldean Acoustic Resonance"
         dimensions="1200 × 380 px"
         aspectRatioLabel="21:9 Panorama"
+        existingImageUrl="/banners/banner-calculator-triad.webp"
         artDirection="Minimalist modern 3D architectural render of three interlocking polished black obsidian and brushed champagne gold celestial rings hovering in ambient space, subtle warm lighting, sacred geometry, clean, authentic, zero cluttered text."
         geminiPrompt="Minimalist modern 3D architectural render of three interlocking polished black obsidian and brushed champagne gold celestial rings orbiting in dark space, soft warm volumetric rim lighting, sacred Vedic geometry, cinematic depth of field, 8k resolution, photorealistic, 21:9 aspect ratio."
       />

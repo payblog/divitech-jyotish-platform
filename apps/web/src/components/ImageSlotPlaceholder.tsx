@@ -42,24 +42,77 @@ export function ImageSlotPlaceholder({
   if (existingImageUrl) {
     return (
       <div
-        className={`group relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-obsidian shadow-2xl transition hover:border-gold-500/30 ${className}`}
+        id={`slot-${id}`}
+        className={`group relative overflow-hidden rounded-[28px] border border-white/10 bg-obsidian shadow-2xl transition-all duration-500 hover:border-gold-400/40 ${className}`}
       >
-        <img
-          src={existingImageUrl}
-          alt={title}
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent p-6 flex flex-col justify-end">
-          <span className="text-[10px] font-mono tracking-widest uppercase text-gold-400 font-semibold">
-            {aspectRatioLabel} · {dimensions}
-          </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-medium text-white mt-1">
-            {title}
-          </h3>
-          {subtitle && (
-            <p className="text-xs text-mist-300 mt-1 max-w-xl">{subtitle}</p>
-          )}
+        <div className="relative aspect-[21/9] sm:aspect-[2.8/1] max-h-[380px] w-full overflow-hidden">
+          <img
+            src={existingImageUrl}
+            alt={title}
+            className="h-full w-full object-cover object-center transition duration-1000 group-hover:scale-[1.03]"
+          />
+          {/* Elegant Dark Vignette Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#08090B]/60 via-transparent to-transparent" />
+
+          {/* Top Pill: Live Asset Badge */}
+          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-black/60 px-3 py-1 font-mono text-[10px] sm:text-xs font-semibold text-gold-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse" />
+              Verified Visual Asset · {dimensions}
+            </span>
+          </div>
+
+          {/* Bottom Editorial Caption */}
+          <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-8 sm:right-8 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="max-w-xl">
+              <h3 className="font-serif text-xl sm:text-3xl font-medium text-white drop-shadow-md tracking-tight">
+                {title}
+              </h3>
+              {subtitle && (
+                <p className="text-xs sm:text-sm text-gold-200/90 mt-1 drop-shadow font-normal">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowPromptDetails(!showPromptDetails)}
+              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[11px] font-medium text-mist-300 hover:bg-black/80 hover:text-white backdrop-blur-md transition"
+            >
+              <span>{showPromptDetails ? "Hide Details" : "Visual Info"}</span>
+              <svg
+                className={`h-3 w-3 transition-transform ${showPromptDetails ? "rotate-180" : ""}`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
         </div>
+
+        {/* Optional Collapsible Prompt Details */}
+        {showPromptDetails && (
+          <div className="border-t border-white/[0.08] bg-black/80 p-5 sm:p-6 backdrop-blur-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs font-mono text-gold-400 font-semibold">
+              <span>Aesthetic Specification &amp; Prompt</span>
+              <button
+                type="button"
+                onClick={handleCopyPrompt}
+                className="hover:text-white underline underline-offset-2 transition"
+              >
+                {copied ? "Copied! ✓" : "Copy Prompt"}
+              </button>
+            </div>
+            <p className="text-xs text-mist-300 leading-relaxed font-mono select-all">
+              {geminiPrompt}
+            </p>
+          </div>
+        )}
       </div>
     );
   }
@@ -125,7 +178,6 @@ export function ImageSlotPlaceholder({
 
       {/* Main Content Area */}
       <div className="relative z-10 py-6 text-center sm:py-8">
-        {/* Sacred Geometry Decorative Crest */}
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-gold-500/20 bg-gradient-to-br from-gold-500/10 to-transparent shadow-inner">
           <svg
             className="h-7 w-7 text-gold-400/80"
