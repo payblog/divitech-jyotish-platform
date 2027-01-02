@@ -518,7 +518,7 @@ export function JyotishPlatform() {
                   Sign in to View Your Numerology Dossier
                 </h2>
                 <p className="mt-2.5 max-w-lg mx-auto text-sm leading-relaxed text-mist-400">
-                  Enter your details above and click <strong className="text-mist-100">&quot;Show My Results →&quot;</strong> to calculate your Vedic (Mulank &amp; Bhagyank) and Chaldean numerology reports, 9-year personal cycle, and Gemini AI insights.
+                  Enter your details above and click <strong className="text-mist-100">&quot;Show My Results →&quot;</strong> to calculate your Vedic (Mulank &amp; Bhagyank) and Chaldean numerology reports, 9-year personal cycle, and AI Advisor insights.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <button
@@ -630,7 +630,7 @@ export function JyotishPlatform() {
                         : "subtab-btn text-mist-400 hover:text-mist-100 hover:bg-ink-900"
                     }`}
                   >
-                    ✨ AI Advisor (Gemini)
+                    ✨ AI Advisor
                   </button>
                 </div>
 
@@ -670,13 +670,41 @@ export function JyotishPlatform() {
                 />
               )}
 
-              {personalSubTab === "advisor" && (
-                <GeminiAdvisorPanel
-                  messages={messages}
-                  locale={locale}
-                  summary={advisorSummary}
-                />
-              )}
+              {personalSubTab === "advisor" && (() => {
+                const activeVaultProfile = vaultProfiles.find(
+                  (p) =>
+                    p.dob === submittedProfile?.dob &&
+                    p.fullName.trim().toLowerCase() === submittedProfile?.fullName.trim().toLowerCase()
+                );
+
+                return (
+                  <GeminiAdvisorPanel
+                    messages={messages}
+                    locale={locale}
+                    summary={advisorSummary}
+                    profileName={submittedProfile?.fullName}
+                    profileDob={submittedProfile?.dob}
+                    initialDossier={activeVaultProfile?.aiDossier}
+                    onSaveDossier={(dossier) => {
+                      if (!submittedProfile) return;
+                      const updated = vaultProfiles.map((p) => {
+                        if (
+                          p.dob === submittedProfile.dob &&
+                          p.fullName.trim().toLowerCase() === submittedProfile.fullName.trim().toLowerCase()
+                        ) {
+                          return {
+                            ...p,
+                            aiDossier: dossier,
+                            updatedAt: new Date().toISOString(),
+                          };
+                        }
+                        return p;
+                      });
+                      handleVaultChange(updated);
+                    }}
+                  />
+                );
+              })()}
             </div>
             )
           )}
@@ -737,6 +765,24 @@ export function JyotishPlatform() {
                   setPartnerDob(profile.dob);
                 }
                 setActiveTab("compatibility");
+              }}
+              onLoadAIAdvisor={(profile) => {
+                if (RELATION_OPTIONS.includes(profile.label)) {
+                  setProfileRelation(profile.label);
+                  setCustomRelation("");
+                } else {
+                  setProfileRelation("Others");
+                  setCustomRelation(profile.label);
+                }
+                setFullName(profile.fullName);
+                setDob(profile.dob);
+                setSubmittedProfile({
+                  fullName: profile.fullName,
+                  dob: profile.dob,
+                  relation: profile.label,
+                });
+                setActiveTab("numerology");
+                setPersonalSubTab("advisor");
               }}
             />
           )}

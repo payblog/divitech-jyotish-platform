@@ -208,7 +208,7 @@ export function ExecutiveReportView({
               Personalized Multi-Member Numerology Profile
             </h1>
             <p className="text-sm text-mist-400 max-w-2xl">
-              Seamlessly switch between family members, colleagues, or partners without re-entering details. Generates an executive 2-page A4 PDF report with Gemini deep analysis.
+              Seamlessly switch between family members, colleagues, or partners without re-entering details. Generates an executive 2-page A4 PDF report with AI deep analysis.
             </p>
           </div>
 
@@ -505,7 +505,7 @@ export function ExecutiveReportView({
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold tracking-tight text-mist-50 print:text-slate-900 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-sky-400 animate-ping" />
-                Google Gemini Strategic Executive Briefing
+                AI Strategic Executive Briefing
               </h3>
               <span className="text-[10px] font-mono text-skysoft uppercase">
                 {isLoadingGemini ? "Synthesizing AI Brief..." : "AI Intelligence Verified"}

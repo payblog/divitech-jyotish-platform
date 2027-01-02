@@ -9,6 +9,25 @@ import {
   type Firestore,
 } from "firebase/firestore";
 
+export interface DetailedLifeDossier {
+  careerAndFinance: string;
+  loveAndMarriage: string;
+  dosAndDonts: {
+    toDo: string[];
+    whatNotToDo: string[];
+  };
+  auspiciousTiming: {
+    bestDays: string[];
+    bestDates: string[];
+    favorableYears: string[];
+  };
+  positivesAndNegatives: {
+    coreStrengths: string[];
+    potentialVulnerabilities: string[];
+  };
+  generatedAt?: string;
+}
+
 export interface VaultProfile {
   id: string;
   label: string;
@@ -21,6 +40,7 @@ export interface VaultProfile {
   createdAt: string;
   updatedAt: string;
   isPrivate: true;
+  aiDossier?: DetailedLifeDossier;
 }
 
 export interface VaultExportPayload {
@@ -46,6 +66,11 @@ function sanitizeProfile(raw: unknown): VaultProfile | null {
 
   if (!id || !label || !dob) return null;
 
+  const aiDossier =
+    typeof obj.aiDossier === "object" && obj.aiDossier !== null
+      ? (obj.aiDossier as DetailedLifeDossier)
+      : undefined;
+
   const now = new Date().toISOString();
   return {
     id,
@@ -59,6 +84,7 @@ function sanitizeProfile(raw: unknown): VaultProfile | null {
     createdAt: typeof obj.createdAt === "string" ? obj.createdAt : now,
     updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : now,
     isPrivate: true,
+    aiDossier,
   };
 }
 

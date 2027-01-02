@@ -9,6 +9,7 @@ interface ProfileVaultPanelProps {
   onProfilesChange: (next: VaultProfile[]) => void;
   onLoadAsPrimary: (profile: VaultProfile) => void;
   onLoadAsPartner: (profile: VaultProfile) => void;
+  onLoadAIAdvisor?: (profile: VaultProfile) => void;
 }
 
 function getInitials(label: string, fullName: string): string {
@@ -24,6 +25,7 @@ export function ProfileVaultPanel({
   onProfilesChange,
   onLoadAsPrimary,
   onLoadAsPartner,
+  onLoadAIAdvisor,
 }: ProfileVaultPanelProps) {
   function handleDelete(id: string) {
     const target = profiles.find((item) => item.id === id);
@@ -98,6 +100,11 @@ export function ProfileVaultPanel({
                       Match: {profile.compatibilityScore ?? "--"}%
                     </span>
                   )}
+                  {profile.aiDossier && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/20 border border-purple-500/30 px-2 py-0.5 text-[10px] font-bold text-purple-300">
+                      ✨ AI Advisor Saved
+                    </span>
+                  )}
                 </div>
                   <p className="truncate text-xs text-mist-400 mt-0.5">
                     <span className="font-medium text-mist-200">{profile.fullName || "—"}</span>
@@ -127,6 +134,15 @@ export function ProfileVaultPanel({
                 >
                   Load Profile
                 </button>
+                {profile.aiDossier && onLoadAIAdvisor && (
+                  <button
+                    type="button"
+                    onClick={() => onLoadAIAdvisor(profile)}
+                    className="rounded-full border border-purple-500/50 bg-purple-500/10 px-3.5 py-1.5 text-xs font-semibold text-purple-300 transition hover:bg-purple-500/20"
+                  >
+                    View AI Advisor
+                  </button>
+                )}
                 {profile.partnerName && (
                   <button
                     type="button"

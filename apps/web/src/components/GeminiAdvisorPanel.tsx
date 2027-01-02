@@ -1,42 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Messages, SupportedLocale } from "@divitech/data";
 import { useAuth } from "@/lib/auth-context";
 import { type AdvisorSummaryPayload } from "@/lib/advisor";
+import { type DetailedLifeDossier } from "@/lib/vault";
+
+export type { DetailedLifeDossier };
 
 interface GeminiAdvisorPanelProps {
   messages: Messages;
   locale: SupportedLocale;
   summary: AdvisorSummaryPayload;
-}
-
-export interface DetailedLifeDossier {
-  careerAndFinance: string;
-  loveAndMarriage: string;
-  dosAndDonts: {
-    toDo: string[];
-    whatNotToDo: string[];
-  };
-  auspiciousTiming: {
-    bestDays: string[];
-    bestDates: string[];
-    favorableYears: string[];
-  };
-  positivesAndNegatives: {
-    coreStrengths: string[];
-    potentialVulnerabilities: string[];
-  };
+  profileName?: string;
+  profileDob?: string;
+  initialDossier?: DetailedLifeDossier;
+  onSaveDossier?: (dossier: DetailedLifeDossier) => void;
 }
 
 export function GeminiAdvisorPanel({
   locale,
   summary,
+  profileName,
+  profileDob,
+  initialDossier,
+  onSaveDossier,
 }: GeminiAdvisorPanelProps) {
   const { user, isSuperAdmin, remainingQuota, incrementUsage, signInWithGoogle } = useAuth();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [dossier, setDossier] = useState<DetailedLifeDossier | null>(null);
+  const [dossier, setDossier] = useState<DetailedLifeDossier | null>(initialDossier ?? null);
+
+  // Sync with cached vault dossier whenever active profile changes
+  useEffect(() => {
+    if (initialDossier) {
+      setDossier(initialDossier);
+    } else {
+      setDossier(null);
+    }
+  }, [initialDossier, profileDob, profileName]);
 
   async function handleGenerateAnalysis() {
     setError(null);
@@ -108,14 +110,19 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
           const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (rawText) {
             const parsed = JSON.parse(rawText) as DetailedLifeDossier;
-            setDossier(parsed);
+            const finalized = {
+              ...parsed,
+              generatedAt: new Date().toISOString(),
+            };
+            setDossier(finalized);
+            onSaveDossier?.(finalized);
             return;
           }
         }
       }
 
       // High-fidelity deterministic synthesis fallback when API key is not yet set
-      setDossier({
+      const fallbackDossier: DetailedLifeDossier = {
         careerAndFinance: `Your Mulank (${summary.mulank ?? "Driver"}) and Bhagyank (${summary.bhagyank ?? "Conductor"}) indicate strong leadership combined with diplomatic execution. Current cycle favors expansion in tech, advisory, and creative ventures. High financial liquidity expected during mid-year transitions.`,
         loveAndMarriage: `Emotional harmony thrives when communication is transparent. Relationships formed or deepened during your personal year carry karmic stability. Avoid impulsive domestic decisions during Mercury retrogrades.`,
         dosAndDonts: {
@@ -146,7 +153,10 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             "Vulnerability to energetic fatigue if boundaries are not maintained",
           ],
         },
-      });
+        generatedAt: new Date().toISOString(),
+      };
+      setDossier(fallbackDossier);
+      onSaveDossier?.(fallbackDossier);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to synthesize analysis.");
     } finally {
@@ -160,15 +170,23 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
       <section className="ios-card relative overflow-hidden rounded-[28px] p-6 sm:p-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-royal-500/40 bg-royal-500/10 px-3 py-1 text-xs font-semibold text-skysoft">
-              <span className="h-2 w-2 rounded-full bg-royal-400 animate-pulse" />
-              Gemini 2.5 Flash Lite · Vedic &amp; Numerological Intelligence
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-royal-500/40 bg-royal-500/10 px-3 py-1 text-xs font-semibold text-skysoft">
+                <span className="h-2 w-2 rounded-full bg-royal-400 animate-pulse" />
+                Vedic &amp; Numerological Intelligence · AI Advisor
+              </div>
+              {dossier && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Saved in Profile Vault
+                </span>
+              )}
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-mist-50 mt-3">
               Comprehensive AI Life Blueprint
             </h1>
             <p className="text-sm text-mist-400 mt-2 leading-relaxed">
-              Generate an exhaustive predictive dossier covering Career, Finance, Love &amp; Marriage, Actionable Do&apos;s &amp; Don&apos;ts, Auspicious Days, Dates, Years, and Core Strengths vs. Vulnerabilities.
+              Exhaustive predictive dossier covering Career, Finance, Love &amp; Marriage, Actionable Do&apos;s &amp; Don&apos;ts, Auspicious Days, Dates, Years, and Core Strengths vs. Vulnerabilities.
             </p>
           </div>
 
@@ -179,7 +197,11 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
               disabled={loading}
               className="w-full sm:w-auto rounded-full bg-royal-500 px-8 py-3.5 text-sm font-bold text-mist-50 shadow-xl shadow-royal-500/30 hover:bg-royal-600 active:scale-[0.99] transition disabled:opacity-50"
             >
-              {loading ? "Analyzing Charts..." : "Generate Deep AI Reading →"}
+              {loading
+                ? "Analyzing Charts..."
+                : dossier
+                ? "Regenerate AI Reading"
+                : "Generate Deep AI Reading →"}
             </button>
             <div className="mt-2 text-center text-xs font-mono text-mist-400">
               {isSuperAdmin
