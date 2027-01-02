@@ -3,7 +3,6 @@
 import type { Messages } from "@divitech/data";
 import type { PersonalYearEntry } from "@divitech/numerology";
 import { TraceTable } from "./TraceTable";
-import { ImageSlotPlaceholder } from "./ImageSlotPlaceholder";
 
 interface PersonalYearPanelProps {
   messages: Messages;
@@ -21,61 +20,58 @@ export function PersonalYearPanel({
   const firstEntry = cycle[0];
 
   return (
-    <div className="space-y-10">
-      {/* 1. Header & Control Bar */}
-      <section className="rounded-[32px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-semibold text-gold-300">
-              <span className="h-2 w-2 rounded-full bg-gold-400 animate-pulse" />
-              Vedic Epicycles &amp; Dharmic Waves
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-              {messages.cycle.title}
-            </h2>
-            <p className="text-sm sm:text-base text-mist-300 max-w-xl leading-relaxed">
-              {messages.cycle.subtitle}
-            </p>
-          </div>
+    <div className="space-y-8">
+      {/* Editorial Hero Banner */}
+      <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0A0D12] shadow-2xl">
+        <div className="relative min-h-[200px] sm:min-h-[240px] md:min-h-[280px] w-full flex flex-col justify-end p-6 sm:p-8 md:p-10">
+          <img
+            src="/banners/banner-9year-cycle.webp"
+            alt="The 9-Year Dharmic Epicycle & Evolutionary Waves"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/75 to-[#090B0E]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090B0E]/90 via-[#090B0E]/40 to-transparent" />
 
-          <div className="w-full sm:w-48 space-y-1.5">
-            <label
-              htmlFor="cycle-start-year"
-              className="block text-xs font-mono uppercase tracking-wider text-mist-400"
-            >
-              {messages.form.referenceYear}
-            </label>
-            <input
-              id="cycle-start-year"
-              type="number"
-              min={1900}
-              max={2190}
-              value={startYear}
-              onChange={(e) => {
-                const parsed = Number(e.target.value);
-                if (Number.isInteger(parsed) && parsed >= 1900 && parsed <= 2190) {
-                  onStartYearChange(parsed);
-                }
-              }}
-              className="ios-input w-full rounded-2xl px-4 py-2.5 font-mono text-base tabular-nums border-gold-400/30 focus:border-gold-400"
-            />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="max-w-xl space-y-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-md">
+                Vedic Epicycles &amp; Dharmic Waves
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+                {messages.cycle.title}
+              </h1>
+              <p className="text-xs sm:text-sm text-mist-200 leading-relaxed font-normal">
+                {messages.cycle.subtitle}
+              </p>
+            </div>
+
+            <div className="w-full sm:w-44 space-y-1.5 shrink-0">
+              <label
+                htmlFor="cycle-start-year"
+                className="block text-xs font-medium text-mist-300"
+              >
+                {messages.form.referenceYear}
+              </label>
+              <input
+                id="cycle-start-year"
+                type="number"
+                min={1900}
+                max={2190}
+                value={startYear}
+                onChange={(e) => {
+                  const parsed = Number(e.target.value);
+                  if (Number.isInteger(parsed) && parsed >= 1900 && parsed <= 2190) {
+                    onStartYearChange(parsed);
+                  }
+                }}
+                className="ios-input w-full rounded-2xl px-4 py-2 font-mono text-sm tabular-nums bg-black/60 border-white/20 focus:border-white"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Visual Image Slot Placeholder: 9-Year Dharmic Epicycle */}
-      <ImageSlotPlaceholder
-        id="personal-year-cycle"
-        title="The 9-Year Dharmic Epicycle & Evolutionary Waves"
-        subtitle="Cyclic Planetary Waves from Initiation (Year 1) to Sovereign Completion (Year 9)"
-        dimensions="1200 × 380 px"
-        aspectRatioLabel="21:9 Widescreen Panorama"
-        existingImageUrl="/banners/banner-9year-cycle.webp"
-        artDirection="Cinematic wide-angle visualization of an elegant celestial orbital wave showing nine glowing golden planetary nodes spaced across an obsidian starfield. Warm amber nebula dust, minimalist sacred geometry circles, authentic astronomical aesthetic, zero text clutter."
-        geminiPrompt="Cinematic wide-angle visualization of an elegant celestial orbital path showing nine glowing golden planetary nodes spaced across an obsidian starfield, warm amber nebula dust, minimalist sacred geometry circles, photorealistic 3D depth of field, 8k resolution, Hasselblad aesthetic, 21:9 aspect ratio."
-      />
-
-      {/* 3. The 9-Year Cards Grid */}
+      {/* The 9-Year Cards Grid */}
       <section className="space-y-6">
         <div className="grid gap-6 sm:grid-cols-3">
           {cycle.map((entry, index) => {

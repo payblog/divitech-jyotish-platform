@@ -25,6 +25,7 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 
-# Editors
+# Editors & Agent artifacts
 .vscode/
 .idea/
+.agents/

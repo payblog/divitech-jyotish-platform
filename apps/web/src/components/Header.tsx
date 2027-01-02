@@ -107,7 +107,7 @@ export function Header({
 
           {/* Desktop pill navigation */}
           <nav
-            className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 lg:flex backdrop-blur-xl"
+            className="hidden items-center gap-1 rounded-full bg-white/[0.03] p-1 lg:flex backdrop-blur-xl"
             aria-label="Primary sections"
           >
             {tabs.map((tab) => {
@@ -117,20 +117,20 @@ export function Header({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition border ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                     active
-                      ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
-                      : "text-mist-400 hover:text-white hover:bg-white/[0.05] border-transparent"
+                      ? "bg-white text-black font-semibold shadow-sm"
+                      : "text-mist-400 hover:text-white hover:bg-white/[0.06]"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
                   <span className="whitespace-nowrap">{tab.label}</span>
                   {tab.badge !== undefined && (
                     <span
-                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums ${
+                      className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] leading-tight tabular-nums ${
                         active
-                          ? "bg-royal-500/30 text-skysoft font-bold"
-                          : "bg-white/[0.06] text-mist-300"
+                          ? "bg-black/10 text-black font-bold"
+                          : "bg-white/[0.08] text-mist-300"
                       }`}
                     >
                       {tab.badge}
@@ -149,14 +149,14 @@ export function Header({
                   {user.displayName}
                 </span>
                 {isSuperAdmin && (
-                  <span className="rounded-full bg-royal-500/20 border border-royal-500/40 px-2.5 py-0.5 text-[10px] font-semibold text-skysoft">
-                    Super Admin
+                  <span className="rounded-full bg-royal-500/20 border border-royal-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-skysoft">
+                    Admin
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={signOut}
-                  className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium text-mist-300 hover:text-white hover:border-white/20 transition"
+                  className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-mist-300 hover:text-white hover:bg-white/[0.08] transition"
                 >
                   Sign Out
                 </button>
@@ -166,7 +166,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="rounded-full border border-white/20 bg-white/[0.08] hover:bg-white hover:text-black text-white px-4 py-1.5 text-[12px] font-semibold transition shadow-sm"
+                  className="rounded-full bg-white hover:bg-mist-200 text-black px-4 py-1.5 text-xs font-semibold transition shadow-sm"
                 >
                   Sign in
                 </button>

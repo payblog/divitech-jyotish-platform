@@ -59,15 +59,27 @@ export function CompatibilityPanel({
   const isInputReady = Boolean(primaryDob.trim() && partnerDob.trim());
 
   // Prevent comparing the exact same profile / person
-  const isSamePerson = Boolean(
-    isInputReady &&
-      ((selectedProfileId !== "custom" &&
-        selectedPartnerProfileId !== "custom" &&
-        selectedProfileId === selectedPartnerProfileId) ||
-        (primaryDob.trim() === partnerDob.trim() &&
-          primaryName.trim().toLowerCase() !== "" &&
-          primaryName.trim().toLowerCase() === partnerName.trim().toLowerCase()))
-  );
+  const isSamePerson = useMemo(() => {
+    if (!isInputReady) return false;
+    // Both selected same non-custom profile from dropdown
+    if (
+      selectedProfileId !== "custom" &&
+      selectedPartnerProfileId !== "custom" &&
+      selectedProfileId === selectedPartnerProfileId
+    ) {
+      return true;
+    }
+    // Both have identical DOB
+    if (primaryDob.trim() === partnerDob.trim()) {
+      const normA = primaryName.trim().toLowerCase().replace(/\s+/g, " ");
+      const normB = partnerName.trim().toLowerCase().replace(/\s+/g, " ");
+      // If names match, or if either is empty/missing, consider it same person
+      if (!normA || !normB || normA === normB) {
+        return true;
+      }
+    }
+    return false;
+  }, [isInputReady, selectedProfileId, selectedPartnerProfileId, primaryDob, partnerDob, primaryName, partnerName]);
 
   const deepAnalysis = useMemo(() => {
     if (!result || !isInputReady || isQuotaExceeded || isSamePerson) return null;
@@ -329,10 +341,10 @@ export function CompatibilityPanel({
 
         {/* Warning when both 1st Person and 2nd Person are the same */}
         {isSamePerson && (
-          <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-center">
-            <h3 className="text-sm font-bold text-amber-300">Different Individuals Required</h3>
-            <p className="mt-1 text-xs text-mist-200 max-w-md mx-auto">
-              You cannot calculate compatibility for the same person. Please select or enter a different person for the 2nd Person tab.
+          <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-center space-y-1">
+            <h3 className="text-sm font-semibold text-amber-200">Different Individuals Required</h3>
+            <p className="text-xs text-mist-200 max-w-lg mx-auto leading-relaxed">
+              Both fields cannot have the same person. You cannot calculate compatibility with the same person. Please select another person for the 2nd tab.
             </p>
           </div>
         )}

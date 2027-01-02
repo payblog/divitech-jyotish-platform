@@ -5,7 +5,6 @@ import type { Messages, SupportedLocale } from "@divitech/data";
 import { useAuth } from "@/lib/auth-context";
 import { type AdvisorSummaryPayload } from "@/lib/advisor";
 import { type DetailedLifeDossier } from "@/lib/vault";
-import { ImageSlotPlaceholder } from "./ImageSlotPlaceholder";
 
 export type { DetailedLifeDossier };
 
@@ -164,85 +163,78 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
   }
 
   return (
-    <div className="space-y-10">
-      {/* 1. Hero Dossier Header */}
-      <section className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-b from-[#141822]/95 via-[#0F1219]/95 to-[#090B0E] p-8 sm:p-12 shadow-2xl backdrop-blur-2xl">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl" />
-        <div className="pointer-events-none absolute -left-24 -bottom-24 h-96 w-96 rounded-full bg-royal-500/10 blur-3xl" />
+    <div className="space-y-8">
+      {/* Editorial Hero Banner */}
+      <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0A0D12] shadow-2xl">
+        <div className="relative min-h-[220px] sm:min-h-[280px] md:min-h-[320px] w-full flex flex-col justify-end p-6 sm:p-8 md:p-10">
+          <img
+            src="/banners/banner-ai-advisor.webp"
+            alt="AI Life Blueprint & Cosmic Resonance"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/75 to-[#090B0E]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090B0E]/90 via-[#090B0E]/50 to-transparent" />
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-2xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-semibold text-gold-300">
-                <span className="h-2 w-2 rounded-full bg-gold-400 animate-pulse" />
-                Vedic Predictive Dossier · Planetary Blueprint
-              </span>
-              {dossier && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Synced with Profile Vault
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-md">
+                  Vedic Predictive Dossier
                 </span>
-              )}
+                {dossier && (
+                  <span className="rounded-full bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-md">
+                    Synced with Profile
+                  </span>
+                )}
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
+                Planetary Life Blueprint &amp; Cosmic Resonance
+              </h1>
+              <p className="text-xs sm:text-sm text-mist-200 leading-relaxed font-normal max-w-xl">
+                A comprehensive predictive synthesis combining your Mulank, Bhagyank, and Chaldean vibrations to illuminate Career Trajectory, Wealth Accumulation, Love Harmony, and Auspicious Milestones.
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Planetary Life Blueprint &amp; Cosmic Resonance
-            </h1>
-            <p className="text-base sm:text-lg text-mist-300 leading-relaxed font-normal">
-              A comprehensive predictive synthesis combining your Mulank, Bhagyank, and Chaldean vibrations to illuminate Career Trajectory, Wealth Accumulation, Love Harmony, and Auspicious Milestones.
-            </p>
-          </div>
-
-          <div className="shrink-0 flex flex-col items-stretch lg:items-end gap-3">
-            <button
-              type="button"
-              onClick={handleGenerateAnalysis}
-              disabled={loading}
-              className="rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-amber-400 px-9 py-4 text-sm font-bold text-ink-950 shadow-xl shadow-gold-500/20 hover:brightness-105 active:scale-[0.98] transition disabled:opacity-50"
-            >
-              {loading
-                ? "Synthesizing Charts..."
-                : dossier
-                ? "Regenerate Blueprint →"
-                : "Generate Deep Reading →"}
-            </button>
-            <p className="text-xs font-mono text-mist-400 text-center lg:text-right">
-              {isSuperAdmin
-                ? "Super Admin (Unlimited Access)"
-                : user
-                ? `Available Quota: ${remainingQuota} inquiries`
-                : "Sign in with Google to unlock complete synthesis"}
-            </p>
+            <div className="shrink-0 flex flex-col items-stretch lg:items-end gap-2.5">
+              <button
+                type="button"
+                onClick={handleGenerateAnalysis}
+                disabled={loading}
+                className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-black shadow-lg hover:bg-mist-100 active:scale-[0.98] transition disabled:opacity-50"
+              >
+                {loading
+                  ? "Synthesizing Charts..."
+                  : dossier
+                  ? "Regenerate Analysis"
+                  : "Generate Analysis"}
+              </button>
+              <p className="text-[11px] text-mist-400 text-center lg:text-right font-medium">
+                {isSuperAdmin
+                  ? "Super Admin · Unlimited Access"
+                  : user
+                  ? `Quota: ${remainingQuota} inquiries remaining`
+                  : "Sign in to unlock complete synthesis"}
+              </p>
+            </div>
           </div>
         </div>
 
         {error && (
-          <div className="relative z-10 mt-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-200">
+          <div className="relative z-10 border-t border-rose-500/20 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-200">
             {error}
           </div>
         )}
       </section>
 
-      {/* 2. Visual Image Slot Placeholder: AI Advisor Hero */}
-      <ImageSlotPlaceholder
-        id="ai-advisor-hero"
-        title="Celestial Soul Blueprint & Planetary Resonance"
-        subtitle="Cosmic Synthesis of Vedic Archetypes & Karmic Timelines"
-        dimensions="1200 × 420 px"
-        aspectRatioLabel="21:9 Widescreen Panorama"
-        existingImageUrl="/banners/banner-ai-advisor.webp"
-        artDirection="Cinematic, atmospheric editorial visual of a contemporary South Asian strategist at an obsidian desk in a dark studio office at dusk. Warm ambient rim lighting, floating subtle gold holographic celestial rings and Vedic geometric epicycles, modern architectural glass windows, high aesthetic restraint."
-        geminiPrompt="Cinematic wide-angle editorial photograph of an analytical South Asian leader seated in a modern dark luxury office at dusk, warm atmospheric amber lighting, contemplating glowing minimalist geometric celestial circles and Vedic planetary alignments projected subtly in the air, Hasselblad 80mm depth of field, warm amber and deep obsidian accents, architectural elegance, authentic, photorealistic, 8k resolution, 21:9 aspect ratio."
-      />
-
-      {/* 3. Visual Life Harmony Meters (Matching User Reference Image Pattern) */}
-      <section className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 backdrop-blur-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-5">
+      {/* Visual Life Harmony Meters */}
+      <section className="rounded-[26px] border border-white/10 bg-[#0E1014]/60 p-6 sm:p-8 backdrop-blur-xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-4">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
-              Real-Time Astrological Calibration
+            <span className="text-xs font-medium text-mist-400">
+              Astrological Calibration
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">
               Harmonic Resonance Across Key Life Pillars
             </h2>
           </div>

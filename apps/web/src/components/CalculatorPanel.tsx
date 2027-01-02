@@ -8,7 +8,6 @@ import type {
   PythagoreanResult,
 } from "@divitech/numerology";
 import { TraceTable } from "./TraceTable";
-import { ImageSlotPlaceholder } from "./ImageSlotPlaceholder";
 
 interface CalculatorPanelProps {
   messages: Messages;
@@ -64,7 +63,7 @@ export function CalculatorPanel({
         </div>
         <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Enter Your Birth Date Above</h3>
         <p className="text-sm sm:text-base text-mist-300 max-w-lg mx-auto leading-relaxed">
-          Please select your Date of Birth in the card above and click <span className="font-semibold text-gold-400">&quot;Show My Results →&quot;</span> to unlock your Mulank, Bhagyank, and Chaldean Vedic profile.
+          Please select your Date of Birth in the card above and click <span className="font-semibold text-white">&quot;Show Results&quot;</span> to unlock your Mulank, Bhagyank, and Chaldean Vedic profile.
         </p>
       </div>
     );
@@ -88,21 +87,46 @@ export function CalculatorPanel({
   }));
 
   return (
-    <div className="space-y-10">
-      {/* 1. Indian (Vedic) — Signature Frosted Obsidian & Warm Gold Cards */}
+    <div className="space-y-8">
+      {/* Editorial Hero Banner */}
+      <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0A0D12] shadow-2xl">
+        <div className="relative min-h-[180px] sm:min-h-[220px] md:min-h-[260px] w-full flex flex-col justify-end p-6 sm:p-8 md:p-10">
+          <img
+            src="/banners/banner-calculator-triad.webp"
+            alt="Vedic and Chaldean Calculation Engine"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/70 to-[#090B0E]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090B0E]/90 via-[#090B0E]/40 to-transparent" />
+
+          <div className="relative z-10 max-w-2xl space-y-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-md">
+              Vedic &amp; Chaldean Synthesis
+            </span>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+              The Sacred Triad: Driver, Conductor &amp; Namank
+            </h1>
+            <p className="text-xs sm:text-sm text-mist-200 leading-relaxed font-normal max-w-xl">
+              Mathematical vibration analysis of birth driver, destiny conductor, and Chaldean acoustic frequencies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 1. Indian (Vedic) — Frosted Obsidian Cards */}
       {indian && (
         <section className="space-y-6">
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-3">
             {/* Mulank Card */}
-            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-5 py-6 sm:px-6 sm:py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
+            <article className="rounded-[26px] border border-white/10 bg-[#0E1014]/90 p-6 sm:p-7 text-center transition hover:border-white/20 shadow-xl backdrop-blur-xl">
               <OrbIcon variant="sun" />
-              <p className="mt-4 text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
+              <p className="mt-4 text-xs font-medium text-mist-400">
                 {messages.results.mulank}
               </p>
               <p className="mt-2 text-5xl sm:text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">
                 {indian.mulank.formatted}
               </p>
-              <p className="mt-3 text-lg font-bold text-amber-200">
+              <p className="mt-3 text-base sm:text-lg font-semibold text-white">
                 {indian.mulankPlanet.sanskrit} · {indian.mulankPlanet.english}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-mist-300">
@@ -111,15 +135,15 @@ export function CalculatorPanel({
             </article>
 
             {/* Bhagyank Card */}
-            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-5 py-6 sm:px-6 sm:py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
+            <article className="rounded-[26px] border border-white/10 bg-[#0E1014]/90 p-6 sm:p-7 text-center transition hover:border-white/20 shadow-xl backdrop-blur-xl">
               <OrbIcon variant="orbit" />
-              <p className="mt-4 text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
+              <p className="mt-4 text-xs font-medium text-mist-400">
                 {messages.results.bhagyank}
               </p>
               <p className="mt-2 text-5xl sm:text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">
                 {indian.bhagyank.formatted}
               </p>
-              <p className="mt-3 text-lg font-bold text-amber-200">
+              <p className="mt-3 text-base sm:text-lg font-semibold text-white">
                 {indian.bhagyankPlanet.sanskrit} · {indian.bhagyankPlanet.english}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-mist-300">
@@ -128,15 +152,15 @@ export function CalculatorPanel({
             </article>
 
             {/* Namank Card */}
-            <article className="rounded-[30px] border border-white/10 bg-gradient-to-b from-[#141822]/90 via-[#0F1219]/95 to-[#090B0E] px-5 py-6 sm:px-6 sm:py-8 text-center transition hover:-translate-y-1 hover:border-gold-400/40 shadow-xl backdrop-blur-xl">
+            <article className="rounded-[26px] border border-white/10 bg-[#0E1014]/90 p-6 sm:p-7 text-center transition hover:border-white/20 shadow-xl backdrop-blur-xl">
               <OrbIcon variant="name" />
-              <p className="mt-4 text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
+              <p className="mt-4 text-xs font-medium text-mist-400">
                 {messages.results.namank}
               </p>
               <p className="mt-2 text-5xl sm:text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">
                 {indian.namank ? indian.namank.formatted : "—"}
               </p>
-              <p className="mt-3 text-lg font-bold text-amber-200">
+              <p className="mt-3 text-base sm:text-lg font-semibold text-white">
                 {indian.namank ? `${messages.results.compound} ${indian.namank.compound}` : "Chaldean Name"}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-mist-300">
@@ -148,12 +172,12 @@ export function CalculatorPanel({
           </div>
 
           {/* Mathematical Trace Box */}
-          <div className="rounded-[30px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-xl">
+          <div className="rounded-[26px] border border-white/10 bg-[#0E1014]/60 p-6 sm:p-8 backdrop-blur-xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 {messages.results.indianTitle}
               </h2>
-              <span className="rounded-full bg-gold-400/10 border border-gold-400/20 px-3.5 py-1 font-mono text-xs tabular-nums text-gold-300">
+              <span className="rounded-full bg-white/[0.06] border border-white/10 px-3.5 py-1 font-mono text-xs tabular-nums text-mist-200">
                 {indian.dob.iso}
               </span>
             </div>
@@ -173,19 +197,7 @@ export function CalculatorPanel({
         </section>
       )}
 
-      {/* 2. Visual Image Slot Placeholder: The Sacred Triad */}
-      <ImageSlotPlaceholder
-        id="calculator-triad"
-        title="The Sacred Triad: Driver, Conductor & Cosmic Namank"
-        subtitle="Classical Vedic Planetary Alignments & Chaldean Acoustic Resonance"
-        dimensions="1200 × 380 px"
-        aspectRatioLabel="21:9 Panorama"
-        existingImageUrl="/banners/banner-calculator-triad.webp"
-        artDirection="Minimalist modern 3D architectural render of three interlocking polished black obsidian and brushed champagne gold celestial rings hovering in ambient space, subtle warm lighting, sacred geometry, clean, authentic, zero cluttered text."
-        geminiPrompt="Minimalist modern 3D architectural render of three interlocking polished black obsidian and brushed champagne gold celestial rings orbiting in dark space, soft warm volumetric rim lighting, sacred Vedic geometry, cinematic depth of field, 8k resolution, photorealistic, 21:9 aspect ratio."
-      />
-
-      {/* 3. Chaldean + Pythagorean Dual Grid */}
+      {/* 2. Chaldean + Pythagorean Dual Grid */}
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Chaldean Matrix */}
         <section className="rounded-[32px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-xl flex flex-col justify-between">

@@ -524,7 +524,7 @@ export function JyotishPlatform() {
                 onClick={handleShowMyResults}
                 className="w-full rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-lg hover:bg-mist-100 transition active:scale-[0.99]"
               >
-                Show My Results →
+                Show Results
               </button>
             </div>
           </div>
@@ -546,20 +546,20 @@ export function JyotishPlatform() {
                   Sign in to View Your Numerology Dossier
                 </h2>
                 <p className="mt-2.5 max-w-lg mx-auto text-sm leading-relaxed text-mist-400">
-                  Enter your details above and click <strong className="text-mist-100">&quot;Show My Results →&quot;</strong> to calculate your Vedic (Mulank &amp; Bhagyank) and Chaldean numerology reports, 9-year personal cycle, and AI Advisor insights.
+                  Enter your details above and click <strong className="text-mist-100">&quot;Show Results&quot;</strong> to calculate your Vedic (Mulank &amp; Bhagyank) and Chaldean numerology reports, 9-year personal cycle, and AI Advisor insights.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={handleShowMyResults}
-                    className="rounded-full bg-royal-500 px-6 py-3 text-sm font-bold text-mist-50 shadow-lg shadow-royal-500/25 transition hover:bg-royal-600 active:scale-[0.99]"
+                    className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black shadow-lg hover:bg-mist-100 transition active:scale-[0.99]"
                   >
-                    Show My Results →
+                    Calculate Profile
                   </button>
                   <button
                     type="button"
                     onClick={signInWithGoogle}
-                    className="rounded-full border border-ink-700/80 bg-ink-900/80 px-6 py-3 text-sm font-semibold text-mist-200 transition hover:bg-ink-800 hover:text-mist-50"
+                    className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
                   >
                     Sign in with Google
                   </button>
@@ -576,7 +576,7 @@ export function JyotishPlatform() {
                   Ready to Calculate Your Profile
                 </h2>
                 <p className="mt-2 max-w-md mx-auto text-sm text-mist-400">
-                  Enter your Full Name and Date of Birth in the card above and click <strong className="text-mist-100">&quot;Show My Results →&quot;</strong> to generate your comprehensive Vedic &amp; Chaldean dossier.
+                  Enter your Full Name and Date of Birth in the card above and click <strong className="text-mist-100">&quot;Show Results&quot;</strong> to generate your comprehensive Vedic &amp; Chaldean dossier.
                 </p>
                 {vaultProfiles.length > 0 && (
                   <div className="mt-6 pt-5 border-t border-ink-800/80 max-w-lg mx-auto">
@@ -619,10 +619,10 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("report")}
-                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition ${
                       personalSubTab === "report"
-                        ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
-                        : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
+                        ? "bg-white text-black font-semibold shadow-sm"
+                        : "text-mist-400 hover:text-white hover:bg-white/[0.04]"
                     }`}
                   >
                     <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -633,10 +633,10 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("calculator")}
-                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition ${
                       personalSubTab === "calculator"
-                        ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
-                        : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
+                        ? "bg-white text-black font-semibold shadow-sm"
+                        : "text-mist-400 hover:text-white hover:bg-white/[0.04]"
                     }`}
                   >
                     <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -647,10 +647,10 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("cycle")}
-                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition ${
                       personalSubTab === "cycle"
-                        ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
-                        : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
+                        ? "bg-white text-black font-semibold shadow-sm"
+                        : "text-mist-400 hover:text-white hover:bg-white/[0.04]"
                     }`}
                   >
                     <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -661,10 +661,10 @@ export function JyotishPlatform() {
                   <button
                     type="button"
                     onClick={() => setPersonalSubTab("advisor")}
-                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition border ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition ${
                       personalSubTab === "advisor"
-                        ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
-                        : "subtab-btn text-mist-400 hover:text-white hover:bg-white/[0.04] border-transparent"
+                        ? "bg-white text-black font-semibold shadow-sm"
+                        : "text-mist-400 hover:text-white hover:bg-white/[0.04]"
                     }`}
                   >
                     <svg className="h-3.5 w-3.5 text-royal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
