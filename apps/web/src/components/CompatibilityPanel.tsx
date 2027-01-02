@@ -112,19 +112,45 @@ export function CompatibilityPanel({
 
   return (
     <div className="space-y-6">
+      {/* Panoramic Page Banner for Relationship Compatibility */}
+      <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0E1014] shadow-2xl">
+        <div className="relative h-48 sm:h-56 md:h-64 w-full">
+          <img
+            src="/banners/banner-compatibility.webp"
+            alt="Relationship Compatibility"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#08090B]/95 via-[#08090B]/60 to-transparent sm:via-[#08090B]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center rounded-full bg-royal-500/20 border border-royal-500/40 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+                9×9 Vedic Matrix
+              </span>
+              <span className="text-xs text-mist-400">
+                v{rulePack.version}
+              </span>
+            </div>
+            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.035em] text-white">
+              {messages.compatibility.title}
+            </h1>
+            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-mist-300">
+              Select who you want to calculate compatibility for (1st Person) and enter their partner or companion (2nd Person).
+            </p>
+          </div>
+        </div>
+      </div>
+
       <section className="ios-card rounded-[26px] p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
-              {messages.compatibility.title}
+              Dual Profile Selection
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-mist-400">
               Select who you want to calculate compatibility for (1st Person) and enter their partner or companion (2nd Person).
             </p>
           </div>
-          <span className="rounded-full bg-mist-50/10 px-3 py-1 font-mono text-[11px] text-skysoft">
-            v{rulePack.version}
-          </span>
         </div>
 
         {/* Quota Exceeded Block */}
@@ -146,9 +172,9 @@ export function CompatibilityPanel({
         )}
 
         {/* Dual Profile Selectors */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2 border-t border-ink-800/80 pt-6">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 border-t border-white/[0.06] pt-6">
           {/* 1st Profile (Primary / You / Family member from DB) */}
-          <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4 space-y-3">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#0E1014]/60 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-royal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-skysoft">
                 1st Person (Main Profile)
@@ -214,7 +240,7 @@ export function CompatibilityPanel({
           </div>
 
           {/* 2nd Profile (Companion / Partner) */}
-          <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4 space-y-3">
+          <div className="rounded-2xl border border-white/[0.06] bg-[#0E1014]/60 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-mist-50/10 px-2.5 py-0.5 text-[11px] font-bold text-mist-200">
                 2nd Person (Companion / Partner)

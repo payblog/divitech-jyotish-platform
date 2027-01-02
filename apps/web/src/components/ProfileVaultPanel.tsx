@@ -38,30 +38,62 @@ export function ProfileVaultPanel({
   }
 
   return (
-    <section className="ios-card rounded-[26px] p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-xl">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
+    <div className="space-y-6">
+      {/* Panoramic Page Banner for Profile Vault */}
+      <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0E1014] shadow-2xl">
+        <div className="relative h-48 sm:h-56 md:h-64 w-full">
+          <img
+            src="/banners/banner-vault.webp"
+            alt="Profile Vault & History"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#08090B]/95 via-[#08090B]/60 to-transparent sm:via-[#08090B]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/20 to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:p-10">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center rounded-full bg-royal-500/20 border border-royal-500/40 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+                Personal Archive
+              </span>
+              {profiles.length > 0 && (
+                <span className="text-xs text-mist-400">
+                  {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
+                </span>
+              )}
+            </div>
+            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.035em] text-white">
               Profile Vault &amp; History
-            </h2>
-            <span className="rounded-full bg-royal-500/18 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
-              Saved Profiles &amp; Compatibility
-            </span>
+            </h1>
+            <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-mist-300">
+              Review past profiles, their relation to you, and reload their numerology or compatibility reports anytime.
+            </p>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-mist-400">
-            Every profile and match you explore is automatically saved here in your history. Review past profiles, their relation to you, and load their numerology or compatibility reports anytime.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {profiles.length > 0 && (
-            <span className="rounded-full bg-royal-500/10 border border-royal-500/30 px-3 py-1 text-xs font-semibold text-skysoft">
-              {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
-            </span>
-          )}
         </div>
       </div>
+
+      <section className="ios-card rounded-[26px] p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-[20px] font-bold tracking-[-0.025em] text-mist-50">
+                Recorded Records &amp; Profiles
+              </h2>
+              <span className="rounded-full bg-royal-500/18 px-3 py-0.5 text-[11px] font-semibold text-skysoft">
+                Saved Profiles &amp; Compatibility
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-mist-400">
+              Every profile and match you explore is automatically saved here in your history. Review past profiles, their relation to you, and load their numerology or compatibility reports anytime.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {profiles.length > 0 && (
+              <span className="rounded-full bg-royal-500/10 border border-royal-500/30 px-3 py-1 text-xs font-semibold text-skysoft">
+                {profiles.length} {profiles.length === 1 ? "Profile" : "Profiles"} Recorded
+              </span>
+            )}
+          </div>
+        </div>
 
       {profiles.length === 0 ? (
         <div className="mt-6 rounded-[22px] border border-dashed border-ink-700/60 bg-obsidian/55 p-10 text-center">
@@ -165,5 +197,6 @@ export function ProfileVaultPanel({
         </div>
       )}
     </section>
+    </div>
   );
 }

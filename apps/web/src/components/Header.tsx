@@ -89,7 +89,7 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-ink-800/80 bg-[#08090B]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#08090B]/85 backdrop-blur-2xl">
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand - styled matching Divitech design language */}
           <button
@@ -100,14 +100,14 @@ export function Header({
             <span className="text-[20px] font-black tracking-[-0.04em] text-white">
               divitech<span className="text-royal-400">.</span>
             </span>
-            <span className="rounded-md bg-ink-800/80 border border-ink-700/60 px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-mist-300">
+            <span className="rounded-md bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-mist-300">
               Jyotish
             </span>
           </button>
 
           {/* Desktop pill navigation */}
           <nav
-            className="hidden items-center gap-1 rounded-full border border-ink-800/80 bg-[#0E1014]/90 p-1 lg:flex shadow-inner"
+            className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 lg:flex backdrop-blur-xl"
             aria-label="Primary sections"
           >
             {tabs.map((tab) => {
@@ -117,10 +117,10 @@ export function Header({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition border ${
                     active
-                      ? "bg-white text-black font-semibold shadow-sm"
-                      : "text-mist-400 hover:text-white hover:bg-ink-850"
+                      ? "bg-white/10 text-white font-semibold border-white/15 shadow-sm"
+                      : "text-mist-400 hover:text-white hover:bg-white/[0.05] border-transparent"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
@@ -129,8 +129,8 @@ export function Header({
                     <span
                       className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums ${
                         active
-                          ? "bg-black/15 text-black font-bold"
-                          : "bg-ink-800 text-mist-300"
+                          ? "bg-royal-500/30 text-skysoft font-bold"
+                          : "bg-white/[0.06] text-mist-300"
                       }`}
                     >
                       {tab.badge}
@@ -141,7 +141,7 @@ export function Header({
             })}
           </nav>
 
-          {/* Auth Section (White theme toggle permanently hidden for clean dark aesthetic) */}
+          {/* Auth Section */}
           <div className="flex items-center gap-2 shrink-0">
             {user ? (
               <div className="flex items-center gap-2.5">
@@ -156,7 +156,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={signOut}
-                  className="rounded-full border border-ink-700/80 bg-ink-900/90 px-3.5 py-1.5 text-[11px] font-medium text-mist-300 hover:text-white hover:border-ink-600 transition"
+                  className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium text-mist-300 hover:text-white hover:border-white/20 transition"
                 >
                   Sign Out
                 </button>
@@ -166,7 +166,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold text-black hover:bg-mist-100 transition shadow-sm"
+                  className="rounded-full border border-white/20 bg-white/[0.08] hover:bg-white hover:text-black text-white px-4 py-1.5 text-[12px] font-semibold transition shadow-sm"
                 >
                   Sign in
                 </button>
