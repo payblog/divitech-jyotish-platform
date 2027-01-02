@@ -264,7 +264,7 @@ export function ExecutiveReportView({
           ) : null}
 
           {members.map((m) => {
-            const isSelected = m.id === activeProfile.id;
+            const isSelected = m.id === activeProfile?.id;
             return (
               <div
                 key={m.id}
