@@ -137,6 +137,11 @@ export function getMockAllUsers(): UserAccountProfile[] {
   }
 }
 
+export function saveMockAllUsers(users: UserAccountProfile[]) {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(MOCK_USERS_TABLE_KEY, JSON.stringify(users));
+}
+
 export async function fetchAllUsersFromFirestore(): Promise<UserAccountProfile[]> {
   if (!isFirebaseConfigured || !firestoreInstance) {
     return getMockAllUsers();

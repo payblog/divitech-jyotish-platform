@@ -102,7 +102,7 @@ export function JyotishPlatform() {
       if (!cancelled) {
         setVaultProfiles(profiles);
         // If there's an active profile or saved profiles, populate default submitted profile
-        if (profiles.length > 0) {
+        if (profiles.length > 0 && profiles[0]) {
           const primary = profiles[0];
           setSubmittedProfile({
             fullName: primary.fullName,
