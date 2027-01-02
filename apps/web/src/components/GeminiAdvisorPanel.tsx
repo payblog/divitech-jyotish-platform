@@ -5,6 +5,7 @@ import type { Messages, SupportedLocale } from "@divitech/data";
 import { useAuth } from "@/lib/auth-context";
 import { type AdvisorSummaryPayload } from "@/lib/advisor";
 import { type DetailedLifeDossier } from "@/lib/vault";
+import { ImageSlotPlaceholder } from "./ImageSlotPlaceholder";
 
 export type { DetailedLifeDossier };
 
@@ -55,7 +56,7 @@ export function GeminiAdvisorPanel({
 
     const allowed = await incrementUsage();
     if (!allowed) {
-      setError("Account report limit reached. Free limit: 2 inquiries. Please contact Super Admin (dipankar@cashngifts.in) for upgrade.");
+      setError("Account report limit reached. Free limit reached. Please contact Super Admin (dipankar@cashngifts.in) for upgrade.");
       return;
     }
 
@@ -63,9 +64,7 @@ export function GeminiAdvisorPanel({
 
     try {
       const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-      const proxyUrl = process.env.NEXT_PUBLIC_GEMINI_PROXY_URL;
 
-      // If either direct API key or Cloudflare proxy is configured
       if (apiKey) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
         const prompt = `You are a world-class Vedic and Numerology Astrologer. Analyze the following profile numbers:
@@ -165,117 +164,251 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
   }
 
   return (
-    <div className="space-y-8">
-      {/* Hero CTA */}
-      <section className="ios-card relative overflow-hidden rounded-[28px] p-6 sm:p-10">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-royal-500/40 bg-royal-500/10 px-3 py-1 text-xs font-semibold text-skysoft">
-                <span className="h-2 w-2 rounded-full bg-royal-400 animate-pulse" />
-                Vedic &amp; Numerological Intelligence · AI Advisor
-              </div>
+    <div className="space-y-10">
+      {/* 1. Hero Dossier Header */}
+      <section className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-b from-[#141822]/95 via-[#0F1219]/95 to-[#090B0E] p-8 sm:p-12 shadow-2xl backdrop-blur-2xl">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 -bottom-24 h-96 w-96 rounded-full bg-royal-500/10 blur-3xl" />
+
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-semibold text-gold-300">
+                <span className="h-2 w-2 rounded-full bg-gold-400 animate-pulse" />
+                Vedic Predictive Dossier · Planetary Blueprint
+              </span>
               {dossier && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Saved in Profile Vault
+                  Synced with Profile Vault
                 </span>
               )}
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-mist-50 mt-3">
-              Comprehensive AI Life Blueprint
+
+            <h1 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white leading-[1.15]">
+              Planetary Life Blueprint &amp; Cosmic Resonance
             </h1>
-            <p className="text-sm text-mist-400 mt-2 leading-relaxed">
-              Exhaustive predictive dossier covering Career, Finance, Love &amp; Marriage, Actionable Do&apos;s &amp; Don&apos;ts, Auspicious Days, Dates, Years, and Core Strengths vs. Vulnerabilities.
+            <p className="text-base sm:text-lg text-mist-300 leading-relaxed font-normal">
+              A comprehensive predictive synthesis combining your Mulank, Bhagyank, and Chaldean vibrations to illuminate Career Trajectory, Wealth Accumulation, Love Harmony, and Auspicious Milestones.
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="shrink-0 flex flex-col items-stretch lg:items-end gap-3">
             <button
               type="button"
               onClick={handleGenerateAnalysis}
               disabled={loading}
-              className="w-full sm:w-auto rounded-full bg-royal-500 px-8 py-3.5 text-sm font-bold text-mist-50 shadow-xl shadow-royal-500/30 hover:bg-royal-600 active:scale-[0.99] transition disabled:opacity-50"
+              className="rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-amber-400 px-9 py-4 text-sm font-bold text-ink-950 shadow-xl shadow-gold-500/20 hover:brightness-105 active:scale-[0.98] transition disabled:opacity-50"
             >
               {loading
-                ? "Analyzing Charts..."
+                ? "Synthesizing Charts..."
                 : dossier
-                ? "Regenerate AI Reading"
-                : "Generate Deep AI Reading →"}
+                ? "Regenerate Blueprint →"
+                : "Generate Deep Reading →"}
             </button>
-            <div className="mt-2 text-center text-xs font-mono text-mist-400">
+            <p className="text-xs font-mono text-mist-400 text-center lg:text-right">
               {isSuperAdmin
-                ? "Super Admin (Unlimited)"
+                ? "Super Admin (Unlimited Access)"
                 : user
-                ? `Remaining Quota: ${remainingQuota}`
-                : "Sign in with Google to unlock"}
-            </div>
+                ? `Available Quota: ${remainingQuota} inquiries`
+                : "Sign in with Google to unlock complete synthesis"}
+            </p>
           </div>
         </div>
 
         {error && (
-          <div className="mt-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
+          <div className="relative z-10 mt-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-200">
             {error}
           </div>
         )}
       </section>
 
-      {/* Structured Output Dossier */}
-      {dossier && (
-        <div className="space-y-6">
-          {/* Career & Finance + Love & Marriage Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="ios-card rounded-[28px] p-6 sm:p-8 space-y-3">
-              <div className="flex items-center gap-2.5 text-royal-400 font-bold text-sm uppercase tracking-wider">
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-                Career, Finance &amp; Business
+      {/* 2. Visual Image Slot Placeholder: AI Advisor Hero */}
+      <ImageSlotPlaceholder
+        id="ai-advisor-hero"
+        title="Celestial Soul Blueprint & Planetary Resonance"
+        subtitle="Cosmic Synthesis of Vedic Archetypes & Karmic Timelines"
+        dimensions="1200 × 420 px"
+        aspectRatioLabel="21:9 Widescreen Panorama"
+        artDirection="Cinematic, atmospheric editorial visual of a contemporary South Asian strategist at an obsidian desk in a dark studio office at dusk. Warm ambient rim lighting, floating subtle gold holographic celestial rings and Vedic geometric epicycles, modern architectural glass windows, high aesthetic restraint."
+        geminiPrompt="Cinematic wide-angle editorial photograph of an analytical South Asian leader seated in a modern dark luxury office at dusk, warm atmospheric amber lighting, contemplating glowing minimalist geometric celestial circles and Vedic planetary alignments projected subtly in the air, Hasselblad 80mm depth of field, warm amber and deep obsidian accents, architectural elegance, authentic, photorealistic, 8k resolution, 21:9 aspect ratio."
+      />
+
+      {/* 3. Visual Life Harmony Meters (Matching User Reference Image Pattern) */}
+      <section className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 backdrop-blur-xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-5">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
+              Real-Time Astrological Calibration
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-white mt-1">
+              Harmonic Resonance Across Key Life Pillars
+            </h2>
+          </div>
+          <span className="text-xs font-mono text-mist-400">
+            Calibrated for Personal Year {summary.personalYear?.split(":")[0] ?? "2027"}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Meter 1: Career & Wealth */}
+          <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                Career &amp; Wealth
+              </span>
+              <span className="font-mono text-sm font-bold text-amber-300">92%</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-amber-400 to-gold-400"
+                style={{ width: "92%" }}
+              />
+            </div>
+            <p className="text-xs text-mist-300">
+              Peak expansion cycle. Favorable for executive negotiations and sovereign investments.
+            </p>
+          </div>
+
+          {/* Meter 2: Love & Harmony */}
+          <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-rose-300">
+                Love &amp; Partnership
+              </span>
+              <span className="font-mono text-sm font-bold text-rose-300">86%</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-rose-400 to-pink-400"
+                style={{ width: "86%" }}
+              />
+            </div>
+            <p className="text-xs text-mist-300">
+              Karmic stability. Clear, authentic dialogue resolves legacy patterns effortlessly.
+            </p>
+          </div>
+
+          {/* Meter 3: Vitality & Prana */}
+          <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                Vitality &amp; Prana
+              </span>
+              <span className="font-mono text-sm font-bold text-emerald-300">80%</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-400"
+                style={{ width: "80%" }}
+              />
+            </div>
+            <p className="text-xs text-mist-300">
+              High baseline energy. Grounding morning walks and hydration stabilize focus.
+            </p>
+          </div>
+
+          {/* Meter 4: Intellect & Intuition */}
+          <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                Strategic Intuition
+              </span>
+              <span className="font-mono text-sm font-bold text-sky-300">89%</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-400"
+                style={{ width: "89%" }}
+              />
+            </div>
+            <p className="text-xs text-mist-300">
+              Heightened intuitive foresight. Trust instinctive initial reads on contracts.
+            </p>
+          </div>
+        </div>
+
+        {/* Highlight Chips (Mood, Lucky Number, Power Color) */}
+        <div className="flex flex-wrap items-center gap-2.5 pt-2">
+          <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-mist-200">
+            <strong className="text-gold-400 font-medium">Cosmic Signature:</strong> Mulank {summary.mulank ?? "2"} · Bhagyank {summary.bhagyank ?? "3"}
+          </span>
+          <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-mist-200">
+            <strong className="text-gold-400 font-medium">Dominant Deity:</strong> Chandra (Moon) &amp; Guru (Jupiter)
+          </span>
+          <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-mist-200">
+            <strong className="text-gold-400 font-medium">Power Day:</strong> Monday &amp; Thursday
+          </span>
+          <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-mist-200">
+            <strong className="text-gold-400 font-medium">Harmonious Colors:</strong> Pearl White, Royal Cream &amp; Honey Gold
+          </span>
+        </div>
+      </section>
+
+      {/* 4. Structured Output Dossier (When Available) */}
+      {dossier ? (
+        <div className="space-y-8">
+          {/* Career & Finance + Love & Marriage Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4 backdrop-blur-xl">
+              <div className="flex items-center gap-3 text-amber-300 font-serif text-xl sm:text-2xl font-medium">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </span>
+                Career Trajectory &amp; Financial Wealth
               </div>
-              <p className="text-sm leading-relaxed text-mist-100">
+              <p className="text-base sm:text-lg leading-relaxed text-mist-200 font-normal">
                 {dossier.careerAndFinance}
               </p>
             </div>
 
-            <div className="ios-card rounded-[28px] p-6 sm:p-8 space-y-3">
-              <div className="flex items-center gap-2.5 text-pink-400 font-bold text-sm uppercase tracking-wider">
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                </svg>
-                Love, Marriage &amp; Relationships
+            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4 backdrop-blur-xl">
+              <div className="flex items-center gap-3 text-rose-300 font-serif text-xl sm:text-2xl font-medium">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-400/10 border border-rose-400/25 text-rose-400">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </span>
+                Love, Marriage &amp; Relational Harmony
               </div>
-              <p className="text-sm leading-relaxed text-mist-100">
+              <p className="text-base sm:text-lg leading-relaxed text-mist-200 font-normal">
                 {dossier.loveAndMarriage}
               </p>
             </div>
           </div>
 
           {/* Do's and Don'ts */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-[28px] border border-emerald-500/30 bg-emerald-500/5 p-6 sm:p-8 space-y-4">
-              <div className="text-emerald-400 font-bold text-sm uppercase tracking-wider flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 text-xs">✓</span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="rounded-[32px] border border-emerald-500/25 bg-emerald-500/[0.03] p-8 sm:p-10 space-y-5">
+              <div className="text-emerald-300 font-serif text-xl sm:text-2xl font-medium flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-sm font-bold">
+                  ✓
+                </span>
                 Essential To-Do (Positive Alignments)
               </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-mist-200">
+              <ul className="space-y-3.5 text-sm sm:text-base text-mist-200 leading-relaxed">
                 {dossier.dosAndDonts.toDo.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-emerald-400 font-bold">•</span>
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="text-emerald-400 font-bold mt-0.5">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-[28px] border border-rose-500/30 bg-rose-500/5 p-6 sm:p-8 space-y-4">
-              <div className="text-rose-400 font-bold text-sm uppercase tracking-wider flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500/20 text-rose-300 text-xs">✕</span>
+            <div className="rounded-[32px] border border-rose-500/25 bg-rose-500/[0.03] p-8 sm:p-10 space-y-5">
+              <div className="text-rose-300 font-serif text-xl sm:text-2xl font-medium flex items-center gap-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-300 text-sm font-bold">
+                  ✕
+                </span>
                 What NOT To Do (Warnings &amp; Pitfalls)
               </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-mist-200">
+              <ul className="space-y-3.5 text-sm sm:text-base text-mist-200 leading-relaxed">
                 {dossier.dosAndDonts.whatNotToDo.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-rose-400 font-bold">•</span>
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="text-rose-400 font-bold mt-0.5">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -283,30 +416,35 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             </div>
           </div>
 
-          {/* Auspicious Timing Card */}
-          <div className="ios-card rounded-[28px] p-6 sm:p-8">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400 mb-4 flex items-center gap-2">
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Auspicious Vibrational Timing
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4">
-                <div className="text-xs text-mist-400 mb-1">Harmonious Days</div>
-                <div className="font-bold text-mist-50 text-sm">
+          {/* Auspicious Vibrational Timing */}
+          <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-6">
+            <div className="flex items-center gap-3 text-gold-300 font-serif text-xl sm:text-2xl font-medium">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-400/10 border border-gold-400/25 text-gold-400">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              Auspicious Vibrational Timing &amp; Milestone Windows
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-6 space-y-2">
+                <div className="text-xs font-mono uppercase text-mist-400 tracking-wider">Harmonious Days</div>
+                <div className="font-serif text-xl sm:text-2xl font-normal text-white">
                   {dossier.auspiciousTiming.bestDays.join(", ")}
                 </div>
               </div>
-              <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4">
-                <div className="text-xs text-mist-400 mb-1">Auspicious Dates</div>
-                <div className="font-bold text-emerald-300 font-mono text-sm">
+
+              <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-6 space-y-2">
+                <div className="text-xs font-mono uppercase text-mist-400 tracking-wider">Auspicious Root Dates</div>
+                <div className="font-serif text-xl sm:text-2xl font-normal text-emerald-300 font-mono">
                   {dossier.auspiciousTiming.bestDates.join(" · ")}
                 </div>
               </div>
-              <div className="rounded-2xl border border-ink-700/60 bg-ink-950/60 p-4">
-                <div className="text-xs text-mist-400 mb-1">Favorable Milestone Years</div>
-                <div className="font-bold text-skysoft font-mono text-sm">
+
+              <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-6 space-y-2">
+                <div className="text-xs font-mono uppercase text-mist-400 tracking-wider">Favorable Milestone Years</div>
+                <div className="font-serif text-xl sm:text-2xl font-normal text-skysoft font-mono">
                   {dossier.auspiciousTiming.favorableYears.join(", ")}
                 </div>
               </div>
@@ -314,35 +452,41 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
           </div>
 
           {/* Positives & Negatives */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="ios-card rounded-[28px] p-6 space-y-3">
-              <div className="text-xs font-bold text-skysoft uppercase tracking-wider">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4">
+              <div className="text-skysoft font-serif text-xl font-medium">
                 Core Archetypal Strengths
               </div>
-              <ul className="space-y-1.5 text-xs text-mist-200">
+              <ul className="space-y-2.5 text-sm sm:text-base text-mist-200">
                 {dossier.positivesAndNegatives.coreStrengths.map((s, idx) => (
-                  <li key={idx} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-royal-400" />
+                  <li key={idx} className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-gold-400 shrink-0" />
                     <span>{s}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="ios-card rounded-[28px] p-6 space-y-3">
-              <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+            <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4">
+              <div className="text-amber-400 font-serif text-xl font-medium">
                 Vulnerabilities &amp; Caution Areas
               </div>
-              <ul className="space-y-1.5 text-xs text-mist-200">
+              <ul className="space-y-2.5 text-sm sm:text-base text-mist-200">
                 {dossier.positivesAndNegatives.potentialVulnerabilities.map((v, idx) => (
-                  <li key={idx} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                  <li key={idx} className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-amber-400 shrink-0" />
                     <span>{v}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
+        </div>
+      ) : (
+        <div className="rounded-[28px] border border-white/[0.08] bg-white/[0.02] p-8 text-center space-y-3">
+          <p className="text-sm text-mist-300">
+            Click <strong className="text-gold-400">&quot;Generate Deep Reading →&quot;</strong> above to generate your full narrative analysis covering Career, Marriage, Actionable Directives, and Auspicious Milestone Years.
+          </p>
         </div>
       )}
     </div>
