@@ -70,16 +70,30 @@ export function ExecutiveReportView({
         };
       }
     }
-    return {
-      id: "current_active",
-      fullName: currentFullName.trim(),
-      dob: currentDob.trim(),
-      relationLabel: currentRelation.trim() || "Self",
-    };
+    const trimmedName = currentFullName.trim();
+    const trimmedDob = currentDob.trim();
+    if (trimmedName && trimmedDob && /^\d{4}-\d{2}-\d{2}$/.test(trimmedDob)) {
+      return {
+        id: "current_active",
+        fullName: trimmedName,
+        dob: trimmedDob,
+        relationLabel: currentRelation.trim() || "Self",
+      };
+    }
+    if (members[0]) {
+      return {
+        id: members[0].id,
+        fullName: members[0].fullName,
+        dob: members[0].dob,
+        relationLabel: RELATION_LABELS[members[0].relation] || members[0].relation,
+      };
+    }
+    return null;
   }, [selectedMemberId, members, currentFullName, currentDob, currentRelation]);
 
   // Generate deterministic numerology profile
   const report: StandaloneReportResult | null = React.useMemo(() => {
+    if (!activeProfile) return null;
     const trimmedDob = activeProfile.dob.trim();
     // Strictly guard against incomplete date inputs (e.g. while typing year in Edge: "0001-02-03" or "202-01-01")
     if (
@@ -235,10 +249,10 @@ export function ExecutiveReportView({
           <span className="text-xs font-medium text-mist-400 mr-2">Profiles:</span>
 
           {/* Live Primary Profile Pill */}
-          {currentFullName ? (
+          {currentFullName.trim() && currentDob.trim() && /^\d{4}-\d{2}-\d{2}$/.test(currentDob.trim()) ? (
             <div
               className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
-                activeProfile.id === "current_active"
+                activeProfile?.id === "current_active"
                   ? "bg-royal-500 text-mist-50 shadow-md shadow-royal-500/20"
                   : "border border-ink-700/60 bg-ink-950/80 text-mist-300 hover:bg-ink-900"
               }`}
@@ -394,7 +408,7 @@ export function ExecutiveReportView({
                 </h1>
                 <p className="text-xs text-mist-400 print:text-slate-600 mt-0.5">
                   DOB: <span className="font-mono font-semibold text-mist-100 print:text-slate-800">{report.input.dob}</span> ·
-                  Relation: <span className="font-medium text-skysoft print:text-blue-700">{activeProfile.relationLabel}</span> ·
+                  Relation: <span className="font-medium text-skysoft print:text-blue-700">{activeProfile?.relationLabel ?? "Self"}</span> ·
                   Forecast Window: {report.input.referenceYear}–{report.input.referenceYear + 4}
                 </p>
               </div>

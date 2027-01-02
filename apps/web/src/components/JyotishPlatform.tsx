@@ -77,6 +77,13 @@ export function JyotishPlatform() {
   // Vault state
   const [vaultProfiles, setVaultProfiles] = useState<VaultProfile[]>([]);
 
+  // Active submitted profile (decoupled from live typing, requires login & Show Results)
+  const [submittedProfile, setSubmittedProfile] = useState<{
+    fullName: string;
+    dob: string;
+    relation: string;
+  } | null>(null);
+
   // Clear legacy unauthenticated localStorage on initial load
   useEffect(() => {
     clearLegacyLocalStorageVault();
@@ -86,6 +93,7 @@ export function JyotishPlatform() {
   useEffect(() => {
     if (!user?.uid) {
       setVaultProfiles([]);
+      setSubmittedProfile(null);
       return;
     }
 
@@ -99,6 +107,54 @@ export function JyotishPlatform() {
     return () => {
       cancelled = true;
     };
+  }, [user?.uid]);
+
+  // If user signed in after clicking "Show My Results", resume pending submission
+  useEffect(() => {
+    if (user?.uid && !submittedProfile) {
+      try {
+        const pendingStr = sessionStorage.getItem("jyotish_pending_submission");
+        if (pendingStr) {
+          sessionStorage.removeItem("jyotish_pending_submission");
+          const pending = JSON.parse(pendingStr);
+          if (pending?.dob && /^\d{4}-\d{2}-\d{2}$/.test(pending.dob)) {
+            setFullName(pending.fullName || "");
+            setDob(pending.dob);
+            if (pending.relation) {
+              if (RELATION_OPTIONS.includes(pending.relation)) {
+                setProfileRelation(pending.relation);
+                setCustomRelation("");
+              } else {
+                setProfileRelation("Others");
+                setCustomRelation(pending.relation);
+              }
+            }
+            const activeSub = {
+              fullName: pending.fullName || "Anonymous",
+              dob: pending.dob,
+              relation: pending.relation || "Self",
+            };
+            setSubmittedProfile(activeSub);
+
+            const timestamp = new Date().toISOString();
+            const newProfile: VaultProfile = {
+              id: `profile-${Date.now()}`,
+              label: activeSub.relation || "Personal",
+              fullName: activeSub.fullName,
+              dob: activeSub.dob,
+              createdAt: timestamp,
+              updatedAt: timestamp,
+              isPrivate: true,
+            };
+            handleVaultChange([...vaultProfiles, newProfile]);
+            setActiveTab("numerology");
+            setPersonalSubTab("report");
+          }
+        }
+      } catch {
+        // ignore
+      }
+    }
   }, [user?.uid]);
 
   useEffect(() => {
@@ -140,10 +196,13 @@ export function JyotishPlatform() {
     ? customRelation.trim()
     : profileRelation;
 
+  const calcFullName = submittedProfile?.fullName ?? "";
+  const calcDob = submittedProfile?.dob ?? "";
+
   const engineOutput = useMemo(() => {
-    const trimmedDob = dob.trim();
+    const trimmedDob = calcDob.trim();
     // Validate complete YYYY-MM-DD before passing to engine calculations
-    if (!trimmedDob || !/^\d{4}-\d{2}-\d{2}$/.test(trimmedDob)) {
+    if (!trimmedDob || !/^\d{4}-\d{2}-\d{2}$/.test(trimmedDob) || !calcFullName.trim()) {
       return {
         indian: null,
         chaldean: null,
@@ -153,14 +212,14 @@ export function JyotishPlatform() {
       };
     }
     try {
-      const indian = calculateIndianNumerology(trimmedDob, fullName, rulePack);
+      const indian = calculateIndianNumerology(trimmedDob, calcFullName, rulePack);
       const chaldean =
-        fullName.replace(/[^A-Za-z]/g, "").length > 0
-          ? calculateChaldean(fullName, rulePack)
+        calcFullName.replace(/[^A-Za-z]/g, "").length > 0
+          ? calculateChaldean(calcFullName, rulePack)
           : null;
       const pythagorean = calculatePythagorean(
         trimmedDob,
-        fullName,
+        calcFullName,
         { preserveMaster },
         rulePack
       );
@@ -175,7 +234,7 @@ export function JyotishPlatform() {
         error: err instanceof Error ? err.message : "Invalid input.",
       };
     }
-  }, [dob, fullName, preserveMaster, startYear, rulePack]);
+  }, [calcDob, calcFullName, preserveMaster, startYear, rulePack]);
 
   const compatibilityOutput = useMemo(() => {
     const trimmedA = dob.trim();
@@ -204,49 +263,6 @@ export function JyotishPlatform() {
     }
   }, [dob, partnerDob, rulePack]);
 
-  useEffect(() => {
-    if (!dob.trim() || !partnerDob.trim() || !compatibilityOutput.result?.overallScore) return;
-    const nameA = fullName.trim() || "1st Person";
-    const nameB = partnerName.trim() || "Partner";
-
-    // Auto-record or update in profile vault history
-    const existing = vaultProfiles.find(
-      (p) => p.dob === dob && p.partnerDob === partnerDob
-    );
-
-    const timestamp = new Date().toISOString();
-    if (existing) {
-      if (existing.compatibilityScore !== compatibilityOutput.result.overallScore) {
-        const next = vaultProfiles.map((p) =>
-          p.id === existing.id
-            ? {
-                ...p,
-                fullName: nameA,
-                partnerName: nameB,
-                compatibilityScore: compatibilityOutput.result!.overallScore,
-                updatedAt: timestamp,
-              }
-            : p
-        );
-        handleVaultChange(next);
-      }
-    } else {
-      const newMatch: VaultProfile = {
-        id: `match-${Date.now()}`,
-        label: `${activeProfileLabel || "Partner"} Match`,
-        fullName: nameA,
-        dob,
-        partnerName: nameB,
-        partnerDob,
-        compatibilityScore: compatibilityOutput.result.overallScore,
-        createdAt: timestamp,
-        updatedAt: timestamp,
-        isPrivate: true,
-      };
-      handleVaultChange([...vaultProfiles, newMatch]);
-    }
-  }, [dob, partnerDob, compatibilityOutput.result?.overallScore]);
-
   function toggleTheme() {
     setThemeMode((prev) => {
       const next = prev === "dark" ? "light" : "dark";
@@ -264,23 +280,50 @@ export function JyotishPlatform() {
   }
 
   function handleShowMyResults() {
-    if (!dob) {
-      alert("Please enter your Date of Birth.");
+    const trimmedName = fullName.trim();
+    const trimmedDob = dob.trim();
+
+    if (!trimmedName) {
+      alert("Please enter your Full Name.");
       return;
     }
+
+    if (!trimmedDob || !/^\d{4}-\d{2}-\d{2}$/.test(trimmedDob)) {
+      alert("Please enter a complete Date of Birth (YYYY-MM-DD).");
+      return;
+    }
+
     if (!user) {
+      try {
+        sessionStorage.setItem(
+          "jyotish_pending_submission",
+          JSON.stringify({
+            fullName: trimmedName,
+            dob: trimmedDob,
+            relation: activeProfileLabel,
+          })
+        );
+      } catch {
+        // ignore
+      }
       signInWithGoogle();
       return;
     }
+
     if (user.tier !== "admin" && remainingQuota <= 0) {
       alert("Account limit reached. Contact Super Admin (dipankar@cashngifts.in) to upgrade your account.");
       return;
     }
 
+    setSubmittedProfile({
+      fullName: trimmedName,
+      dob: trimmedDob,
+      relation: activeProfileLabel,
+    });
+
     // Auto-record into profile history
-    const trimmedName = fullName.trim() || "Anonymous";
     const existing = vaultProfiles.find(
-      (p) => p.dob === dob && p.fullName.toLowerCase() === trimmedName.toLowerCase()
+      (p) => p.dob === trimmedDob && p.fullName.toLowerCase() === trimmedName.toLowerCase()
     );
 
     const timestamp = new Date().toISOString();
@@ -300,7 +343,7 @@ export function JyotishPlatform() {
         id: `profile-${Date.now()}`,
         label: activeProfileLabel || "Personal",
         fullName: trimmedName,
-        dob,
+        dob: trimmedDob,
         createdAt: timestamp,
         updatedAt: timestamp,
         isPrivate: true,
@@ -464,6 +507,83 @@ export function JyotishPlatform() {
         {/* Active View */}
         <div className="mt-6">
           {activeTab === "numerology" && (
+            !user ? (
+              <div className="ios-card rounded-[28px] p-8 sm:p-12 text-center backdrop-blur-xl border border-ink-700/60 shadow-2xl">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-royal-500/10 border border-royal-500/30 text-royal-400">
+                  <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <h2 className="mt-5 text-2xl sm:text-3xl font-bold tracking-tight text-mist-50">
+                  Sign in to View Your Numerology Dossier
+                </h2>
+                <p className="mt-2.5 max-w-lg mx-auto text-sm leading-relaxed text-mist-400">
+                  Enter your details above and click <strong className="text-mist-100">&quot;Show My Results →&quot;</strong> to calculate your Vedic (Mulank &amp; Bhagyank) and Chaldean numerology reports, 9-year personal cycle, and Gemini AI insights.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleShowMyResults}
+                    className="rounded-full bg-royal-500 px-6 py-3 text-sm font-bold text-mist-50 shadow-lg shadow-royal-500/25 transition hover:bg-royal-600 active:scale-[0.99]"
+                  >
+                    Show My Results →
+                  </button>
+                  <button
+                    type="button"
+                    onClick={signInWithGoogle}
+                    className="rounded-full border border-ink-700/80 bg-ink-900/80 px-6 py-3 text-sm font-semibold text-mist-200 transition hover:bg-ink-800 hover:text-mist-50"
+                  >
+                    Sign in with Google
+                  </button>
+                </div>
+              </div>
+            ) : !submittedProfile ? (
+              <div className="ios-card rounded-[28px] p-8 sm:p-10 text-center backdrop-blur-xl border border-ink-700/60 shadow-2xl">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-royal-500/10 border border-royal-500/30 text-royal-400">
+                  <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <h2 className="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-mist-50">
+                  Ready to Calculate Your Profile
+                </h2>
+                <p className="mt-2 max-w-md mx-auto text-sm text-mist-400">
+                  Enter your Full Name and Date of Birth in the card above and click <strong className="text-mist-100">&quot;Show My Results →&quot;</strong> to generate your comprehensive Vedic &amp; Chaldean dossier.
+                </p>
+                {vaultProfiles.length > 0 && (
+                  <div className="mt-6 pt-5 border-t border-ink-800/80 max-w-lg mx-auto">
+                    <p className="text-xs text-mist-400 mb-2.5">Or select one of your previously analyzed profiles:</p>
+                    <div className="flex flex-wrap justify-center gap-2">
+                      {vaultProfiles.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => {
+                            if (RELATION_OPTIONS.includes(p.label)) {
+                              setProfileRelation(p.label);
+                              setCustomRelation("");
+                            } else {
+                              setProfileRelation("Others");
+                              setCustomRelation(p.label);
+                            }
+                            setFullName(p.fullName);
+                            setDob(p.dob);
+                            setSubmittedProfile({
+                              fullName: p.fullName,
+                              dob: p.dob,
+                              relation: p.label,
+                            });
+                          }}
+                          className="rounded-full border border-ink-700/60 bg-ink-950/80 px-3.5 py-1.5 text-xs text-mist-200 hover:border-royal-500 hover:text-mist-50 transition"
+                        >
+                          {p.fullName} <span className="opacity-60 text-[10px]">({p.label})</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
             <div className="space-y-6">
               {/* Sleek Sub-Tabs Navigation for Personal Numerology */}
               <div className="subtab-bar flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-700/60 bg-ink-950/80 p-1.5 backdrop-blur-xl">
@@ -516,15 +636,15 @@ export function JyotishPlatform() {
 
                 <div className="hidden sm:flex items-center gap-2 pr-2 text-xs text-mist-400">
                   <span>Current: </span>
-                  <strong className="text-mist-100 font-medium">{fullName || "Your Profile"}</strong>
+                  <strong className="text-mist-100 font-medium">{submittedProfile?.fullName || "Your Profile"}</strong>
                 </div>
               </div>
 
               {personalSubTab === "report" && (
                 <ExecutiveReportView
-                  currentFullName={fullName}
-                  currentDob={dob}
-                  currentRelation={activeProfileLabel}
+                  currentFullName={submittedProfile?.fullName ?? ""}
+                  currentDob={submittedProfile?.dob ?? ""}
+                  currentRelation={submittedProfile?.relation ?? activeProfileLabel}
                 />
               )}
 
@@ -558,6 +678,7 @@ export function JyotishPlatform() {
                 />
               )}
             </div>
+            )
           )}
 
           {activeTab === "compatibility" && (
@@ -597,6 +718,11 @@ export function JyotishPlatform() {
                 }
                 setFullName(profile.fullName);
                 setDob(profile.dob);
+                setSubmittedProfile({
+                  fullName: profile.fullName,
+                  dob: profile.dob,
+                  relation: profile.label,
+                });
                 setActiveTab("numerology");
                 setPersonalSubTab("report");
               }}

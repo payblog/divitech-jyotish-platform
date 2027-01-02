@@ -87,12 +87,24 @@ html[lang="en"] body {
 }
 
 .theme-light [class*="bg-obsidian"],
-.theme-light [class*="bg-ink-950"],
+.theme-light [class*="bg-ink-"],
 .theme-light .bg-obsidian,
 .theme-light .bg-ink-950,
+.theme-light .bg-ink-900,
+.theme-light .bg-ink-800,
+.theme-light [class*="bg-[#0E1014]"],
+.theme-light [class*="bg-[#121418]"],
 .theme-light .bg-\[\#0E1014\]\/90,
 .theme-light .bg-\[\#0E1014\] {
-  background-color: #F8FAFC !important;
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+.theme-light .bg-royal-500,
+.theme-light .bg-royal-600,
+.theme-light button.bg-royal-500,
+.theme-light button.bg-royal-600 {
+  color: #FFFFFF !important;
 }
 
 .theme-light [class*="border-ink-"],
