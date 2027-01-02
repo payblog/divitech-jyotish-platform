@@ -207,7 +207,7 @@ export function ExecutiveReportView({
               )}
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
               Vedic Life Matrix &amp; Executive Dossier
             </h1>
             <p className="text-sm text-sand-300/80 max-w-2xl leading-relaxed">
@@ -313,7 +313,7 @@ export function ExecutiveReportView({
         {/* Add Member Drawer Form */}
         {isAddingMember && (
           <form onSubmit={handleAddMember} className="mt-6 rounded-2xl border border-white/[0.08] bg-[#0E1014] p-6 space-y-4">
-            <h3 className="font-serif text-lg text-sand-100 font-normal">Add Member Chart (Family, Partner, Colleague)</h3>
+            <h3 className="text-lg text-white font-bold tracking-tight">Add Member Chart (Family, Partner, Colleague)</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className="block text-xs font-medium text-sand-300/80 mb-1">Full Legal Name</label>
@@ -383,7 +383,7 @@ export function ExecutiveReportView({
               <path d="M12 4v16m8-8H4" />
             </svg>
           </div>
-          <h2 className="font-serif text-2xl font-normal text-sand-100">No Active Profile</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-white">No Active Profile</h2>
           <p className="mt-2 text-sm text-sand-300/80 max-w-md mx-auto">
             Click &quot;+ Add Profile&quot; above to enter your details (or a family member) and generate an instant, verified Vedic &amp; Chaldean numerology dossier.
           </p>
@@ -406,7 +406,7 @@ export function ExecutiveReportView({
                 <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-gold-400 print:text-amber-800">
                   ASTROLOGICAL DOSSIER · VEDIC &amp; CHALDEAN SYNTHESIS
                 </span>
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100 print:text-slate-900 mt-1.5">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white print:text-slate-900 mt-1.5">
                   {report.input.fullName}
                 </h1>
                 <p className="text-xs text-sand-300/80 print:text-slate-600 mt-1 flex flex-wrap items-center gap-2">
@@ -419,7 +419,7 @@ export function ExecutiveReportView({
               </div>
 
               <div className="text-left md:text-right">
-                <div className="font-serif text-base tracking-wide text-sand-200 print:text-slate-800 font-normal">
+                <div className="text-base tracking-wide text-sand-200 print:text-slate-800 font-bold">
                   Divitech Jyotish
                 </div>
                 <div className="text-[10px] text-sand-400/80 print:text-slate-500 tracking-wider uppercase mt-0.5">
@@ -436,10 +436,10 @@ export function ExecutiveReportView({
                   Mulank · Day Vibration
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-sand-100 print:text-amber-950">
+                  <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white print:text-amber-950">
                     {report.hero.mulank.formatted}
                   </span>
-                  <span className="font-serif italic text-base text-gold-300 print:text-amber-800">
+                  <span className="text-base font-bold text-gold-300 print:text-amber-800">
                     {report.hero.mulank.planet.english}
                   </span>
                 </div>
@@ -457,10 +457,10 @@ export function ExecutiveReportView({
                   Bhagyank · Destiny Path
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-sand-100 print:text-amber-950">
+                  <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white print:text-amber-950">
                     {report.hero.bhagyank.formatted}
                   </span>
-                  <span className="font-serif italic text-base text-gold-300 print:text-amber-800">
+                  <span className="text-base font-bold text-gold-300 print:text-amber-800">
                     {report.hero.bhagyank.planet.english}
                   </span>
                 </div>
@@ -478,10 +478,10 @@ export function ExecutiveReportView({
                   Namank · Chaldean Name
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-sand-100 print:text-amber-950">
+                  <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white print:text-amber-950">
                     {report.hero.chaldeanName.fullName.formatted}
                   </span>
-                  <span className="font-serif italic text-base text-gold-300 print:text-amber-800">
+                  <span className="text-base font-bold text-gold-300 print:text-amber-800">
                     {report.hero.chaldeanName.fullName.planet.english}
                   </span>
                 </div>
@@ -499,7 +499,7 @@ export function ExecutiveReportView({
               <div className="text-[10px] uppercase tracking-[0.22em] text-gold-400 print:text-amber-800 font-medium mb-1.5">
                 Soul Archetype &amp; Core Essence
               </div>
-              <p className="font-serif text-sm sm:text-base leading-relaxed text-sand-100/95 print:text-slate-800 italic font-normal">
+              <p className="text-sm sm:text-base leading-relaxed text-sand-100/95 print:text-slate-800 font-medium">
                 &ldquo;{report.hero.coreEssence}&rdquo;
               </p>
             </div>
@@ -508,7 +508,7 @@ export function ExecutiveReportView({
           {/* Planetary Synthesis & Life Counsel */}
           <section className="rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#121418] to-[#0E1014] p-6 lg:p-8 backdrop-blur-xl shadow-2xl print:border-slate-300 print:bg-white print:p-4 print:shadow-none">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06] print:border-slate-200">
-              <h3 className="font-serif text-lg sm:text-xl font-normal text-sand-100 print:text-slate-900 flex items-center gap-2.5">
+              <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 flex items-center gap-2.5">
                 <span className="text-gold-400 text-sm">✦</span>
                 Planetary Synthesis &amp; Life Counsel
               </h3>
@@ -519,7 +519,7 @@ export function ExecutiveReportView({
 
             {geminiDossier && (
               <div className="space-y-4 text-xs text-sand-300/80 print:text-slate-700 leading-relaxed">
-                <p className="font-serif text-sm sm:text-base font-normal text-sand-100 print:text-slate-900 italic border-l border-gold-400/30 pl-4 py-1">
+                <p className="text-sm sm:text-base font-medium text-sand-100 print:text-slate-900 border-l-2 border-gold-400/40 pl-4 py-1">
                   &ldquo;{geminiDossier.executiveSummary}&rdquo;
                 </p>
 
@@ -558,7 +558,7 @@ export function ExecutiveReportView({
 
           {/* Life Pillars (4-Card Grid) */}
           <section className="rounded-3xl border border-white/[0.08] bg-[#0E1014] p-6 lg:p-8 backdrop-blur-xl shadow-xl print:border-slate-300 print:bg-white print:p-4 print:shadow-none">
-            <h3 className="font-serif text-lg sm:text-xl font-normal text-sand-100 print:text-slate-900 mb-5 flex items-center gap-2.5">
+            <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 mb-5 flex items-center gap-2.5">
               <span className="text-gold-400 text-sm">✦</span>
               Pillars of Life: Vocation, Prosperity, Vitality &amp; Harmony
             </h3>
@@ -566,7 +566,7 @@ export function ExecutiveReportView({
               {/* Career */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 print:border-slate-200 print:bg-slate-50/70 hover:border-gold-400/20 transition">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-serif text-base text-sand-100 print:text-slate-900">
+                  <span className="text-base font-bold text-white print:text-slate-900">
                     {report.lifePillars.career.title}
                   </span>
                   <span className="text-[10px] uppercase tracking-wider text-gold-400/90 font-medium">
@@ -581,7 +581,7 @@ export function ExecutiveReportView({
               {/* Money & Wealth */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 print:border-slate-200 print:bg-slate-50/70 hover:border-gold-400/20 transition">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-serif text-base text-sand-100 print:text-slate-900">
+                  <span className="text-base font-bold text-white print:text-slate-900">
                     {report.lifePillars.money.title}
                   </span>
                   <span className="text-[10px] uppercase tracking-wider text-gold-400/90 font-medium">
@@ -596,7 +596,7 @@ export function ExecutiveReportView({
               {/* Health */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 print:border-slate-200 print:bg-slate-50/70 hover:border-gold-400/20 transition">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-serif text-base text-sand-100 print:text-slate-900">
+                  <span className="text-base font-bold text-white print:text-slate-900">
                     {report.lifePillars.health.title}
                   </span>
                   <span className="text-[10px] uppercase tracking-wider text-gold-400/90 font-medium">
@@ -611,7 +611,7 @@ export function ExecutiveReportView({
               {/* Love */}
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 print:border-slate-200 print:bg-slate-50/70 hover:border-gold-400/20 transition">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-serif text-base text-sand-100 print:text-slate-900">
+                  <span className="text-base font-bold text-white print:text-slate-900">
                     {report.lifePillars.love.title}
                   </span>
                   <span className="text-[10px] uppercase tracking-wider text-gold-400/90 font-medium">
@@ -638,7 +638,7 @@ export function ExecutiveReportView({
           <section className="rounded-3xl border border-white/[0.08] bg-[#0E1014] p-6 lg:p-8 backdrop-blur-xl shadow-xl print:border-slate-300 print:bg-white print:p-4 print:shadow-none">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
               <div>
-                <h3 className="font-serif text-lg sm:text-xl font-normal text-sand-100 print:text-slate-900 flex items-center gap-2.5">
+                <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 flex items-center gap-2.5">
                   <span className="text-gold-400 text-sm">✦</span>
                   Sacred Lo Shu Grid &amp; Planar Geometry
                 </h3>
@@ -680,7 +680,7 @@ export function ExecutiveReportView({
                             : "border-white/[0.04] bg-white/[0.01] text-sand-400/40 print:border-slate-200 print:bg-white print:text-slate-400"
                         }`}
                       >
-                        <span className="font-serif text-3xl font-light">
+                        <span className="text-3xl font-bold">
                           {cell.number}
                         </span>
                         <div className="flex items-center gap-1 mt-0.5 text-[10px]">
@@ -736,7 +736,7 @@ export function ExecutiveReportView({
 
           {/* 5-Year Forecast */}
           <section className="rounded-3xl border border-white/[0.08] bg-[#0E1014] p-6 lg:p-8 backdrop-blur-xl shadow-xl print:border-slate-300 print:bg-white print:p-4 print:shadow-none">
-            <h3 className="font-serif text-lg sm:text-xl font-normal text-sand-100 print:text-slate-900 mb-4 flex items-center gap-2.5">
+            <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 mb-4 flex items-center gap-2.5">
               <span className="text-gold-400 text-sm">✦</span>
               5-Year Personal Year Horizon ({report.input.referenceYear} – {report.input.referenceYear + 4})
             </h3>
@@ -753,7 +753,7 @@ export function ExecutiveReportView({
                 <tbody className="divide-y divide-white/[0.04] print:divide-slate-200">
                   {report.fiveYearForecast.map((f) => (
                     <tr key={f.year} className="hover:bg-white/[0.01]">
-                      <td className="py-3 px-3 font-serif text-base text-sand-100 print:text-slate-900 font-normal">
+                      <td className="py-3 px-3 text-base font-bold text-white print:text-slate-900">
                         {f.year}
                       </td>
                       <td className="py-3 px-3 font-medium text-gold-300 print:text-amber-800 whitespace-nowrap">
@@ -777,7 +777,7 @@ export function ExecutiveReportView({
 
           {/* Practical Action Plan & Core Principle */}
           <section className="rounded-3xl border border-white/[0.08] bg-[#0E1014] p-6 lg:p-8 backdrop-blur-xl shadow-xl print:border-slate-300 print:bg-white print:p-4 print:shadow-none">
-            <h3 className="font-serif text-lg sm:text-xl font-normal text-sand-100 print:text-slate-900 mb-4 flex items-center gap-2.5">
+            <h3 className="text-lg sm:text-xl font-bold text-white print:text-slate-900 mb-4 flex items-center gap-2.5">
               <span className="text-gold-400 text-sm">✦</span>
               Practical Harmonization &amp; Directives
             </h3>
@@ -816,7 +816,7 @@ export function ExecutiveReportView({
               <div className="text-[10px] uppercase tracking-[0.22em] text-gold-400 print:text-amber-900 font-medium mb-1">
                 Guiding Life Principle
               </div>
-              <p className="font-serif text-sm sm:text-base leading-relaxed text-sand-100 print:text-slate-800 italic font-normal">
+              <p className="text-sm sm:text-base leading-relaxed text-sand-100 print:text-slate-800 font-medium">
                 &ldquo;{report.actionPlan.coreLifePrinciple}&rdquo;
               </p>
             </div>

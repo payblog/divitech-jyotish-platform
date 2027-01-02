@@ -31,7 +31,7 @@ export function TraceTable({
         aria-expanded={open}
       >
         <span className="font-medium text-mist-200 flex items-center gap-2">
-          <span className="text-gold-400 font-serif text-sm">ƒ(x)</span>
+          <span className="text-gold-400 font-mono text-sm">ƒ(x)</span>
           <span>{title}</span>
           <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[10px] text-mist-400">
             {steps.length} steps

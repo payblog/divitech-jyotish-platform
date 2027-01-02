@@ -132,7 +132,7 @@ export function CompatibilityPanel({
                 Ashtakoota &amp; Guna Milan
               </span>
             </div>
-            <h1 className="mt-2 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
+            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
               {messages.compatibility.title}
             </h1>
             <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
@@ -145,7 +145,7 @@ export function CompatibilityPanel({
       <section className="ios-card rounded-[26px] p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl font-normal text-sand-100">
+            <h2 className="text-2xl font-bold tracking-tight text-white">
               Dual Profile Selection
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-sand-300/80">

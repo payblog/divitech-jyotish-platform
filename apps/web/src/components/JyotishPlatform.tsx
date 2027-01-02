@@ -439,7 +439,7 @@ export function JyotishPlatform() {
                       {messages.disclaimer.badge}
                     </span>
                   </div>
-                  <h1 className="mt-2 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
+                  <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                     {messages.hero.title}
                   </h1>
                   <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">

@@ -30,7 +30,7 @@ export function PersonalYearPanel({
               <span className="h-2 w-2 rounded-full bg-gold-400 animate-pulse" />
               Vedic Epicycles &amp; Dharmic Waves
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               {messages.cycle.title}
             </h2>
             <p className="text-sm sm:text-base text-mist-300 max-w-xl leading-relaxed">
@@ -113,7 +113,7 @@ export function PersonalYearPanel({
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-serif text-xl font-medium text-white">
+                <h3 className="mt-5 text-xl font-bold tracking-tight text-white">
                   {entry.theme.title}
                 </h3>
                 <p className="mt-2 text-sm sm:text-base leading-relaxed text-mist-300 font-normal">

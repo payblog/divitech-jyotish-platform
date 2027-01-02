@@ -185,7 +185,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
               )}
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Planetary Life Blueprint &amp; Cosmic Resonance
             </h1>
             <p className="text-base sm:text-lg text-mist-300 leading-relaxed font-normal">
@@ -242,7 +242,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
               Real-Time Astrological Calibration
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
               Harmonic Resonance Across Key Life Pillars
             </h2>
           </div>
@@ -352,7 +352,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
           {/* Career & Finance + Love & Marriage Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4 backdrop-blur-xl">
-              <div className="flex items-center gap-3 text-amber-300 font-serif text-xl sm:text-2xl font-medium">
+              <div className="flex items-center gap-3 text-amber-300 text-lg sm:text-xl font-bold tracking-tight">
                 <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400">
                   <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -366,7 +366,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             </div>
 
             <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4 backdrop-blur-xl">
-              <div className="flex items-center gap-3 text-rose-300 font-serif text-xl sm:text-2xl font-medium">
+              <div className="flex items-center gap-3 text-rose-300 text-lg sm:text-xl font-bold tracking-tight">
                 <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-400/10 border border-rose-400/25 text-rose-400">
                   <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -383,7 +383,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
           {/* Do's and Don'ts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="rounded-[32px] border border-emerald-500/25 bg-emerald-500/[0.03] p-8 sm:p-10 space-y-5">
-              <div className="text-emerald-300 font-serif text-xl sm:text-2xl font-medium flex items-center gap-3">
+              <div className="text-emerald-300 text-lg sm:text-xl font-bold tracking-tight flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-sm font-bold">
                   ✓
                 </span>
@@ -400,7 +400,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             </div>
 
             <div className="rounded-[32px] border border-rose-500/25 bg-rose-500/[0.03] p-8 sm:p-10 space-y-5">
-              <div className="text-rose-300 font-serif text-xl sm:text-2xl font-medium flex items-center gap-3">
+              <div className="text-rose-300 text-lg sm:text-xl font-bold tracking-tight flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-300 text-sm font-bold">
                   ✕
                 </span>
@@ -419,7 +419,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
 
           {/* Auspicious Vibrational Timing */}
           <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-6">
-            <div className="flex items-center gap-3 text-gold-300 font-serif text-xl sm:text-2xl font-medium">
+            <div className="flex items-center gap-3 text-gold-300 text-lg sm:text-xl font-bold tracking-tight">
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-400/10 border border-gold-400/25 text-gold-400">
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -431,21 +431,21 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-6 space-y-2">
                 <div className="text-xs font-mono uppercase text-mist-400 tracking-wider">Harmonious Days</div>
-                <div className="font-serif text-xl sm:text-2xl font-normal text-white">
+                <div className="text-lg sm:text-xl font-bold text-white">
                   {dossier.auspiciousTiming.bestDays.join(", ")}
                 </div>
               </div>
 
               <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-6 space-y-2">
                 <div className="text-xs font-mono uppercase text-mist-400 tracking-wider">Auspicious Root Dates</div>
-                <div className="font-serif text-xl sm:text-2xl font-normal text-emerald-300 font-mono">
+                <div className="text-lg sm:text-xl font-bold text-emerald-300 font-mono">
                   {dossier.auspiciousTiming.bestDates.join(" · ")}
                 </div>
               </div>
 
               <div className="rounded-2xl border border-white/[0.06] bg-black/40 p-6 space-y-2">
                 <div className="text-xs font-mono uppercase text-mist-400 tracking-wider">Favorable Milestone Years</div>
-                <div className="font-serif text-xl sm:text-2xl font-normal text-skysoft font-mono">
+                <div className="text-lg sm:text-xl font-bold text-skysoft font-mono">
                   {dossier.auspiciousTiming.favorableYears.join(", ")}
                 </div>
               </div>
@@ -455,7 +455,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
           {/* Positives & Negatives */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4">
-              <div className="text-skysoft font-serif text-xl font-medium">
+              <div className="text-skysoft text-lg font-bold tracking-tight">
                 Core Archetypal Strengths
               </div>
               <ul className="space-y-2.5 text-sm sm:text-base text-mist-200">
@@ -469,7 +469,7 @@ Return ONLY a valid raw JSON object (no markdown quotes, no triple backticks) ma
             </div>
 
             <div className="rounded-[32px] border border-white/10 bg-white/[0.02] p-8 sm:p-10 space-y-4">
-              <div className="text-amber-400 font-serif text-xl font-medium">
+              <div className="text-amber-400 text-lg font-bold tracking-tight">
                 Vulnerabilities &amp; Caution Areas
               </div>
               <ul className="space-y-2.5 text-sm sm:text-base text-mist-200">

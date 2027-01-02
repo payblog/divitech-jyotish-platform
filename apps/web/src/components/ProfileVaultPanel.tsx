@@ -63,7 +63,7 @@ export function ProfileVaultPanel({
                 </>
               )}
             </div>
-            <h1 className="mt-2 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight text-sand-100">
+            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
               Profile Vault &amp; History
             </h1>
             <p className="mt-1.5 max-w-xl text-xs sm:text-sm text-sand-300/80 leading-relaxed">
@@ -77,7 +77,7 @@ export function ProfileVaultPanel({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-serif text-2xl font-normal text-sand-100">
+              <h2 className="text-2xl font-bold tracking-tight text-white">
                 Recorded Records &amp; Profiles
               </h2>
               <span className="rounded-full border border-gold-400/20 bg-gold-400/10 px-3 py-0.5 text-[10px] font-medium tracking-wider uppercase text-gold-300">

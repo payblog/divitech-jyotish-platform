@@ -38,7 +38,7 @@ function OrbIcon({ variant }: { variant: "sun" | "orbit" | "name" }) {
         </svg>
       )}
       {variant === "name" && (
-        <span className="text-xl font-serif font-semibold tracking-tight">Aa</span>
+        <span className="text-xl font-bold tracking-tight">Aa</span>
       )}
     </span>
   );
@@ -62,7 +62,7 @@ export function CalculatorPanel({
             <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </div>
-        <h3 className="font-serif text-2xl sm:text-3xl font-medium text-white">Enter Your Birth Date Above</h3>
+        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Enter Your Birth Date Above</h3>
         <p className="text-sm sm:text-base text-mist-300 max-w-lg mx-auto leading-relaxed">
           Please select your Date of Birth in the card above and click <span className="font-semibold text-gold-400">&quot;Show My Results →&quot;</span> to unlock your Mulank, Bhagyank, and Chaldean Vedic profile.
         </p>
@@ -102,7 +102,7 @@ export function CalculatorPanel({
               <p className="mt-2 text-5xl sm:text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">
                 {indian.mulank.formatted}
               </p>
-              <p className="mt-3 font-serif text-lg font-medium text-amber-200">
+              <p className="mt-3 text-lg font-bold text-amber-200">
                 {indian.mulankPlanet.sanskrit} · {indian.mulankPlanet.english}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-mist-300">
@@ -119,7 +119,7 @@ export function CalculatorPanel({
               <p className="mt-2 text-5xl sm:text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">
                 {indian.bhagyank.formatted}
               </p>
-              <p className="mt-3 font-serif text-lg font-medium text-amber-200">
+              <p className="mt-3 text-lg font-bold text-amber-200">
                 {indian.bhagyankPlanet.sanskrit} · {indian.bhagyankPlanet.english}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-mist-300">
@@ -136,7 +136,7 @@ export function CalculatorPanel({
               <p className="mt-2 text-5xl sm:text-6xl font-extrabold leading-none tracking-tight tabular-nums text-white">
                 {indian.namank ? indian.namank.formatted : "—"}
               </p>
-              <p className="mt-3 font-serif text-lg font-medium text-amber-200">
+              <p className="mt-3 text-lg font-bold text-amber-200">
                 {indian.namank ? `${messages.results.compound} ${indian.namank.compound}` : "Chaldean Name"}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-mist-300">
@@ -150,7 +150,7 @@ export function CalculatorPanel({
           {/* Mathematical Trace Box */}
           <div className="rounded-[30px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-xl sm:text-2xl font-medium text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 {messages.results.indianTitle}
               </h2>
               <span className="rounded-full bg-gold-400/10 border border-gold-400/20 px-3.5 py-1 font-mono text-xs tabular-nums text-gold-300">
@@ -192,7 +192,7 @@ export function CalculatorPanel({
           <div>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 className="font-serif text-2xl font-medium text-white">
+                <h2 className="text-2xl font-bold tracking-tight text-white">
                   {messages.results.chaldeanTitle}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-mist-300">
@@ -291,7 +291,7 @@ export function CalculatorPanel({
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-serif text-2xl font-medium text-white">
+                <h2 className="text-2xl font-bold tracking-tight text-white">
                   {messages.results.pythagoreanTitle}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-mist-300">

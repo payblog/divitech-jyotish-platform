@@ -31,10 +31,10 @@ export function DisclaimerFooter({
           {/* Brand Col (2 cols wide on desktop) */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-400/10 border border-gold-400/30 text-gold-400 font-serif font-bold text-lg">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-400/10 border border-gold-400/30 text-gold-400 font-bold text-lg">
                 ॐ
               </span>
-              <span className="font-serif text-2xl font-medium tracking-tight text-white">
+              <span className="text-2xl font-extrabold tracking-tight text-white">
                 Divitech Jyotish
               </span>
             </div>
