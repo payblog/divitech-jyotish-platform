@@ -58,8 +58,19 @@ export function CompatibilityPanel({
   const isQuotaExceeded = isLoggedIn && userTier !== "admin" && remainingQuota <= 0;
   const isInputReady = Boolean(primaryDob.trim() && partnerDob.trim());
 
+  // Prevent comparing the exact same profile / person
+  const isSamePerson = Boolean(
+    isInputReady &&
+      ((selectedProfileId !== "custom" &&
+        selectedPartnerProfileId !== "custom" &&
+        selectedProfileId === selectedPartnerProfileId) ||
+        (primaryDob.trim() === partnerDob.trim() &&
+          primaryName.trim().toLowerCase() !== "" &&
+          primaryName.trim().toLowerCase() === partnerName.trim().toLowerCase()))
+  );
+
   const deepAnalysis = useMemo(() => {
-    if (!result || !isInputReady || isQuotaExceeded) return null;
+    if (!result || !isInputReady || isQuotaExceeded || isSamePerson) return null;
     return synthesizeCompatibilityAnalysis(
       primaryName || "1st Person",
       primaryDob,
@@ -71,7 +82,7 @@ export function CompatibilityPanel({
       result.personB.bhagyank,
       result.overallScore
     );
-  }, [result, isInputReady, isQuotaExceeded, primaryName, primaryDob, partnerName, partnerDob]);
+  }, [result, isInputReady, isQuotaExceeded, isSamePerson, primaryName, primaryDob, partnerName, partnerDob]);
 
   function handleSelectPrimaryProfile(profileId: string) {
     setSelectedProfileId(profileId);
@@ -289,8 +300,18 @@ export function CompatibilityPanel({
           </p>
         )}
 
+        {/* Warning when both 1st Person and 2nd Person are the same */}
+        {isSamePerson && (
+          <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-center">
+            <h3 className="text-sm font-bold text-amber-300">Different Individuals Required</h3>
+            <p className="mt-1 text-xs text-mist-200 max-w-md mx-auto">
+              You cannot calculate compatibility for the same person. Please select or enter a different person for the 2nd Person tab.
+            </p>
+          </div>
+        )}
+
         {/* Prompt when not logged in */}
-        {isInputReady && !isLoggedIn && (
+        {isInputReady && !isSamePerson && !isLoggedIn && (
           <div className="mt-5 rounded-2xl border border-royal-500/40 bg-royal-500/10 p-6 text-center">
             <h3 className="text-sm font-bold text-skysoft">Sign In to View Compatibility Analysis</h3>
             <p className="mt-1 text-xs text-mist-200 max-w-md mx-auto">
@@ -308,7 +329,7 @@ export function CompatibilityPanel({
           </div>
         )}
 
-        {result && isInputReady && isLoggedIn && !isQuotaExceeded && (
+        {result && isInputReady && !isSamePerson && isLoggedIn && !isQuotaExceeded && (
           <>
             {/* Core Score Grid */}
             <div className="mt-6 grid gap-4 sm:grid-cols-4">
